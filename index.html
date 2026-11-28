@@ -872,11 +872,12 @@
     if (BG.failed || !gl) { BG.failed = true; toast("Stage backgrounds need a newer browser"); pickBg("none"); return; }
     BG.loading = true; toast("Loading stage…");
     try {
-      var mp = await import(MP);
+      var mp = await import(MP + "/vision_bundle.mjs");
       var files = await mp.FilesetResolver.forVisionTasks(MP + "/wasm");
       var opts = function (d) { return { baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite", delegate: d }, runningMode: "VIDEO", outputConfidenceMasks: true, outputCategoryMask: false }; };
       try { BG.seg = await mp.ImageSegmenter.createFromOptions(files, opts("GPU")); }
       catch (e) { BG.seg = await mp.ImageSegmenter.createFromOptions(files, opts("CPU")); }
+      toast("Stage ready ✓");
     } catch (e) { BG.failed = true; BG.seg = null; toast("Stage backgrounds need a newer browser"); pickBg("none"); }
     BG.loading = false;
   }
@@ -1287,7 +1288,7 @@
     an.getFloatTimeDomainData(pbuf);
     var n = pbuf.length, sum = 0, i, tau;
     for (i = 0; i < n; i++) sum += pbuf[i] * pbuf[i];
-    if (Math.sqrt(sum / n) < 0.012) return null;
+    if (Math.sqrt(sum / n) < 0.004) return null;
     var sr = S.ctx.sampleRate, tMin = Math.floor(sr / 1000), tMax = Math.min(Math.ceil(sr / 80), n >> 1), win = n - tMax, run = 0, best = -1;
     for (tau = 1; tau <= tMax; tau++) {
       var s = 0;
