@@ -268,6 +268,7 @@
             <div class="x-slider"><span data-i18n="reverb">Reverb</span><input type="range" id="reverb" min="0" max="100" value="0" /><output>0</output></div>
             <div class="x-slider"><span data-i18n="micVol">Mic volume</span><input type="range" id="micVol" min="0" max="150" value="100" /><output>100</output></div>
             <label class="x-switch"><input type="checkbox" id="monitor" /> <span data-i18n="monitor">Hear myself (headphones only)</span></label>
+            <div class="x-slider"><span data-i18n="vsync">Voice timing (ms)</span><input type="range" id="vsync" min="0" max="500" step="10" value="120" /><output id="vsyncOut">120</output></div>
             <p class="x-hint" data-i18n="phones">🎧 Use headphones: the music stays out of your mic and your recording sounds clean.</p>
           </div>
         </section>
@@ -445,6 +446,7 @@
     ytSpeaker: { en: "Play the song through your phone speaker (not headphones) so the music is recorded with your voice", kn: "ಸಂಗೀತ ನಿಮ್ಮ ಧ್ವನಿಯೊಂದಿಗೆ ರೆಕಾರ್ಡ್ ಆಗಲು ಹಾಡನ್ನು ಫೋನ್ ಸ್ಪೀಕರ್‌ನಲ್ಲಿ (ಹೆಡ್‌ಫೋನ್ ಅಲ್ಲ) ಪ್ಲೇ ಮಾಡಿ" },
     ytVia: { en: "Music in recording: via speaker", kn: "ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಸಂಗೀತ: ಸ್ಪೀಕರ್ ಮೂಲಕ" },
     ytViaTab: { en: "Music in recording: captured from this tab", kn: "ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಸಂಗೀತ: ಈ ಟ್ಯಾಬ್‌ನಿಂದ ನೇರವಾಗಿ" },
+    vsync: { en: "Voice timing (ms)", kn: "ಧ್ವನಿ ಸಮಯ (ms)" },
     ytCap: { en: "Capture YouTube audio (share this tab)", kn: "YouTube ಧ್ವನಿ ಸೆರೆಹಿಡಿಯಿರಿ (ಈ ಟ್ಯಾಬ್ ಹಂಚಿ)" },
     ytScoreHint: { en: "Lyrics come from the video. Your pitch lane shows your own voice, scored as a practice score.", kn: "ಸಾಹಿತ್ಯ ವೀಡಿಯೋದಲ್ಲೇ ಇದೆ. ಶ್ರುತಿ ಪಟ್ಟಿ ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ತೋರಿಸುತ್ತದೆ, ಅಭ್ಯಾಸ ಅಂಕವಾಗಿ." },
     ytBadLink: { en: "That doesn't look like a YouTube link.", kn: "ಇದು YouTube ಲಿಂಕ್‌ನಂತೆ ಕಾಣುತ್ತಿಲ್ಲ." },
@@ -535,7 +537,10 @@
         A.analyser = c.createAnalyser(); A.analyser.fftSize = 256; // music, for the visualiser
         A.meter = c.createAnalyser(); A.meter.fftSize = 1024;      // mic + music, for loudness
         A.musicGain = c.createGain();
-        A.musicGain.connect(c.destination); A.musicGain.connect(A.dest); A.musicGain.connect(A.analyser); A.musicGain.connect(A.meter);
+        A.bus = c.createGain(); A.lim = c.createDynamicsCompressor(); A.lim.threshold.value = -6; A.lim.knee.value = 4; A.lim.ratio.value = 12; A.lim.attack.value = 0.003; A.lim.release.value = 0.2; A.bus.connect(A.lim); A.lim.connect(A.dest);
+        A.musDelay = c.createDelay(1); A.musDelay.delayTime.value = 0.12; A.musRec = c.createGain(); A.musRec.gain.value = 0.8; A.musDelay.connect(A.musRec); A.musRec.connect(A.bus);
+        A.vox = c.createGain(); A.vox.gain.value = 1.6; A.vox.connect(A.bus);
+        A.musicGain.connect(c.destination); A.musicGain.connect(A.musDelay); A.musicGain.connect(A.analyser); A.musicGain.connect(A.meter);
         A.normal = c.createGain(); A.kara = c.createGain(); A.kara.gain.value = 0;
         A.normal.connect(A.musicGain); A.kara.connect(A.musicGain);
         // Karaoke: (L - R) above 150 Hz removes centred vocals; (L + R) below 150 Hz keeps the bass.
@@ -562,7 +567,7 @@
         A.comp.connect(A.delay); A.delay.connect(A.fb); A.fb.connect(A.delay); A.delay.connect(A.echoGain); A.echoGain.connect(A.micGain);
         A.conv = c.createConvolver(); A.revGain = c.createGain();
         A.comp.connect(A.conv); A.conv.connect(A.revGain); A.revGain.connect(A.micGain);
-        A.micGain.connect(A.dest); A.micGain.connect(A.meter);
+        A.micGain.connect(A.vox); A.micGain.connect(A.meter);
         A.monitor = c.createGain(); A.monitor.gain.value = 0; A.micGain.connect(A.monitor); A.monitor.connect(c.destination);
         // PITCH: raw mic (pre-effects) and the original song through a 200-1200 Hz band-pass, each on its own analyser.
         A.micPitch = c.createAnalyser(); A.micPitch.fftSize = 2048;
@@ -817,21 +822,44 @@
     if (S.camStream) return true;
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
-      S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } }, audio: false });
+      try { S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } }, audio: false }); }
+      catch (e1) { if (e1 && e1.name === "NotAllowedError") throw e1; S.camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); }
+      S.camStream.getVideoTracks().forEach(function (t) { t.addEventListener("ended", function () { S.camStream = null; $("camBtn").classList.remove("is-on"); toast("Camera stopped. Tap Camera to turn it back on."); }); });
+      if (S.autoAudio) { $("audioOnly").checked = false; S.autoAudio = false; }
       var v = $("camEl"); v.srcObject = S.camStream; await v.play().catch(function () {});
       tx($("camBtn"), "📷 Camera on"); $("camBtn").classList.add("is-on");
       return true;
     } catch (e) {
       toast(e && e.name === "NotAllowedError" ? "Camera blocked. Allow it in your browser, or use Audio only." : "No camera available. Switching to Audio only.");
+      if (!$("audioOnly").checked) S.autoAudio = true;
       $("audioOnly").checked = true; return false;
     }
+  }
+  function autoSync() { // voice reaches the recorder late by output + input latency; delay the music to match
+    try {
+      var tr = S.micStream && S.micStream.getAudioTracks()[0], st = tr && tr.getSettings ? tr.getSettings() : {};
+      var lat = (S.ctx.baseLatency || 0.01) + (S.ctx.outputLatency || 0.04) + (st.latency || 0.03);
+      if (S.syncManual == null) { var ms = Math.round(Math.min(0.4, Math.max(0.03, lat)) * 1000); $("vsync").value = ms; $("vsyncOut").textContent = ms; }
+      setSync();
+    } catch (e) {}
+  }
+  function setSync() { if (A.musDelay) A.musDelay.delayTime.value = (+$("vsync").value || 0) / 1000; }
+  async function resetMic() { // re-open the mic with echo cancellation matching the current mode
+    if (!S.micStream) return getMic();
+    var want = !(ytActive() && !Y.tab);
+    if (want === S.micAEC) return true;
+    try { A.micSrc.disconnect(); } catch (e) {}
+    S.micStream.getTracks().forEach(function (t) { t.stop(); }); S.micStream = null; A.micSrc = null;
+    return getMic();
   }
   async function getMic() {
     if (S.micStream) return true;
     if (!ensureCtx()) return false;
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
-      S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
+      S.micAEC = !(ytActive() && !Y.tab); // YouTube through the speaker: keep the music the mic hears
+      S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: S.micAEC, noiseSuppression: S.micAEC, autoGainControl: false } });
+      autoSync();
       A.micSrc = S.ctx.createMediaStreamSource(S.micStream); A.micSrc.connect(A.hp); A.micSrc.connect(A.micPitch);
       tx($("micBtn"), "🎙️ Mic on"); $("micBtn").classList.add("is-on");
       return true;
@@ -1267,7 +1295,8 @@
   }
   function ytPause() { try { if (Y.player && Y.player.pauseVideo) Y.player.pauseVideo(); } catch (e) {} }
   if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && !isMobile) $("ytCap").hidden = false;
-  $("ytCap").addEventListener("click", async function () {
+  $("ytCap").addEventListener("click", function () { captureTab(); });
+  async function captureTab() {
     if (!ensureCtx()) return;
     try {
       var st = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, preferCurrentTab: true });
@@ -1275,12 +1304,12 @@
       var au = st.getAudioTracks();
       if (!au.length) return toast("No tab audio was shared. Tick 'Share tab audio' and try again.");
       if (Y.tab) try { Y.tab.disconnect(); } catch (e) {}
-      Y.tab = S.ctx.createMediaStreamSource(new MediaStream([au[0]])); Y.tab.connect(A.dest);
+      Y.tab = S.ctx.createMediaStreamSource(new MediaStream([au[0]])); Y.tab.connect(A.musRec);
       au[0].addEventListener("ended", function () { try { Y.tab.disconnect(); } catch (e) {} Y.tab = null; $("ytVia").dataset.i18n = "ytVia"; applyLang(); });
       $("ytVia").dataset.i18n = "ytViaTab"; applyLang(); $("ytCap").classList.add("is-on");
       toast("YouTube audio is being captured. It will be recorded clean.");
     } catch (e) { if (!e || e.name !== "NotAllowedError") toast("No tab audio was shared. Tick 'Share tab audio' and try again."); }
-  });
+  }
 
   // ---------- Pitch scoring & coach ----------
   var pbuf = new Float32Array(2048), pdiff = new Float32Array(1025), P = null, lane = [], flash = null;
@@ -1447,14 +1476,18 @@
   }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   $("recBtn").addEventListener("click", startRecording);
+  $("vsync").addEventListener("input", function () { S.syncManual = +this.value; $("vsyncOut").textContent = this.value; setSync(); });
   $("stopBtn").addEventListener("click", stopRecording);
   async function startRecording() {
     if (S.recording || S.counting) return;
     if (!window.MediaRecorder || !cv.captureStream) return toast("Recording isn't supported in this browser. Try Chrome or the latest Safari.");
     if (!ensureCtx()) return;
-    var micOk = await getMic();
+    if (ytActive() && !Y.tab && !$("ytCap").hidden && !S.tabAsked) { S.tabAsked = true; await captureTab(); }
+    var micOk = await resetMic();
     if (!micOk) toast("Recording without your voice. Enable the mic to sing along.");
-    if (!$("audioOnly").checked) await getCamera();
+    if (S.autoAudio) $("audioOnly").checked = false;
+    if (!$("audioOnly").checked) { var camOk = await getCamera(); if (camOk) { var cv0 = $("camEl"); if (cv0.paused) await cv0.play().catch(function () {}); } }
+    else toast("Audio only is on, so the camera isn't recorded.");
     if (ytActive() && !Y.id) toast("Load a YouTube karaoke video first.");
     else if (!S.hasSong && !(D.on && D.usePartner) && !ytActive()) toast("No song loaded: recording a cappella.");
     try { clearTimeout(D.timer); pv.pause(); pv.currentTime = 0; } catch (e) {}
