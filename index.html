@@ -141,6 +141,12 @@
             <label class="x-switch"><input type="checkbox" id="audioOnly" /> Audio only (visualiser, no camera)</label>
             <div class="x-row"><button class="x-btn" id="camBtn">📷 Enable camera</button><button class="x-btn" id="micBtn">🎙️ Enable mic</button></div>
           </div>
+          <div class="x-card">
+            <h2>Stage background</h2>
+            <div class="x-chips" id="bgChips"></div>
+            <label class="x-switch"><input type="checkbox" id="beatReact" checked /> Beat react</label>
+            <p class="x-muted">Cuts you out of the camera and puts you on stage. In a duet it applies to your camera half.</p>
+          </div>
           <div class="x-card" id="resultCard" hidden>
             <h2>Your take</h2>
             <video class="x-vid" id="resultVid" controls playsinline></video>
@@ -515,7 +521,131 @@
   var cv = $("stage"), g = cv.getContext("2d"), logo = $("logoImg"), cam = $("camEl");
   var freq = new Uint8Array(128), tdata = new Float32Array(1024);
 
-  // BACKGROUNDS: phase 2 adds selectable stage backgrounds here (drawBackground picks one).
+  // BACKGROUNDS: stage backgrounds behind a MediaPipe person cutout.
+  var MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+  var BG = { kind: "none", seg: null, loading: false, frame: 0, b: 0, sp: 0, last: 0, hasMask: false, img: null };
+  function mkCanvas(w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+  var maskSm = mkCanvas(1, 1), maskG = maskSm.getContext("2d"), pl = mkCanvas(W, H), pg = pl.getContext("2d");
+  var BG_LIST = [["none", "None"], ["concert", "Concert Stage"], ["temple", "Temple Lamps"], ["stars", "Starry Night"], ["neon", "Neon"], ["blur", "Blur"]];
+  var bgBox = $("bgChips");
+  BG_LIST.forEach(function (o) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "x-btn" + (o[0] === "none" ? " is-on" : ""); b.textContent = o[1]; b.dataset.bg = o[0];
+    b.addEventListener("click", function () { pickBg(o[0]); });
+    bgBox.appendChild(b);
+  });
+  function pickBg(k) {
+    BG.kind = k;
+    bgBox.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x.dataset.bg === k); });
+    if (k !== "none") loadSeg();
+  }
+  async function loadSeg() {
+    if (BG.seg || BG.loading) return;
+    var gl = null; try { var tc = document.createElement("canvas"); gl = tc.getContext("webgl2") || tc.getContext("webgl"); } catch (e) {}
+    if (BG.failed || !gl) { BG.failed = true; toast("Stage backgrounds need a newer browser"); pickBg("none"); return; }
+    BG.loading = true; toast("Loading stage…");
+    try {
+      var mp = await import(MP);
+      var files = await mp.FilesetResolver.forVisionTasks(MP + "/wasm");
+      var opts = function (d) { return { baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite", delegate: d }, runningMode: "VIDEO", outputConfidenceMasks: true, outputCategoryMask: false }; };
+      try { BG.seg = await mp.ImageSegmenter.createFromOptions(files, opts("GPU")); }
+      catch (e) { BG.seg = await mp.ImageSegmenter.createFromOptions(files, opts("CPU")); }
+    } catch (e) { BG.failed = true; BG.seg = null; toast("Stage backgrounds need a newer browser"); pickBg("none"); }
+    BG.loading = false;
+  }
+  function beatLevel() {
+    if (!$("beatReact").checked || !A.meter) { BG.b += (0.25 - BG.b) * 0.1; return BG.b; }
+    A.meter.getFloatTimeDomainData(tdata);
+    var sum = 0; for (var i = 0; i < tdata.length; i++) sum += tdata[i] * tdata[i];
+    var tg = Math.min(1, Math.sqrt(sum / tdata.length) * 5);
+    BG.b = tg > BG.b ? BG.b + (tg - BG.b) * 0.6 : BG.b * 0.95 + tg * 0.05; // fast attack, slow decay
+    return BG.b;
+  }
+  function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function glowDot(c, x, y, r, col) { var gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gr; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  function lin(c, h, stops) { var gr = c.createLinearGradient(0, 0, 0, h); stops.forEach(function (s, i) { gr.addColorStop(i / (stops.length - 1), s); }); return gr; }
+  function bgDraw(c, k, w, h, t, b, sp) {
+    var i, x, y;
+    if (k === "concert") {
+      c.fillStyle = lin(c, h, ["#12041f", "#2a0b3d", "#0b0212"]); c.fillRect(0, 0, w, h);
+      c.globalCompositeOperation = "lighter";
+      var cols = [[224, 40, 122], [247, 162, 27], [80, 120, 255], [170, 60, 255]];
+      for (i = 0; i < 4; i++) {
+        var x0 = w * (0.14 + i * 0.24), a = Math.sin(t * 0.6 + i * 1.7) * 0.35, fy = h * 0.86, fx = x0 + Math.tan(a) * fy, sw = w * 0.16, col = cols[i];
+        var cg = c.createLinearGradient(x0, 0, fx, fy);
+        cg.addColorStop(0, "rgba(" + col + "," + (0.35 + 0.45 * b) + ")"); cg.addColorStop(1, "rgba(" + col + ",0.02)");
+        c.fillStyle = cg; c.beginPath(); c.moveTo(x0 - 8, -10); c.lineTo(x0 + 8, -10); c.lineTo(fx + sw, fy); c.lineTo(fx - sw, fy); c.closePath(); c.fill();
+        c.save(); c.translate(fx, fy); c.scale(1, 0.28); glowDot(c, 0, 0, sw * 1.4, "rgba(" + col + "," + (0.3 + 0.5 * b) + ")"); c.restore();
+      }
+      for (i = 0; i < 28; i++) { var tw = 0.5 + 0.5 * Math.sin(t * (2 + rnd(i) * 4) + i); glowDot(c, (i + 0.5) * w / 28, 14 + rnd(i + 9) * 10, 6 + 6 * b, "rgba(255,230,200," + (tw * (0.4 + 0.6 * b)) + ")"); }
+      for (i = 0; i < 40; i++) { y = h - ((sp * (40 + rnd(i) * 60) + rnd(i + 3) * h) % h); x = rnd(i + 7) * w + Math.sin(t + i) * 12; glowDot(c, x, y, 3 + rnd(i) * 5, "rgba(255,200,80," + (0.5 + 0.5 * b) + ")"); }
+    } else if (k === "temple") {
+      c.fillStyle = lin(c, h, ["#1e0503", "#4a1308", "#8a3c0c", "#c98a1f"]); c.fillRect(0, 0, w, h);
+      c.strokeStyle = "rgba(255,205,110," + (0.16 + 0.2 * b) + ")"; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(w * 0.12, h * 0.82); c.lineTo(w * 0.12, h * 0.36); c.quadraticCurveTo(w * 0.12, h * 0.12, w * 0.5, h * 0.08); c.quadraticCurveTo(w * 0.88, h * 0.12, w * 0.88, h * 0.36); c.lineTo(w * 0.88, h * 0.82); c.stroke();
+      c.globalCompositeOperation = "lighter";
+      for (i = 0; i < 20; i++) {
+        x = ((rnd(i) * w + Math.sin(t * 0.2 + i) * 40) % w + w) % w; y = h - ((t * (6 + rnd(i + 2) * 10) + rnd(i + 5) * h) % h);
+        var fl = 0.7 + 0.3 * Math.sin(t * 5 + i * 3);
+        glowDot(c, x, y, 20 + rnd(i + 1) * 40 * (1 + 0.4 * b), "rgba(255," + (150 + Math.floor(rnd(i) * 60)) + ",60," + (0.25 + 0.35 * b) * fl + ")");
+      }
+    } else if (k === "stars") {
+      c.fillStyle = lin(c, h, ["#030820", "#0b1640", "#1a2a5c"]); c.fillRect(0, 0, w, h);
+      c.globalCompositeOperation = "lighter";
+      glowDot(c, w * 0.76, h * 0.13, 70 + 40 * b, "rgba(235,240,255,0.55)"); glowDot(c, w * 0.76, h * 0.13, 26, "rgba(255,255,240,0.9)");
+      c.fillStyle = "#fff";
+      for (i = 0; i < 120; i++) { c.globalAlpha = (0.3 + 0.7 * Math.abs(Math.sin(t * (0.6 + rnd(i) * 2) + i))) * (0.7 + 0.3 * b); c.fillRect(rnd(i + 11) * w, rnd(i + 23) * h * 0.85, 1.5 + rnd(i) * 2, 1.5 + rnd(i) * 2); }
+      c.globalAlpha = 1;
+      var ph = (t % 7) / 1.1, n = Math.floor(t / 7);
+      if (ph < 1) { var sx = w * (0.1 + rnd(n) * 0.5) + ph * w * 0.5, sy = h * (0.05 + rnd(n + 1) * 0.2) + ph * h * 0.2, gs = c.createLinearGradient(sx - 120, sy - 48, sx, sy);
+        gs.addColorStop(0, "rgba(255,255,255,0)"); gs.addColorStop(1, "rgba(255,255,255," + (1 - ph) + ")"); c.strokeStyle = gs; c.lineWidth = 3; c.beginPath(); c.moveTo(sx - 120, sy - 48); c.lineTo(sx, sy); c.stroke(); }
+    } else if (k === "neon") {
+      c.fillStyle = "#000"; c.fillRect(0, 0, w, h);
+      c.globalCompositeOperation = "lighter"; c.lineCap = "round";
+      var nc = ["#ff2bd6", "#ff9a1f", "#20e3ff"];
+      for (i = 0; i < 3; i++) {
+        c.strokeStyle = nc[i]; c.shadowColor = nc[i]; c.shadowBlur = 20 + 30 * b; c.lineWidth = 5 + 4 * b;
+        c.beginPath(); c.arc(w / 2, h * 0.4, w * (0.2 + i * 0.13) * (1 + 0.08 * Math.sin(t * 2 + i) + 0.12 * b), 0, Math.PI * 2); c.stroke();
+        y = ((t * 60 * (1 + b) + i * h / 3) % h); c.globalAlpha = 0.6; c.beginPath(); c.moveTo(w * 0.05, y); c.lineTo(w * 0.95, y); c.stroke(); c.globalAlpha = 1;
+      }
+      c.shadowBlur = 0;
+    }
+    c.globalCompositeOperation = "source-over";
+  }
+  function stageCam(now, x, y, w, h) {
+    var vw = cam.videoWidth, vh = cam.videoHeight;
+    if (BG.kind === "none" || !BG.seg || !vw || !vh) return w === W && h === H ? drawCamera() : cover(cam, x, y, w, h, true);
+    if (BG.frame++ % 2 === 0 && cam.readyState >= 2) {
+      try {
+        var r = BG.seg.segmentForVideo(cam, performance.now()), m = r.confidenceMasks && r.confidenceMasks[0];
+        if (m) {
+          var f = m.getAsFloat32Array();
+          if (maskSm.width !== m.width || maskSm.height !== m.height || !BG.img) { maskSm.width = m.width; maskSm.height = m.height; BG.img = maskG.createImageData(m.width, m.height); }
+          var d = BG.img.data;
+          for (var i = 0; i < f.length; i++) { var o = i * 4; d[o] = d[o + 1] = d[o + 2] = 255; d[o + 3] = Math.max(0, Math.min(255, (f[i] - 0.25) * 400)); }
+          maskG.putImageData(BG.img, 0, 0); BG.hasMask = true;
+        }
+        if (r.close) r.close();
+      } catch (e) {}
+    }
+    if (!BG.hasMask) return cover(cam, x, y, w, h, true);
+    var b = beatLevel(), t = now / 1000, dt = Math.min(0.1, Math.max(0, t - BG.last)); BG.last = t; BG.sp += dt * (1 + 2 * b);
+    var s = Math.max(w / vw, h / vh), dw = vw * s, dh = vh * s, ox = (w - dw) / 2, oy = (h - dh) / 2;
+    if (pl.width !== w || pl.height !== h) { pl.width = w; pl.height = h; }
+    pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = "source-over"; pg.clearRect(0, 0, w, h);
+    pg.setTransform(-1, 0, 0, 1, w, 0); pg.drawImage(cam, ox, oy, dw, dh);
+    pg.globalCompositeOperation = "destination-in"; pg.imageSmoothingEnabled = true; pg.imageSmoothingQuality = "high";
+    pg.drawImage(maskSm, ox, oy, dw, dh);
+    pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = "source-over";
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y);
+    if (BG.kind === "blur") {
+      g.save(); g.filter = "blur(14px)"; g.translate(w, 0); g.scale(-1, 1); g.drawImage(cam, ox - 20, oy - 20, dw + 40, dh + 40); g.restore(); g.filter = "none";
+    } else bgDraw(g, BG.kind, w, h, t, b, BG.sp);
+    if (BG.kind === "concert" || BG.kind === "neon") { g.shadowColor = BG.kind === "neon" ? "rgba(32,227,255,0.9)" : "rgba(247,162,27,0.85)"; g.shadowBlur = 24 + 36 * b; }
+    g.drawImage(pl, 0, 0);
+    g.restore();
+    return true;
+  }
   function drawBackground(now) {
     var hue = (now / 80) % 360;
     var grd = g.createLinearGradient(0, 0, W, H);
@@ -629,7 +759,7 @@
   function drawDuet(now, useCam) {
     var side = D.layout === "side", r1 = side ? [0, 0, W / 2, H] : [0, 0, W, H / 2], r2 = side ? [W / 2, 0, W / 2, H] : [0, H / 2, W, H / 2];
     var me = D.usePartner ? r2 : r1, pr = D.usePartner ? r1 : r2;
-    if (!(useCam && cover(cam, me[0], me[1], me[2], me[3], true))) { g.save(); g.beginPath(); g.rect(me[0], me[1], me[2], me[3]); g.clip(); drawBackground(now); g.restore(); }
+    if (!(useCam && stageCam(now, me[0], me[1], me[2], me[3]))) { g.save(); g.beginPath(); g.rect(me[0], me[1], me[2], me[3]); g.clip(); drawBackground(now); g.restore(); }
     if (!(D.usePartner && partnerHalf(pr, side))) partnerHolder(now, pr[0], pr[1], pr[2], pr[3]);
     g.save(); g.shadowColor = "#F7A21B"; g.shadowBlur = 18; g.fillStyle = "#FFE2B0";
     if (side) g.fillRect(W / 2 - 2, 0, 4, H); else g.fillRect(0, H / 2 - 2, W, 4);
@@ -682,7 +812,7 @@
       var time = (D.on && D.usePartner ? pv.currentTime : song.currentTime) || 0;
       var useCam = !$("audioOnly").checked && S.camStream;
       if (D.on) drawDuet(now, useCam);
-      else if (!useCam || !drawCamera()) drawBackground(now);
+      else if (!useCam || !stageCam(now, 0, 0, W, H)) drawBackground(now);
       // readability fade behind lyrics
       var fade = g.createLinearGradient(0, 900, 0, H); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgba(0,0,0,0.6)");
       g.fillStyle = fade; g.fillRect(0, 900, W, H - 900);
