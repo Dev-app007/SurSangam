@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>SurSangam · Where voices meet</title>
-    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23140a16'/%3E%3Crect x='24' y='12' width='16' height='28' rx='8' fill='%23f7a21b'/%3E%3Cpath d='M16 32a16 16 0 0 0 32 0M32 48v6' stroke='%23e0287a' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
     <meta name="theme-color" content="#1a0b1e" />
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="icon-192.png" />
@@ -43,11 +43,11 @@
       .x-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background-color: var(--x-saffron); background-image: var(--x-grad-btn); color: #1a0b18; font: var(--type-tag); margin-right: 8px; }
       .x-muted { color: var(--x-dim); font: var(--type-small); }
       .x-big { min-height: 56px; border: 0; border-radius: var(--r-pill); background-color: var(--x-saffron); background-image: var(--x-grad-btn); color: #1a0b18; font: var(--type-body-strong); font-size: 17px; padding: 0 28px; cursor: pointer; box-shadow: 0 8px 30px rgba(224, 40, 122, 0.35); }
-      .x-btn { min-height: var(--tap, 44px); border: 1px solid var(--x-line); border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.06); color: var(--x-ink); font: var(--type-label); padding: 0 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+      .x-btn { min-height: var(--tap, 44px); border: 1px solid var(--x-line); border-radius: var(--r-pill); background: #35203a; color: var(--x-ink); font: var(--type-label); padding: 0 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
       .x-btn:active, .x-big:active { transform: scale(0.97); }
       .x-btn.is-on { background-color: var(--x-saffron); background-image: var(--x-grad-btn); color: #1a0b18; border-color: transparent; }
       .x-btn[disabled] { opacity: 0.45; cursor: default; }
-      .x-rec { background: var(--x-magenta); border-color: transparent; color: #fff; }
+      .x-rec { background: #c81f6a; border-color: transparent; color: #fff; }
       .x-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .x-row > .x-grow { flex: 1 1 auto; }
       .x-file { position: relative; overflow: hidden; }
@@ -106,12 +106,19 @@
       .x-score__grade { font: var(--type-heading); color: var(--x-ink); }
       .x-score ul { grid-column: 1 / -1; margin: 6px 0 0; padding-left: 18px; font: var(--type-small); color: var(--x-ink); display: grid; gap: 4px; }
       [hidden] { display: none !important; }
+      /* Practice & Look */
+      #loopBox { display: grid; gap: 12px; }
+      #keyDown, #keyUp { min-width: var(--tap, 44px); padding: 0; font-size: 18px; }
+      .x-keyout { min-width: 48px; text-align: center; font-family: "Geist Mono", monospace; font-size: 15px; }
+      .x-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 240px; overflow-y: auto; }
+      .x-lines .x-btn { width: 100%; justify-content: flex-start; text-align: left; border-radius: var(--r-s); padding: 8px 12px; font-family: var(--x-kn); }
+      .x-lines .x-btn small { font-family: "Geist Mono", monospace; font-size: 12px; opacity: 0.7; min-width: 40px; }
       /* Language switch */
       .x-lang { display: flex; align-items: center; gap: 2px; }
       .x-lang i { font-style: normal; color: var(--x-dim); }
       .x-lang button { min-height: var(--tap, 44px); min-width: var(--tap, 44px); padding: 0 8px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--x-dim); font: var(--type-label); cursor: pointer; }
       .x-lang button[data-lang="kn"] { font-family: var(--x-kn); }
-      .x-lang button.is-on { color: var(--x-ink); background: rgba(255, 255, 255, 0.1); }
+      .x-lang button.is-on { color: var(--x-ink); background: #3a2a3d; }
       html[lang="kn"] :is(.x-app, .x-tabs, .x-toast) :not(.x-time):not(output):not(.x-recbar *), html[lang="kn"] .x-toast { font-family: var(--x-kn), var(--sans); }
       @media (prefers-reduced-motion: reduce) { .x-logo, .x-splash img, .x-recbar i { animation: none; } }
     </style>
@@ -160,6 +167,8 @@
             <div class="x-meter" aria-label="Loudness"><div id="meter"></div></div>
             <label class="x-switch"><input type="checkbox" id="audioOnly" /> <span data-i18n="audioOnly">Audio only (visualiser, no camera)</span></label>
             <label class="x-switch"><input type="checkbox" id="laneOn" checked /> <span data-i18n="lane">Show pitch lane</span></label>
+            <label class="x-switch"><input type="checkbox" id="titleCard" checked /> <span data-i18n="titleCard">Title card</span></label>
+            <p class="x-muted" data-i18n="titleHint">Opens your video with a 3 s title and closes it with a 2 s outro.</p>
             <div class="x-row"><button class="x-btn" id="camBtn" data-i18n="cam">📷 Enable camera</button><button class="x-btn" id="micBtn" data-i18n="mic">🎙️ Enable mic</button></div>
           </div>
           <div class="x-card">
@@ -167,6 +176,20 @@
             <div class="x-chips" id="bgChips"></div>
             <label class="x-switch"><input type="checkbox" id="beatReact" checked /> <span data-i18n="beat">Beat react</span></label>
             <p class="x-muted" data-i18n="bgHint">Cuts you out of the camera and puts you on stage. In a duet it applies to your camera half.</p>
+          </div>
+          <div class="x-card">
+            <h2 data-i18n="look">Look</h2>
+            <div class="x-slider"><span data-i18n="beauty">Beauty</span><input type="range" id="beauty" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="brighten">Brighten</span><input type="range" id="brighten" min="0" max="100" value="0" /><output>0</output></div>
+            <p class="x-muted" data-i18n="lookGrade">Colour grade</p>
+            <div class="x-chips" id="gradeChips">
+              <button class="x-btn is-on" type="button" data-grade="" data-i18n="pNatural">Natural</button>
+              <button class="x-btn" type="button" data-grade="sepia(0.3) saturate(1.35) hue-rotate(-8deg)" data-i18n="gWarm">Warm Gold</button>
+              <button class="x-btn" type="button" data-grade="saturate(0.9) hue-rotate(12deg) brightness(1.03)" data-i18n="gCool">Cool</button>
+              <button class="x-btn" type="button" data-grade="sepia(0.5) saturate(0.8) contrast(0.92)" data-i18n="gVintage">Vintage</button>
+              <button class="x-btn" type="button" data-grade="grayscale(1) contrast(1.12)" data-i18n="gBw">B&amp;W</button>
+            </div>
+            <p class="x-muted" data-i18n="lookHint">Applies to your camera only, never to the lyrics.</p>
           </div>
           <div class="x-card" id="resultCard" hidden>
             <h2 data-i18n="take">Your take</h2>
@@ -190,6 +213,10 @@
             <label class="x-switch"><input type="checkbox" id="karaoke" /> <span data-i18n="karaoke">Karaoke mode (reduce vocals)</span></label>
             <p class="x-muted" data-i18n="karaHint">Works best on stereo tracks with centred vocals; bass under 150 Hz is kept.</p>
             <div class="x-slider"><span data-i18n="musicVol">Music volume</span><input type="range" id="musicVol" min="0" max="150" value="90" /><output>90</output></div>
+            <div class="x-row"><span class="x-grow" data-i18n="key">Key</span><button class="x-btn" type="button" id="keyDown" aria-label="Key down">−</button><output class="x-keyout" id="keyOut">0</output><button class="x-btn" type="button" id="keyUp" aria-label="Key up">+</button></div>
+            <p class="x-muted" data-i18n="keyNote">Key change also shifts tempo slightly</p>
+            <p class="x-muted" data-i18n="speed">Practice speed</p>
+            <div class="x-chips" id="speedChips"><button class="x-btn" type="button" data-speed="0.75">0.75×</button><button class="x-btn" type="button" data-speed="0.9">0.9×</button><button class="x-btn is-on" type="button" data-speed="1">1×</button></div>
             <input class="x-input" id="singer" placeholder="Singer name (shown on video)" data-i18n-ph="singerPh" />
           </div>
 
@@ -199,6 +226,15 @@
             <div class="x-row">
               <button class="x-btn" id="syncBtn">👆 Tap to sync</button>
               <span class="x-muted x-grow" id="lyricInfo">No lyrics yet</span>
+            </div>
+            <div id="loopBox" hidden>
+              <p class="x-muted" data-i18n="loopHint">Tap a line to loop it, with a 0.5 s lead-in.</p>
+              <ol class="x-lines" id="lineList"></ol>
+              <div class="x-row">
+                <label class="x-switch x-grow"><input type="checkbox" id="loopOn" disabled /> <span data-i18n="loopLine">Loop this line</span></label>
+                <button class="x-btn" type="button" id="clearLoop" data-i18n="clearLoop">Clear loop</button>
+              </div>
+              <p class="x-score__grade" id="loopScore" hidden></p>
             </div>
           </div>
 
@@ -362,7 +398,20 @@
     m36: { en: "Share failed, so it's downloading instead.", kn: "ಹಂಚಿಕೆ ವಿಫಲವಾಯಿತು, ಹಾಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ." },
     m37: { en: "Record a take first, then save it.", kn: "ಮೊದಲು ರೆಕಾರ್ಡ್ ಮಾಡಿ, ನಂತರ ಉಳಿಸಿ." }, m38: { en: "Record a take first, then share it.", kn: "ಮೊದಲು ರೆಕಾರ್ಡ್ ಮಾಡಿ, ನಂತರ ಹಂಚಿಕೊಳ್ಳಿ." },
     m39: { en: "Can't play this one here.", kn: "ಇದನ್ನು ಇಲ್ಲಿ ಪ್ಲೇ ಮಾಡಲಾಗದು." }, m40: { en: "Deleted.", kn: "ಅಳಿಸಲಾಗಿದೆ." },
-    m41: { en: "Something went wrong, but you can keep singing.", kn: "ಏನೋ ತಪ್ಪಾಯಿತು, ಆದರೂ ನೀವು ಹಾಡುತ್ತಲೇ ಇರಬಹುದು." }
+    m41: { en: "Something went wrong, but you can keep singing.", kn: "ಏನೋ ತಪ್ಪಾಯಿತು, ಆದರೂ ನೀವು ಹಾಡುತ್ತಲೇ ಇರಬಹುದು." },
+    key: { en: "Key", kn: "ಶ್ರುತಿ" }, keyNote: { en: "Key change also shifts tempo slightly", kn: "ಶ್ರುತಿ ಬದಲಾವಣೆಯಿಂದ ವೇಗವೂ ಸ್ವಲ್ಪ ಬದಲಾಗುತ್ತದೆ" },
+    speed: { en: "Practice speed", kn: "ಅಭ್ಯಾಸದ ವೇಗ" },
+    loopHint: { en: "Tap a line to loop it, with a 0.5 s lead-in.", kn: "ಪುನರಾವರ್ತಿಸಲು ಸಾಲನ್ನು ತಟ್ಟಿ, 0.5 ಸೆಕೆಂಡ್ ಮುಂಚಿತವಾಗಿ ಶುರುವಾಗುತ್ತದೆ." },
+    loopLine: { en: "Loop this line", kn: "ಈ ಸಾಲನ್ನು ಪುನರಾವರ್ತಿಸಿ" }, clearLoop: { en: "Clear loop", kn: "ಪುನರಾವರ್ತನೆ ತೆರವುಗೊಳಿಸಿ" },
+    loopPass: { en: "Pass {n}: ♪ {s} · best ♪ {b}", kn: "ಸುತ್ತು {n}: ಅಂಕ {s} · ಉತ್ತಮ {b}" },
+    look: { en: "Look", kn: "ನೋಟ" }, beauty: { en: "Beauty", kn: "ಸೌಂದರ್ಯ" }, brighten: { en: "Brighten", kn: "ಪ್ರಕಾಶ" },
+    lookGrade: { en: "Colour grade", kn: "ಬಣ್ಣದ ಛಾಯೆ" }, gWarm: { en: "Warm Gold", kn: "ಬೆಚ್ಚನೆಯ ಚಿನ್ನ" }, gCool: { en: "Cool", kn: "ತಂಪು" },
+    gVintage: { en: "Vintage", kn: "ಹಳೆಯ ಶೈಲಿ" }, gBw: { en: "B&W", kn: "ಕಪ್ಪು-ಬಿಳುಪು" },
+    lookHint: { en: "Applies to your camera only, never to the lyrics.", kn: "ನಿಮ್ಮ ಕ್ಯಾಮೆರಾಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ, ಸಾಹಿತ್ಯಕ್ಕೆ ಅಲ್ಲ." },
+    titleCard: { en: "Title card", kn: "ಶೀರ್ಷಿಕೆ ಕಾರ್ಡ್" },
+    titleHint: { en: "Opens your video with a 3 s title and closes it with a 2 s outro.", kn: "ವೀಡಿಯೋ 3 ಸೆಕೆಂಡ್ ಶೀರ್ಷಿಕೆಯಿಂದ ಶುರುವಾಗಿ 2 ಸೆಕೆಂಡ್ ಸಮಾಪನದೊಂದಿಗೆ ಮುಗಿಯುತ್ತದೆ." },
+    outroTag: { en: "SurSangam · Where voices meet", kn: "SurSangam · ಸ್ವರಗಳ ಸಂಗಮ" }, outroScore: { en: "Score ♪ {n}", kn: "ಅಂಕ {n}" },
+    keyDown: { en: "Key down", kn: "ಶ್ರುತಿ ಇಳಿಸಿ" }, keyUp: { en: "Key up", kn: "ಶ್ರುತಿ ಏರಿಸಿ" }
   };
   var BY_EN = {}; Object.keys(I18N).forEach(function (k) { BY_EN[I18N[k].en] = k; });
   var LANG = "";
@@ -590,6 +639,24 @@
       else song.pause();
     } catch (e) { toast("Playback failed."); }
   });
+  // Key and practice speed. A key shift resamples (pitch and tempo move together); speed alone keeps pitch.
+  // The pitch lane still compares correctly at any key, since it reads the live, shifted audio.
+  var K = { key: 0, speed: 1 };
+  function applyRate() {
+    var pp = K.key === 0, r = Math.pow(2, K.key / 12) * K.speed;
+    song.preservesPitch = pp; song.mozPreservesPitch = pp; song.webkitPreservesPitch = pp;
+    song.defaultPlaybackRate = r; song.playbackRate = r;
+    $("keyOut").textContent = (K.key > 0 ? "+" : "") + K.key;
+  }
+  song.addEventListener("loadedmetadata", applyRate);
+  $("keyDown").addEventListener("click", function () { K.key = Math.max(-6, K.key - 1); applyRate(); });
+  $("keyUp").addEventListener("click", function () { K.key = Math.min(6, K.key + 1); applyRate(); });
+  document.querySelectorAll("[data-speed]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      K.speed = parseFloat(b.dataset.speed); applyRate();
+      document.querySelectorAll("[data-speed]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+    });
+  });
 
   // ---------- Lyrics ----------
   function parseLyrics(text) {
@@ -612,7 +679,54 @@
     tx($("syncBtn"), "👆 Tap to sync");
     $("syncBtn").disabled = !S.lines.length || r.lrc;
     tx($("lyricInfo"), !S.lines.length ? "No lyrics yet" : r.lrc ? "{n} timed lines (LRC) ✓" : "{n} lines. Tap to sync while the song plays.", { n: S.lines.length });
+    renderLines(r.lrc);
   }
+  // ---------- Practice loop: tap a synced line to loop it ----------
+  var LP = { i: -1, a: 0, b: 0, pass: 0, best: 0, snap: null, ref: null };
+  function renderLines(lrc) {
+    var ol = $("lineList"); ol.innerHTML = ""; clearLoop();
+    $("loopBox").hidden = !lrc || !S.lines.length;
+    if ($("loopBox").hidden) return;
+    S.lines.forEach(function (l, i) {
+      var li = document.createElement("li"), b = document.createElement("button"), sm = document.createElement("small");
+      b.type = "button"; b.className = "x-btn"; sm.textContent = fmt(l.t); b.append(sm, document.createTextNode(l.text));
+      b.addEventListener("click", function () { setLoop(i); });
+      li.appendChild(b); ol.appendChild(li);
+    });
+  }
+  function setLoop(i) {
+    if (S.recording) return toast("Stop the recording first.");
+    if (!ensureCtx()) return;
+    var next = S.lines[i + 1];
+    LP.i = i; LP.a = Math.max(0, S.lines[i].t - 0.5); LP.b = next ? next.t : (song.duration || S.lines[i].t + 6) - 0.1;
+    LP.pass = 0; LP.best = 0; $("loopScore").hidden = true;
+    $("loopOn").disabled = false; $("loopOn").checked = true;
+    $("lineList").querySelectorAll(".x-btn").forEach(function (b, k) { b.classList.toggle("is-on", k === i); });
+    try { song.currentTime = LP.a; var p = song.play(); if (p) p.catch(function () {}); } catch (e) {}
+    lineSnap();
+  }
+  function clearLoop() {
+    LP.i = -1; $("loopOn").checked = false; $("loopOn").disabled = true; $("loopScore").hidden = true;
+    $("lineList").querySelectorAll(".x-btn").forEach(function (b) { b.classList.remove("is-on"); });
+  }
+  $("clearLoop").addEventListener("click", clearLoop);
+  function lineSnap() { var o = P && P.lines && P.lines[LP.i]; LP.ref = o || null; LP.snap = o ? Object.assign({}, o) : null; }
+  function passEnd() { // score only this pass: the line's tally now, minus its tally at the pass start
+    var o = P && P.lines && P.lines[LP.i];
+    if (o) {
+      var base = o === LP.ref && LP.snap ? LP.snap : blank(), d = {};
+      Object.keys(blank()).forEach(function (k) { d[k] = o[k] - base[k]; });
+      if (d.n >= 10) {
+        var sc = scoreOf(d).score; LP.pass++; LP.best = Math.max(LP.best, sc);
+        tx($("loopScore"), "Pass {n}: ♪ {s} · best ♪ {b}", { n: LP.pass, s: sc, b: LP.best }); $("loopScore").hidden = false;
+      }
+    }
+    lineSnap();
+  }
+  setInterval(function () {
+    if (LP.i < 0 || !$("loopOn").checked || S.recording || song.paused) return;
+    if (song.currentTime >= LP.b) { passEnd(); song.currentTime = LP.a; }
+  }, 50);
   $("lyrics").addEventListener("input", refreshLyrics);
   $("syncBtn").addEventListener("click", function () {
     if (!S.hasSong) return toast("Load a song first, then sync along with it.");
@@ -799,7 +913,7 @@
     var s = Math.max(w / vw, h / vh), dw = vw * s, dh = vh * s, ox = (w - dw) / 2, oy = (h - dh) / 2;
     if (pl.width !== w || pl.height !== h) { pl.width = w; pl.height = h; }
     pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = "source-over"; pg.clearRect(0, 0, w, h);
-    pg.setTransform(-1, 0, 0, 1, w, 0); pg.drawImage(cam, ox, oy, dw, dh);
+    pg.setTransform(-1, 0, 0, 1, w, 0); camDraw(pg, ox, oy, dw, dh);
     pg.globalCompositeOperation = "destination-in"; pg.imageSmoothingEnabled = true; pg.imageSmoothingQuality = "high";
     pg.drawImage(maskSm, ox, oy, dw, dh);
     pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = "source-over";
@@ -837,8 +951,31 @@
     var vw = cam.videoWidth, vh = cam.videoHeight;
     if (!vw || !vh) { g.fillStyle = "#140A16"; g.fillRect(0, 0, W, H); return false; }
     var s = Math.max(W / vw, H / vh), dw = vw * s, dh = vh * s;
-    g.save(); g.translate(W, 0); g.scale(-1, 1); g.drawImage(cam, (W - dw) / 2, (H - dh) / 2, dw, dh); g.restore();
+    g.save(); g.translate(W, 0); g.scale(-1, 1); camDraw(g, (W - dw) / 2, (H - dh) / 2, dw, dh); g.restore();
     return true;
+  }
+  // ---------- Look: filters for the camera layer only ----------
+  var LOOK = { grade: "", f: "", beauty: 0 };
+  function lookUpdate() {
+    var br = +$("brighten").value;
+    LOOK.beauty = +$("beauty").value;
+    LOOK.f = ((br ? "brightness(" + (1 + br * 0.004).toFixed(3) + ") contrast(" + (1 + br * 0.002).toFixed(3) + ") " : "") + LOOK.grade).trim();
+  }
+  ["beauty", "brighten"].forEach(function (id) { $(id).addEventListener("input", function () { bindOut(this); lookUpdate(); }); });
+  document.querySelectorAll("[data-grade]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      LOOK.grade = b.dataset.grade; lookUpdate();
+      document.querySelectorAll("[data-grade]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+    });
+  });
+  function camDraw(c, x, y, w, h) {
+    c.filter = LOOK.f || "none"; c.drawImage(cam, x, y, w, h);
+    if (LOOK.beauty > 0) { // soft skin: a blurred copy laid over at low opacity
+      c.save(); c.globalAlpha = LOOK.beauty / 100 * 0.5;
+      c.filter = "blur(" + (3 + LOOK.beauty * 0.03).toFixed(1) + "px)" + (LOOK.f ? " " + LOOK.f : "");
+      c.drawImage(cam, x, y, w, h); c.restore();
+    }
+    c.filter = "none";
   }
   function wrap(text, maxW) {
     var words = text.split(/\s+/), rows = [], row = "";
@@ -885,6 +1022,37 @@
     g.fillStyle = "#F7A21B"; g.font = "500 30px " + FONT; g.fillText("🎤 " + ($("singer").value.trim() || L("SurSangam singer")).slice(0, 30), 72, 916);
     g.restore();
   }
+  // ---------- Title card (first 3 s) and outro (last 2 s), drawn so they're recorded ----------
+  function card(a, lines, logoY) {
+    g.save(); g.globalAlpha = a;
+    var grd = g.createLinearGradient(0, 0, W, H); grd.addColorStop(0, "#2a0f2c"); grd.addColorStop(1, "#140a16");
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    var s = 0.85 + 0.15 * Math.min(1, a * 1.2);
+    if (logo.complete && logo.naturalWidth) g.drawImage(logo, W / 2 - 130 * s, logoY - 130 * s, 260 * s, 260 * s);
+    g.textAlign = "center"; g.textBaseline = "middle";
+    lines.forEach(function (l, i) { g.font = l[1] + FONT; g.fillStyle = l[2]; g.fillText(l[0], W / 2, logoY + 200 + i * 70 + (1 - a) * 30); });
+    g.restore();
+  }
+  function drawTitleCard(rt) {
+    if (rt > 3) return;
+    var a = Math.min(1, (3 - rt) / 0.8); // holds, then fades into the camera over the last 0.8 s
+    var lines = [];
+    if (S.songTitle) lines.push([S.songTitle.slice(0, 26), "700 52px ", "#fff"]);
+    lines.push(["🎤 " + ($("singer").value.trim() || L("SurSangam singer")).slice(0, 30), "500 36px ", "#F7A21B"]);
+    card(a, lines, 500 - Math.max(0, 0.6 - rt) * 80);
+  }
+  function outroOn(time) {
+    if (S.ending) return true;
+    var d = D.on && D.usePartner ? pv.duration : S.hasSong ? song.duration : 0;
+    return !!(d && isFinite(d) && time > d - 2);
+  }
+  function drawOutro(now, time) {
+    var d = D.on && D.usePartner ? pv.duration : song.duration;
+    var a = Math.min(1, S.ending ? (now - S.ending) / 400 : (time - (d - 2)) / 0.4); if (a <= 0) return;
+    var lines = [[L("SurSangam · Where voices meet"), "700 40px ", "#fff"]];
+    if (P && P.n >= 20) lines.push([L("Score ♪ {n}", { n: scoreOf(P).score }), "800 56px ", "#F7A21B"]);
+    card(a, lines, 480);
+  }
   // ---------- Duet ----------
   var pv = $("partnerEl"), D = { on: false, usePartner: false, layout: "side", src: null, url: null, title: "", timer: 0 };
   function cover(src, x, y, w, h, mirror) {
@@ -893,7 +1061,9 @@
     var s = Math.max(w / vw, h / vh), dw = vw * s, dh = vh * s;
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
     if (mirror) { g.translate(2 * x + w, 0); g.scale(-1, 1); }
-    g.drawImage(src, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); g.restore();
+    if (src === cam) camDraw(g, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    else g.drawImage(src, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    g.restore();
     return true;
   }
   function partnerHolder(now, x, y, w, h) {
@@ -1102,9 +1272,11 @@
       // readability fade behind lyrics
       var fade = g.createLinearGradient(0, 900, 0, H); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgba(0,0,0,0.6)");
       g.fillStyle = fade; g.fillRect(0, 900, W, H - 900);
-      drawLowerThird(time);
+      var tc = $("titleCard").checked;
+      if (!tc) drawLowerThird(time);
       drawLyrics(time);
       drawLane(now);
+      if (tc && S.recording) { drawTitleCard((now - S.recStart) / 1000); if (outroOn(time)) drawOutro(now, time); }
       if (logo.complete && logo.naturalWidth) { g.globalAlpha = 0.8; g.drawImage(logo, W - 112, 28, 84, 84); g.globalAlpha = 1; }
       g.textAlign = "right"; g.textBaseline = "alphabetic"; g.font = "600 22px system-ui, sans-serif"; g.fillStyle = "rgba(255,255,255,0.75)";
       g.fillText("SurSangam", W - 122, 78);
@@ -1167,8 +1339,16 @@
       toast("Couldn't start recording: " + (e.message || "unknown error"));
     }
   }
-  function stopRecording() {
+  function stopRecording(force) {
     if (!S.recording) return;
+    var time = (D.on && D.usePartner ? pv.currentTime : song.currentTime) || 0;
+    if (force !== true && $("titleCard").checked && !outroOn(time)) { // play the 2 s outro, then stop
+      S.ending = performance.now(); $("stopBtn").disabled = true;
+      setTimeout(function () { stopRecording(true); }, 2000);
+      return;
+    }
+    if (force !== true && S.ending) return;
+    S.ending = 0;
     S.recording = false;
     try { S.lastScore = summarize(); } catch (e) { S.lastScore = null; }
     try { S.recorder.stop(); } catch (e) { toast("Couldn't stop cleanly; saving what we have."); finishRecording(); }
