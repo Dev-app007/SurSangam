@@ -96,6 +96,11 @@
       .x-splash img { width: 120px; height: 120px; object-fit: contain; animation: x-pulse 1.6s ease-in-out infinite; }
       .x-splash p { font-family: var(--x-kn); color: var(--x-dim); }
       .x-splash.is-gone { opacity: 0; pointer-events: none; }
+      /* Pitch results */
+      .x-score { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; background: var(--x-bg2); border-radius: var(--r-m); padding: 14px; }
+      .x-score__big { font: var(--type-display); color: var(--x-saffron); line-height: 1; }
+      .x-score__grade { font: var(--type-heading); color: var(--x-ink); }
+      .x-score ul { grid-column: 1 / -1; margin: 6px 0 0; padding-left: 18px; font: var(--type-small); color: var(--x-ink); display: grid; gap: 4px; }
       @media (prefers-reduced-motion: reduce) { .x-logo, .x-splash img, .x-recbar i { animation: none; } }
     </style>
   </head>
@@ -139,6 +144,7 @@
             </div>
             <div class="x-meter" aria-label="Loudness"><div id="meter"></div></div>
             <label class="x-switch"><input type="checkbox" id="audioOnly" /> Audio only (visualiser, no camera)</label>
+            <label class="x-switch"><input type="checkbox" id="laneOn" checked /> Show pitch lane</label>
             <div class="x-row"><button class="x-btn" id="camBtn">📷 Enable camera</button><button class="x-btn" id="micBtn">🎙️ Enable mic</button></div>
           </div>
           <div class="x-card">
@@ -149,6 +155,7 @@
           </div>
           <div class="x-card" id="resultCard" hidden>
             <h2>Your take</h2>
+            <div class="x-score" id="scoreBox" hidden></div>
             <video class="x-vid" id="resultVid" controls playsinline></video>
             <div class="x-row">
               <button class="x-btn is-on" id="saveBtn">⬇ Save</button>
@@ -313,7 +320,15 @@
         A.comp.connect(A.conv); A.conv.connect(A.revGain); A.revGain.connect(A.micGain);
         A.micGain.connect(A.dest); A.micGain.connect(A.meter);
         A.monitor = c.createGain(); A.monitor.gain.value = 0; A.micGain.connect(A.monitor); A.monitor.connect(c.destination);
-        // PITCH: phase 2 taps A.micGain here for pitch detection and scoring.
+        // PITCH: raw mic (pre-effects) and the original song through a 200-1200 Hz band-pass, each on its own analyser.
+        A.micPitch = c.createAnalyser(); A.micPitch.fftSize = 2048;
+        A.musPitch = c.createAnalyser(); A.musPitch.fftSize = 2048;
+        A.melIn = c.createGain();
+        var bpH = c.createBiquadFilter(); bpH.type = "highpass"; bpH.frequency.value = 200;
+        var bpL = c.createBiquadFilter(); bpL.type = "lowpass"; bpL.frequency.value = 1200;
+        A.melIn.connect(bpH); bpH.connect(bpL); bpL.connect(A.musPitch);
+        A.melBus = c.createGain(); A.melOrig = c.createGain(); A.melOrig.gain.value = 0;
+        A.musicGain.connect(A.melBus); A.melBus.connect(A.melIn); A.melOrig.connect(A.melIn);
         applyPreset(S.preset); applyVolumes(); applyKaraoke();
       }
       if (S.ctx.state === "suspended") S.ctx.resume().catch(function () {});
@@ -376,6 +391,9 @@
     var on = $("karaoke").checked, t = S.ctx.currentTime;
     A.normal.gain.setTargetAtTime(on ? 0 : 1, t, 0.05);
     A.kara.gain.setTargetAtTime(on ? 1.2 : 0, t, 0.05);
+    // In karaoke mode the melody comes from the original, pre-vocal-cancel song when there is one.
+    var orig = on && A.songSrc && !(D.on && D.usePartner);
+    A.melBus.gain.setTargetAtTime(orig ? 0 : 1, t, 0.05); A.melOrig.gain.setTargetAtTime(orig ? 1 : 0, t, 0.05);
   }
   ["musicVol", "micVol", "echo", "reverb"].forEach(function (id) {
     $(id).addEventListener("input", function () { bindOut(this); applyVolumes(); });
@@ -390,7 +408,7 @@
     if (!f) return;
     try {
       if (!ensureCtx()) return;
-      if (!A.songSrc) { A.songSrc = S.ctx.createMediaElementSource(song); A.songSrc.connect(A.normal); A.songSrc.connect(A.split); }
+      if (!A.songSrc) { A.songSrc = S.ctx.createMediaElementSource(song); A.songSrc.connect(A.normal); A.songSrc.connect(A.split); A.songSrc.connect(A.melOrig); applyKaraoke(); }
       if (S.songUrl) URL.revokeObjectURL(S.songUrl);
       S.songUrl = URL.createObjectURL(f);
       song.src = S.songUrl; song.load();
@@ -505,7 +523,7 @@
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
       S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
-      A.micSrc = S.ctx.createMediaStreamSource(S.micStream); A.micSrc.connect(A.hp);
+      A.micSrc = S.ctx.createMediaStreamSource(S.micStream); A.micSrc.connect(A.hp); A.micSrc.connect(A.micPitch);
       $("micBtn").textContent = "🎙️ Mic on"; $("micBtn").classList.add("is-on");
       return true;
     } catch (e) {
@@ -775,6 +793,7 @@
     $("duetMode").textContent = D.usePartner ? "Part B · singing with your partner's video" : "Part A · the song plays as usual";
     document.querySelectorAll("[data-solo]").forEach(function (b) { b.hidden = !on; });
     if (on) { go("sing"); ensureCtx(); } else toast("Back to solo.");
+    applyKaraoke();
   }
   document.querySelectorAll("[data-layout]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -807,6 +826,123 @@
     if (ms > 0) D.timer = setTimeout(play, ms); else play();
   }
 
+  // ---------- Pitch scoring & coach ----------
+  var pbuf = new Float32Array(2048), pdiff = new Float32Array(1025), P = null, lane = [], flash = null;
+  function detectPitch(an) { // YIN-style; returns a MIDI note number or null
+    an.getFloatTimeDomainData(pbuf);
+    var n = pbuf.length, sum = 0, i, tau;
+    for (i = 0; i < n; i++) sum += pbuf[i] * pbuf[i];
+    if (Math.sqrt(sum / n) < 0.012) return null;
+    var sr = S.ctx.sampleRate, tMin = Math.floor(sr / 1000), tMax = Math.min(Math.ceil(sr / 80), n >> 1), win = n - tMax, run = 0, best = -1;
+    for (tau = 1; tau <= tMax; tau++) {
+      var s = 0;
+      for (i = 0; i < win; i++) { var x = pbuf[i] - pbuf[i + tau]; s += x * x; }
+      run += s; pdiff[tau] = run ? s * tau / run : 1;
+    }
+    for (tau = tMin; tau < tMax; tau++) {
+      if (pdiff[tau] < 0.15) { while (tau + 1 < tMax && pdiff[tau + 1] < pdiff[tau]) tau++; best = tau; break; }
+    }
+    if (best < 1) return null;
+    var a = pdiff[best - 1], b = pdiff[best], c = pdiff[best + 1], den = a - 2 * b + c, f = sr / (best + (den ? (a - c) / (2 * den) : 0));
+    return f >= 80 && f <= 1000 ? 69 + 12 * Math.log2(f / 440) : null;
+  }
+  function fold(s, m) { var x = s - m; return x - 12 * Math.round(x / 12); } // pitch class, within ±6 semitones
+  function blank() { return { n: 0, sv: 0, sHit: 0, mv: 0, both: 0, hit: 0 }; }
+  function resetScore() { P = blank(); P.cents = 0; P.cn = 0; P.lines = {}; P.gap = 0; P.gaps = []; P.c = 0; lane = []; flash = null; }
+  function scoreOf(o) {
+    var acc = o.mv ? (o.both ? o.hit / o.both : 0) : (o.sv ? o.sHit / o.sv : 0);
+    var cov = o.mv ? o.both / o.mv : (o.n ? o.sv / o.n : 0);
+    return { acc: Math.round(acc * 100), cov: Math.round(cov * 100), score: Math.round(65 * acc + 35 * cov) };
+  }
+  function pitchTick() {
+    var active = S.recording || S.playing || (D.usePartner && !pv.paused);
+    if (!S.ctx || !A.micPitch || !active) { if (P) P.live = false; return; }
+    if (!P || !P.live) { resetScore(); P.live = true; }
+    var s = A.micSrc ? detectPitch(A.micPitch) : null, m = detectPitch(A.musPitch), now = performance.now();
+    var d = s != null && m != null ? fold(s, m) : null;
+    var time = (D.on && D.usePartner ? pv.currentTime : song.currentTime) || 0;
+    var L = S.lines.length && !S.syncing ? currentLyric(time) : null, li = L && L.cur ? S.lines.indexOf(L.cur) : -1;
+    function add(o) {
+      o.n++;
+      if (s != null) { o.sv++; if (Math.abs(s - Math.round(s)) < 0.3) o.sHit++; }
+      if (m != null) { o.mv++; if (s != null) { o.both++; if (Math.abs(d) <= 1.5) o.hit++; } }
+    }
+    add(P);
+    if (li >= 0) add(P.lines[li] = P.lines[li] || blank());
+    if (d != null && Math.abs(d) <= 3) { P.cents += d * 100; P.cn++; }
+    if (m != null && s == null) P.gap++;
+    else { if (P.gap >= 30) P.gaps.push({ at: time - P.gap / 20, len: P.gap / 20 }); P.gap = 0; }
+    lane.push({ t: now, s: s, m: m, d: d });
+    while (lane.length && lane[0].t < now - 4000) lane.shift();
+    if (d != null && (!flash || now - flash.t > 700)) {
+      if (Math.abs(d) <= 1) flash = { txt: "Perfect", col: "#FFD54A", t: now };
+      else if (Math.abs(d) <= 2) flash = { txt: "Good", col: "#FFFFFF", t: now };
+    }
+  }
+  setInterval(pitchTick, 50);
+  function drawLane(now) {
+    if (!P || !P.live || !$("laneOn").checked) return;
+    var x0 = 24, y0 = 132, w = W - 48, h = Math.round(H * 0.18), span = 4000, i, f;
+    var ref = 0, rn = 0;
+    for (i = 0; i < lane.length; i++) { f = lane[i].m != null ? lane[i].m : lane[i].s; if (f != null) { ref += f; rn++; } }
+    if (rn) P.c = P.c ? P.c + (ref / rn - P.c) * 0.05 : ref / rn;
+    var c = P.c || 60, X = function (t) { return x0 + w - (now - t) / span * w; }, Y = function (v) { return y0 + h / 2 - (v - c) / 20 * h; };
+    g.save(); roundRect(x0, y0, w, h, 20); g.fillStyle = "rgba(10,4,12,0.45)"; g.fill(); g.clip();
+    g.fillStyle = "rgba(255,255,255,0.45)";
+    for (i = 0; i < lane.length; i++) if (lane[i].m != null) g.fillRect(X(lane[i].t), Y(lane[i].m) - 4, w / 80 + 1, 8);
+    g.strokeStyle = "#F7A21B"; g.lineWidth = 5; g.lineJoin = g.lineCap = "round"; g.shadowColor = "#F7A21B"; g.shadowBlur = 14;
+    g.beginPath(); var pen = false;
+    for (i = 0; i < lane.length; i++) {
+      var q = lane[i], v = q.d != null ? q.m + q.d : q.s != null ? q.s - 12 * Math.round((q.s - c) / 12) : null;
+      if (v == null) { pen = false; continue; }
+      if (pen) g.lineTo(X(q.t), Y(v)); else g.moveTo(X(q.t), Y(v));
+      pen = true;
+    }
+    g.stroke(); g.shadowBlur = 0;
+    roundRect(x0 + 12, y0 + 12, 112, 44, 22); g.fillStyle = "rgba(20,10,22,0.78)"; g.fill();
+    g.fillStyle = "#fff"; g.font = "600 26px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("♪ " + scoreOf(P).score, x0 + 68, y0 + 35);
+    if (flash && now - flash.t < 600) {
+      g.globalAlpha = 1 - (now - flash.t) / 600; g.textAlign = "right"; g.font = "800 32px system-ui, sans-serif";
+      g.shadowColor = flash.col; g.shadowBlur = 16; g.fillStyle = flash.col; g.fillText(flash.txt, x0 + w - 18, y0 + 36);
+    }
+    g.restore();
+  }
+  function summarize() {
+    if (!P || P.n < 20) return null;
+    var r = scoreOf(P), issues = [], praise = [], mc = P.cn >= 20 ? P.cents / P.cn : 0;
+    r.grade = r.score >= 95 ? "SSS" : r.score >= 90 ? "SS" : r.score >= 85 ? "S" : r.score >= 75 ? "A" : r.score >= 60 ? "B" : "C";
+    if (mc < -25) issues.push("You leaned flat, about " + Math.round(-mc) + " cents under the melody. Breathe from the belly and aim a touch higher.");
+    else if (mc > 25) issues.push("You leaned sharp, about " + Math.round(mc) + " cents over the melody. Relax your throat and let each note settle.");
+    else if (P.cn >= 20) praise.push("Nicely centred: on average you were within " + Math.abs(Math.round(mc)) + " cents of the melody.");
+    var weak = null;
+    Object.keys(P.lines).forEach(function (k) { var o = P.lines[k]; if (o.n < 20) return; var sc = scoreOf(o).score; if (!weak || sc < weak.sc) weak = { sc: sc, k: k }; });
+    if (weak && weak.sc < 85) issues.push("Weakest line (" + weak.sc + "): “" + S.lines[weak.k].text.slice(0, 40) + "”. Loop it a few times on its own.");
+    var gaps = P.gaps.concat(P.gap >= 30 ? [{ at: (song.currentTime || 0) - P.gap / 20, len: P.gap / 20 }] : []);
+    if (gaps.length) {
+      var lg = gaps.reduce(function (a, b) { return b.len > a.len ? b : a; });
+      issues.push("You went quiet for " + lg.len.toFixed(1) + " s around " + fmt(lg.at) + (gaps.length > 1 ? " (and " + (gaps.length - 1) + " more gap" + (gaps.length > 2 ? "s" : "") + ")" : "") + ". Keep singing through, even softly.");
+    }
+    if (r.acc >= 80) praise.push("Strong pitch accuracy at " + r.acc + "%. Your ear is doing the work.");
+    if (r.cov >= 85 && P.mv) praise.push("Great coverage: you sang along with " + r.cov + "% of the melody.");
+    if (!P.mv) issues.push("No melody was detected, so this scores your tuning to the nearest note. Load a song to be scored against it.");
+    else if (r.acc < 60) issues.push("Hum the tune along with the song first, then add the words.");
+    r.tips = issues.slice(0, praise.length ? 2 : 3).concat(praise).slice(0, 3);
+    if (r.tips.length < 3) r.tips.push("Record another take: every run trains your ear.");
+    return r;
+  }
+  function showScore(r) {
+    var box = $("scoreBox"); box.hidden = !r; box.innerHTML = ""; if (!r) return;
+    var big = document.createElement("div"); big.className = "x-score__big"; big.textContent = "♪ " + r.score;
+    var side = document.createElement("div"), gr = document.createElement("div"), st = document.createElement("div");
+    gr.className = "x-score__grade"; gr.textContent = "Grade " + r.grade;
+    st.className = "x-muted"; st.textContent = "Pitch accuracy " + r.acc + "% · Coverage " + r.cov + "%";
+    side.append(gr, st);
+    var ul = document.createElement("ul");
+    r.tips.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    box.append(big, side, ul);
+  }
+
   function drawFrame(now) {
     try {
       var time = (D.on && D.usePartner ? pv.currentTime : song.currentTime) || 0;
@@ -818,6 +954,7 @@
       g.fillStyle = fade; g.fillRect(0, 900, W, H - 900);
       drawLowerThird(time);
       drawLyrics(time);
+      drawLane(now);
       if (logo.complete && logo.naturalWidth) { g.globalAlpha = 0.8; g.drawImage(logo, W - 112, 28, 84, 84); g.globalAlpha = 1; }
       g.textAlign = "right"; g.textBaseline = "alphabetic"; g.font = "600 22px system-ui, sans-serif"; g.fillStyle = "rgba(255,255,255,0.75)";
       g.fillText("SurSangam", W - 122, 78);
@@ -883,6 +1020,7 @@
   function stopRecording() {
     if (!S.recording) return;
     S.recording = false;
+    try { S.lastScore = summarize(); } catch (e) { S.lastScore = null; }
     try { S.recorder.stop(); } catch (e) { toast("Couldn't stop cleanly; saving what we have."); finishRecording(); }
     try { song.pause(); clearTimeout(D.timer); pv.pause(); } catch (e) {}
     $("recbar").classList.remove("is-on"); $("stopBtn").disabled = true; $("stopBtn").classList.remove("x-rec"); $("recBtn").disabled = false;
@@ -897,10 +1035,10 @@
         id: Date.now(), blob: blob, url: URL.createObjectURL(blob), ext: ext, type: type,
         duet: D.on, name: (D.on ? "SurSangam_Duet_" : "SurSangam_") + slug(D.usePartner ? S.songTitle || D.title : S.songTitle) + "." + ext,
         title: (D.usePartner ? S.songTitle || D.title : S.songTitle) || "A cappella",
-        secs: (performance.now() - S.recStart) / 1000, at: new Date()
+        secs: (performance.now() - S.recStart) / 1000, at: new Date(), score: S.lastScore
       };
       S.takes.unshift(take); S.lastTake = take;
-      $("resultVid").src = take.url; $("resultCard").hidden = false;
+      $("resultVid").src = take.url; $("resultCard").hidden = false; showScore(take.score);
       $("resultCard").scrollIntoView({ behavior: "smooth", block: "center" });
       renderRecs();
       toast("Recorded! Save or share your take.");
@@ -941,7 +1079,7 @@
       var h = document.createElement("h3"); h.textContent = t.title;
       if (t.duet) { var bd = document.createElement("span"); bd.className = "x-badge"; bd.textContent = "Duet"; h.appendChild(bd); }
       var m = document.createElement("p"); m.className = "x-muted";
-      m.textContent = fmt(t.secs) + " · " + t.ext.toUpperCase() + " · " + (t.blob.size / 1048576).toFixed(1) + " MB · " + t.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      m.textContent = fmt(t.secs) + " · " + t.ext.toUpperCase() + " · " + (t.blob.size / 1048576).toFixed(1) + " MB · " + t.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + (t.score ? " · ♪ " + t.score.score + " " + t.score.grade : "");
       var v = document.createElement("video"); v.src = t.url; v.controls = true; v.playsInline = true; v.preload = "metadata";
       var row = document.createElement("div"); row.className = "x-row";
       [["▶ Play", function () { try { v.paused ? v.play() : v.pause(); } catch (e) { toast("Can't play this one here."); } }],
