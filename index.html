@@ -47,6 +47,7 @@
       .x-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .x-row > .x-grow { flex: 1 1 auto; }
       .x-file { position: relative; overflow: hidden; }
+      .x-badge { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 10px; border-radius: var(--r-pill); background-color: var(--x-saffron); background-image: var(--x-grad-btn); color: #1a0b18; font: var(--type-tag); }
       .x-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
       .x-slider { display: grid; grid-template-columns: 92px 1fr 40px; gap: 10px; align-items: center; font: var(--type-small); color: var(--x-dim); }
       .x-slider output { text-align: right; font-family: "Geist Mono", monospace; font-size: 12px; }
@@ -126,6 +127,11 @@
             <div class="x-over" id="countdown"></div>
             <div class="x-recbar" id="recbar"><i></i><span id="recTime">00:00</span></div>
           </div>
+          <div class="x-card" id="duetBar" hidden>
+            <p><span class="x-badge">Duet</span> <span class="x-muted" id="duetMode"></span></p>
+            <div class="x-slider" id="alignRow" hidden><span>Align (ms)</span><input type="range" id="duetAlign" min="-500" max="500" step="10" value="0" /><output>0</output></div>
+            <button class="x-btn" type="button" data-solo>Back to solo</button>
+          </div>
           <div class="x-card" id="recCard">
             <div class="x-row">
               <button class="x-big x-grow" id="recBtn">● Record</button>
@@ -181,12 +187,28 @@
 
         <!-- DUET -->
         <section class="x-view" id="v-duet" aria-label="Duet">
-          <div class="x-card x-home">
-            <img class="x-logo" src="logo.png" alt="" style="width: 90px; height: 90px" />
-            <h2>Duet coming next</h2>
-            <p class="x-muted">Sing a split-screen duet with a friend's recording. It's on its way in the next update.</p>
-            <button class="x-btn" data-go="sing">Sing solo for now</button>
+          <div class="x-card">
+            <h2>Duet</h2>
+            <p class="x-muted">Sing a split-screen duet. Start one with the song, or join a friend's duet video.</p>
+            <div class="x-row" role="group" aria-label="Layout">
+              <button class="x-btn is-on x-grow" type="button" data-layout="side">Side by side</button>
+              <button class="x-btn x-grow" type="button" data-layout="stack">Top &amp; bottom</button>
+            </div>
+            <input class="x-input" id="duetPartner" placeholder="Partner name" />
+            <input class="x-input" id="duetMe" placeholder="Your name" />
           </div>
+          <div class="x-card">
+            <h2><span class="x-num">A</span>Start a duet</h2>
+            <p class="x-muted">Your camera fills your half; your partner's half waits for them. The song plays as usual.</p>
+            <button class="x-btn is-on" type="button" id="duetA">Part A, start a duet</button>
+          </div>
+          <div class="x-card">
+            <h2><span class="x-num">B</span>Join a duet</h2>
+            <p class="x-muted">Load your partner's Part A video. Its sound replaces the song, and recording stops when it ends.</p>
+            <label class="x-btn x-file is-on">Part B, join a duet<input type="file" id="duetFile" accept="video/*" /></label>
+            <p class="x-muted" id="duetInfo">No partner video yet</p>
+          </div>
+          <button class="x-btn" type="button" data-solo hidden>Back to solo</button>
         </section>
 
         <!-- RECORDINGS -->
@@ -206,6 +228,7 @@
     <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
     <video id="songEl" playsinline hidden></video>
     <video id="camEl" playsinline muted hidden></video>
+    <video id="partnerEl" playsinline hidden></video>
 
     <script src="hark.js"></script>
     <script>
@@ -566,11 +589,100 @@
     g.fillStyle = "#F7A21B"; g.font = "500 30px " + FONT; g.fillText("🎤 " + ($("singer").value.trim() || "SurSangam singer").slice(0, 30), 72, 916);
     g.restore();
   }
+  // ---------- Duet ----------
+  var pv = $("partnerEl"), D = { on: false, usePartner: false, layout: "side", src: null, url: null, title: "", timer: 0 };
+  function cover(src, x, y, w, h, mirror) {
+    var vw = src.videoWidth, vh = src.videoHeight;
+    if (!vw || !vh) return false;
+    var s = Math.max(w / vw, h / vh), dw = vw * s, dh = vh * s;
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+    if (mirror) { g.translate(2 * x + w, 0); g.scale(-1, 1); }
+    g.drawImage(src, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); g.restore();
+    return true;
+  }
+  function partnerHolder(now, x, y, w, h) {
+    var t = now / 1500, grd = g.createLinearGradient(x + Math.sin(t) * w * 0.6, y, x + w - Math.sin(t) * w * 0.6, y + h);
+    grd.addColorStop(0, "hsl(" + (32 + Math.sin(t) * 6) + ",92%,52%)");
+    grd.addColorStop(1, "hsl(" + (332 + Math.cos(t) * 10) + ",75%,48%)");
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = grd; g.fillRect(x, y, w, h);
+    var cx = x + w / 2, cy = y + h / 2;
+    if (logo.complete && logo.naturalWidth) { g.globalAlpha = 0.9; g.drawImage(logo, cx - 70, cy - 120, 140, 140); g.globalAlpha = 1; }
+    g.textAlign = "center"; g.textBaseline = "middle"; g.font = "600 34px " + FONT; g.fillStyle = "#fff";
+    g.fillText("Partner sings here", cx, cy + 60); g.restore();
+  }
+  function nameTag(r, text) {
+    g.font = "600 26px system-ui, sans-serif"; text = text.slice(0, 12);
+    var w = g.measureText(text).width + 32;
+    roundRect(r[0] + 16, r[1] + 16, w, 46, 23); g.fillStyle = "rgba(20,10,22,0.7)"; g.fill();
+    g.fillStyle = "#fff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(text, r[0] + 32, r[1] + 40);
+  }
+  // Part A's video already holds both halves; take only the partner's half (left or top) of it.
+  function partnerHalf(r, side) {
+    var vw = pv.videoWidth, vh = pv.videoHeight;
+    if (!vw || !vh) return false;
+    var sw = side ? vw / 2 : vw, sh = side ? vh : vh / 2;
+    var s = Math.max(r[2] / sw, r[3] / sh), dw = sw * s, dh = sh * s;
+    g.save(); g.beginPath(); g.rect(r[0], r[1], r[2], r[3]); g.clip();
+    g.drawImage(pv, 0, 0, sw, sh, r[0] + (r[2] - dw) / 2, r[1] + (r[3] - dh) / 2, dw, dh); g.restore();
+    return true;
+  }
+  function drawDuet(now, useCam) {
+    var side = D.layout === "side", r1 = side ? [0, 0, W / 2, H] : [0, 0, W, H / 2], r2 = side ? [W / 2, 0, W / 2, H] : [0, H / 2, W, H / 2];
+    var me = D.usePartner ? r2 : r1, pr = D.usePartner ? r1 : r2;
+    if (!(useCam && cover(cam, me[0], me[1], me[2], me[3], true))) { g.save(); g.beginPath(); g.rect(me[0], me[1], me[2], me[3]); g.clip(); drawBackground(now); g.restore(); }
+    if (!(D.usePartner && partnerHalf(pr, side))) partnerHolder(now, pr[0], pr[1], pr[2], pr[3]);
+    g.save(); g.shadowColor = "#F7A21B"; g.shadowBlur = 18; g.fillStyle = "#FFE2B0";
+    if (side) g.fillRect(W / 2 - 2, 0, 4, H); else g.fillRect(0, H / 2 - 2, W, 4);
+    g.restore();
+    nameTag(me, $("duetMe").value.trim() || $("singer").value.trim() || "You");
+    nameTag(pr, $("duetPartner").value.trim() || "Partner");
+  }
+  function setDuet(on, partner) {
+    if (S.recording) return toast("Stop the recording first.");
+    D.on = on; D.usePartner = on && partner;
+    try { pv.pause(); pv.currentTime = 0; } catch (e) {}
+    $("duetBar").hidden = !on; $("alignRow").hidden = !D.usePartner;
+    $("duetMode").textContent = D.usePartner ? "Part B · singing with your partner's video" : "Part A · the song plays as usual";
+    document.querySelectorAll("[data-solo]").forEach(function (b) { b.hidden = !on; });
+    if (on) { go("sing"); ensureCtx(); } else toast("Back to solo.");
+  }
+  document.querySelectorAll("[data-layout]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      D.layout = b.dataset.layout;
+      document.querySelectorAll("[data-layout]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+    });
+  });
+  document.querySelectorAll("[data-solo]").forEach(function (b) { b.addEventListener("click", function () { setDuet(false); }); });
+  $("duetA").addEventListener("click", function () { setDuet(true, false); });
+  $("duetAlign").addEventListener("input", function () { bindOut(this); });
+  $("duetFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    try {
+      if (!ensureCtx()) return;
+      if (!D.src) { D.src = S.ctx.createMediaElementSource(pv); D.src.connect(A.musicGain); }
+      if (D.url) URL.revokeObjectURL(D.url);
+      D.url = URL.createObjectURL(f); pv.src = D.url; pv.load();
+      D.title = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+      $("duetInfo").textContent = "🎬 " + D.title;
+      pv.addEventListener("loadedmetadata", function () { setDuet(true, true); toast("Partner video loaded. Tap Record to sing your part."); }, { once: true });
+    } catch (e) { toast("Couldn't load that video. Try an MP4 or WebM."); }
+  });
+  pv.addEventListener("error", function () { if (D.url) toast("This video format isn't supported here. Try MP4 or WebM."); });
+  pv.addEventListener("ended", function () { if (S.recording && D.usePartner) stopRecording(); });
+  function startPartner() {
+    var ms = parseInt($("duetAlign").value, 10) || 0;
+    var play = function () { var p = pv.play(); if (p) p.catch(function () { toast("The partner video couldn't start."); }); };
+    try { pv.currentTime = ms < 0 ? -ms / 1000 : 0; } catch (e) {}
+    if (ms > 0) D.timer = setTimeout(play, ms); else play();
+  }
+
   function drawFrame(now) {
     try {
-      var time = song.currentTime || 0;
+      var time = (D.on && D.usePartner ? pv.currentTime : song.currentTime) || 0;
       var useCam = !$("audioOnly").checked && S.camStream;
-      if (!useCam || !drawCamera()) drawBackground(now);
+      if (D.on) drawDuet(now, useCam);
+      else if (!useCam || !drawCamera()) drawBackground(now);
       // readability fade behind lyrics
       var fade = g.createLinearGradient(0, 900, 0, H); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgba(0,0,0,0.6)");
       g.fillStyle = fade; g.fillRect(0, 900, W, H - 900);
@@ -610,7 +722,8 @@
     var micOk = await getMic();
     if (!micOk) toast("Recording without your voice. Enable the mic to sing along.");
     if (!$("audioOnly").checked) await getCamera();
-    if (!S.hasSong) toast("No song loaded: recording a cappella.");
+    if (!S.hasSong && !(D.on && D.usePartner)) toast("No song loaded: recording a cappella.");
+    try { clearTimeout(D.timer); pv.pause(); pv.currentTime = 0; } catch (e) {}
     S.counting = true; $("recBtn").disabled = true; $("resultCard").hidden = true;
     try { song.pause(); song.currentTime = 0; } catch (e) {}
     for (var n = 3; n > 0; n--) { $("countdown").textContent = n; await sleep(1000); }
@@ -630,7 +743,8 @@
       S.recorder.start(1000);
       S.recording = true; S.recStart = performance.now();
       $("recbar").classList.add("is-on"); $("stopBtn").disabled = false; $("stopBtn").classList.add("x-rec");
-      if (S.hasSong) { var p = song.play(); if (p) p.catch(function () { toast("The song couldn't start. Recording your voice only."); }); }
+      if (D.on && D.usePartner) startPartner();
+      else if (S.hasSong) { var p = song.play(); if (p) p.catch(function () { toast("The song couldn't start. Recording your voice only."); }); }
     } catch (e) {
       $("recBtn").disabled = false;
       toast("Couldn't start recording: " + (e.message || "unknown error"));
@@ -640,7 +754,7 @@
     if (!S.recording) return;
     S.recording = false;
     try { S.recorder.stop(); } catch (e) { toast("Couldn't stop cleanly; saving what we have."); finishRecording(); }
-    try { song.pause(); } catch (e) {}
+    try { song.pause(); clearTimeout(D.timer); pv.pause(); } catch (e) {}
     $("recbar").classList.remove("is-on"); $("stopBtn").disabled = true; $("stopBtn").classList.remove("x-rec"); $("recBtn").disabled = false;
   }
   function finishRecording() {
@@ -651,7 +765,8 @@
       if (!blob.size) return toast("Nothing was recorded. Try again.");
       var take = {
         id: Date.now(), blob: blob, url: URL.createObjectURL(blob), ext: ext, type: type,
-        name: "SurSangam_" + slug(S.songTitle) + "." + ext, title: S.songTitle || "A cappella",
+        duet: D.on, name: (D.on ? "SurSangam_Duet_" : "SurSangam_") + slug(D.usePartner ? S.songTitle || D.title : S.songTitle) + "." + ext,
+        title: (D.usePartner ? S.songTitle || D.title : S.songTitle) || "A cappella",
         secs: (performance.now() - S.recStart) / 1000, at: new Date()
       };
       S.takes.unshift(take); S.lastTake = take;
@@ -694,6 +809,7 @@
     S.takes.forEach(function (t) {
       var c = document.createElement("article"); c.className = "x-card";
       var h = document.createElement("h3"); h.textContent = t.title;
+      if (t.duet) { var bd = document.createElement("span"); bd.className = "x-badge"; bd.textContent = "Duet"; h.appendChild(bd); }
       var m = document.createElement("p"); m.className = "x-muted";
       m.textContent = fmt(t.secs) + " · " + t.ext.toUpperCase() + " · " + (t.blob.size / 1048576).toFixed(1) + " MB · " + t.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       var v = document.createElement("video"); v.src = t.url; v.controls = true; v.playsInline = true; v.preload = "metadata";
