@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SurSangam · Where voices meet</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <meta name="theme-color" content="#140A16" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans+Kannada:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* SurSangam stage theme: an app shell that departs from the page layout on purpose. */
+      :root {
+        --x-bg: #140a16; --x-bg2: #1f1022; --x-card: #2a1530; --x-line: rgba(255, 255, 255, 0.1);
+        --x-ink: #fbf3fa; --x-dim: #c4afc6; --x-saffron: #f7a21b; --x-magenta: #e0287a;
+        --x-grad: linear-gradient(90deg, var(--x-saffron), var(--x-magenta));
+        --x-grad-btn: linear-gradient(90deg, var(--x-saffron), #f4689e);
+        --x-kn: "Noto Sans Kannada", "Kannada Sangam MN", "Tunga", system-ui, sans-serif;
+      }
+      body { background: radial-gradient(120% 60% at 50% 0%, #3a1438 0%, var(--x-bg) 60%) fixed, var(--x-bg); color: var(--x-ink); }
+      .page { max-width: 560px; padding-bottom: 0; }
+      .x-app { display: grid; gap: 16px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+      .x-top { display: flex; align-items: center; gap: 10px; padding: 4px 2px; }
+      .x-top img { width: 36px; height: 36px; object-fit: contain; }
+      .x-top b { font: var(--type-body-strong); font-size: 17px; letter-spacing: 0.01em; }
+      .x-top span { margin-left: auto; font: var(--type-caption); color: var(--x-dim); font-family: var(--x-kn); }
+      .x-view { display: none; gap: 16px; animation: x-in var(--dur-quick, 0.2s) var(--ease-out, ease-out); }
+      .x-view.is-on { display: grid; }
+      @keyframes x-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      .x-card { background: var(--x-card); border: 1px solid var(--x-line); border-radius: var(--r-l); padding: 18px; display: grid; gap: 12px; }
+      .x-card h2 { font: var(--type-heading); }
+      .x-card h3 { font: var(--type-body-strong); }
+      .x-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background-color: var(--x-saffron); background-image: var(--x-grad-btn); color: #1a0b18; font: var(--type-tag); margin-right: 8px; }
+      .x-muted { color: var(--x-dim); font: var(--type-small); }
+      .x-big { min-height: 56px; border: 0; border-radius: var(--r-pill); background-color: var(--x-saffron); background-image: var(--x-grad-btn); color: #1a0b18; font: var(--type-body-strong); font-size: 17px; padding: 0 28px; cursor: pointer; box-shadow: 0 8px 30px rgba(224, 40, 122, 0.35); }
+      .x-btn { min-height: var(--tap, 44px); border: 1px solid var(--x-line); border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.06); color: var(--x-ink); font: var(--type-label); padding: 0 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+      .x-btn:active, .x-big:active { transform: scale(0.97); }
+      .x-btn.is-on { background-color: var(--x-saffron); background-image: var(--x-grad-btn); color: #1a0b18; border-color: transparent; }
+      .x-btn[disabled] { opacity: 0.45; cursor: default; }
+      .x-rec { background: var(--x-magenta); border-color: transparent; color: #fff; }
+      .x-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .x-row > .x-grow { flex: 1 1 auto; }
+      .x-file { position: relative; overflow: hidden; }
+      .x-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+      .x-slider { display: grid; grid-template-columns: 92px 1fr 40px; gap: 10px; align-items: center; font: var(--type-small); color: var(--x-dim); }
+      .x-slider output { text-align: right; font-family: "Geist Mono", monospace; font-size: 12px; }
+      input[type="range"] { accent-color: var(--x-saffron); width: 100%; min-height: 32px; }
+      .x-switch { display: flex; align-items: center; gap: 10px; min-height: var(--tap, 44px); font: var(--type-label); cursor: pointer; }
+      .x-switch input { width: 22px; height: 22px; accent-color: var(--x-magenta); }
+      textarea, .x-input { width: 100%; background: var(--x-bg2); color: var(--x-ink); border: 1px solid var(--x-line); border-radius: var(--r-s); padding: 12px; font: var(--type-body); font-family: var(--x-kn); }
+      textarea { min-height: 130px; resize: vertical; }
+      .x-input { min-height: var(--tap, 44px); }
+      /* Home */
+      .x-home { text-align: center; justify-items: center; padding: 28px 18px; }
+      .x-logo { width: 150px; height: 150px; object-fit: contain; animation: x-pulse 2.6s ease-in-out infinite; }
+      @keyframes x-pulse { 0%, 100% { filter: drop-shadow(0 0 10px rgba(247, 162, 27, 0.35)); transform: scale(1); } 50% { filter: drop-shadow(0 0 28px rgba(224, 40, 122, 0.65)); transform: scale(1.04); } }
+      .x-home h1 { font: var(--type-display); color: var(--x-saffron); text-shadow: 0 0 24px rgba(224, 40, 122, 0.45); }
+      .x-tag { font-family: var(--x-kn); color: var(--x-dim); font-size: 15px; }
+      .x-steps { display: grid; gap: 10px; width: 100%; text-align: left; margin-top: 8px; }
+      .x-steps li { list-style: none; display: flex; align-items: center; background: var(--x-bg2); border-radius: var(--r-m); padding: 12px 14px; font: var(--type-label); }
+      .x-steps { padding: 0; margin-bottom: 0; }
+      /* Stage */
+      .x-stage { position: relative; width: min(100%, 360px); margin: 0 auto; aspect-ratio: 9 / 16; border-radius: var(--r-l); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--x-line), 0 20px 50px rgba(0, 0, 0, 0.5); }
+      .x-stage canvas { width: 100%; height: 100%; display: block; }
+      .x-over { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: var(--type-display); font-size: 96px; color: #fff; text-shadow: 0 0 30px var(--x-magenta); }
+      .x-recbar { position: absolute; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.55); border-radius: var(--r-pill); padding: 6px 12px; font-family: "Geist Mono", monospace; font-size: 13px; }
+      .x-recbar.is-on { display: flex; }
+      .x-recbar i { width: 10px; height: 10px; border-radius: 50%; background: #ff3b5c; animation: x-blink 1s infinite; }
+      @keyframes x-blink { 50% { opacity: 0.2; } }
+      .x-meter { height: 8px; border-radius: var(--r-pill); background: var(--x-bg2); overflow: hidden; }
+      .x-meter div { height: 100%; width: 0; background: var(--x-grad); transition: width 80ms linear; }
+      .x-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .x-chips .x-btn { flex: none; }
+      .x-hint { border: 1px dashed rgba(247, 162, 27, 0.5); border-radius: var(--r-m); padding: 10px 12px; font: var(--type-small); color: var(--x-dim); }
+      .x-time { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--x-dim); min-width: 92px; text-align: right; }
+      video.x-vid { width: 100%; max-height: 70vh; border-radius: var(--r-m); background: #000; }
+      .x-recs { display: grid; gap: 12px; }
+      .x-recs .x-card video { width: 100%; max-height: 420px; border-radius: var(--r-m); background: #000; }
+      .x-empty { text-align: center; color: var(--x-dim); padding: 28px; }
+      /* Tab bar */
+      .x-tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); width: min(calc(100% - 20px), 540px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; background: rgba(31, 16, 34, 0.86); backdrop-filter: blur(var(--hark-blur, 20px)); -webkit-backdrop-filter: blur(var(--hark-blur, 20px)); border: 1px solid var(--x-line); border-radius: var(--r-xl); z-index: 20; }
+      .x-tabs button { min-height: 56px; border: 0; border-radius: var(--r-l); background: transparent; color: var(--x-dim); font: var(--type-tag); display: grid; place-items: center; gap: 2px; cursor: pointer; padding: 6px 0; }
+      .x-tabs button svg { width: 22px; height: 22px; }
+      .x-tabs button.is-on { color: var(--x-ink); background: #3d2034; }
+      .x-tabs button.is-on svg { color: var(--x-saffron); }
+      .x-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); opacity: 0; background: #fff; color: #1a0b18; padding: 10px 16px; border-radius: var(--r-m); font: var(--type-label); max-width: calc(100% - 32px); z-index: 30; transition: all 0.25s var(--ease-out, ease-out); pointer-events: none; text-align: center; }
+      .x-toast.is-on { opacity: 1; transform: translateX(-50%); }
+      .x-splash { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; align-content: center; gap: 14px; background: var(--x-bg); transition: opacity 0.5s; }
+      .x-splash img { width: 120px; height: 120px; object-fit: contain; animation: x-pulse 1.6s ease-in-out infinite; }
+      .x-splash p { font-family: var(--x-kn); color: var(--x-dim); }
+      .x-splash.is-gone { opacity: 0; pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) { .x-logo, .x-splash img, .x-recbar i { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="x-splash" id="splash" aria-hidden="true"><img src="logo.png" alt="" /><p>ಸ್ವರಗಳ ಸಂಗಮ</p></div>
+    <div class="page" id="top">
+      <main class="main x-app">
+        <div class="x-top"><img id="logoImg" src="logo.png" alt="SurSangam logo" /><b>SurSangam</b><span>ಸ್ವರಗಳ ಸಂಗಮ</span></div>
+
+        <!-- HOME -->
+        <section class="x-view is-on" id="v-home" aria-label="Home">
+          <div class="x-card x-home">
+            <img class="x-logo" src="logo.png" alt="" />
+            <h1>SurSangam</h1>
+            <p class="x-tag">Where voices meet · ಸ್ವರಗಳ ಸಂಗಮ</p>
+            <button class="x-big" data-go="sing">🎤 Start Singing</button>
+            <ol class="x-steps">
+              <li><span class="x-num">1</span>Pick a song</li>
+              <li><span class="x-num">2</span>Sing with lyrics</li>
+              <li><span class="x-num">3</span>Save &amp; share</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SING -->
+        <section class="x-view" id="v-sing" aria-label="Sing">
+          <div class="x-stage">
+            <canvas id="stage" width="720" height="1280" aria-label="Video preview"></canvas>
+            <div class="x-over" id="countdown"></div>
+            <div class="x-recbar" id="recbar"><i></i><span id="recTime">00:00</span></div>
+          </div>
+          <div class="x-card" id="recCard">
+            <div class="x-row">
+              <button class="x-big x-grow" id="recBtn">● Record</button>
+              <button class="x-btn" id="stopBtn" disabled>■ Stop</button>
+            </div>
+            <div class="x-meter" aria-label="Loudness"><div id="meter"></div></div>
+            <label class="x-switch"><input type="checkbox" id="audioOnly" /> Audio only (visualiser, no camera)</label>
+            <div class="x-row"><button class="x-btn" id="camBtn">📷 Enable camera</button><button class="x-btn" id="micBtn">🎙️ Enable mic</button></div>
+          </div>
+          <div class="x-card" id="resultCard" hidden>
+            <h2>Your take</h2>
+            <video class="x-vid" id="resultVid" controls playsinline></video>
+            <div class="x-row">
+              <button class="x-btn is-on" id="saveBtn">⬇ Save</button>
+              <button class="x-btn" id="shareBtn">↗ Share</button>
+              <button class="x-btn" id="againBtn">↺ Re-record</button>
+            </div>
+          </div>
+
+          <div class="x-card">
+            <h2><span class="x-num">1</span>Song</h2>
+            <div class="x-row">
+              <label class="x-btn x-file x-grow">🎵 Load song<input type="file" id="songFile" accept="audio/*,video/*" /></label>
+              <button class="x-btn" id="playBtn" disabled>▶ Play</button>
+            </div>
+            <p class="x-muted" id="songName">No song loaded</p>
+            <div class="x-row"><input type="range" id="seek" class="x-grow" min="0" max="1000" value="0" aria-label="Seek" /><span class="x-time" id="songTime">0:00 / 0:00</span></div>
+            <label class="x-switch"><input type="checkbox" id="karaoke" /> Karaoke mode (reduce vocals)</label>
+            <p class="x-muted">Works best on stereo tracks with centred vocals; bass under 150 Hz is kept.</p>
+            <div class="x-slider"><span>Music volume</span><input type="range" id="musicVol" min="0" max="150" value="90" /><output>90</output></div>
+            <input class="x-input" id="singer" placeholder="Singer name (shown on video)" />
+          </div>
+
+          <div class="x-card">
+            <h2><span class="x-num">2</span>Lyrics</h2>
+            <textarea id="lyrics" placeholder="Paste lyrics: one line each, or LRC like [00:12.50] ನನ್ನ ಹಾಡು"></textarea>
+            <div class="x-row">
+              <button class="x-btn" id="syncBtn">👆 Tap to sync</button>
+              <span class="x-muted x-grow" id="lyricInfo">No lyrics yet</span>
+            </div>
+          </div>
+
+          <div class="x-card">
+            <h2><span class="x-num">3</span>Voice effects</h2>
+            <div class="x-chips" id="presets"></div>
+            <div class="x-slider"><span>Echo</span><input type="range" id="echo" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-slider"><span>Reverb</span><input type="range" id="reverb" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-slider"><span>Mic volume</span><input type="range" id="micVol" min="0" max="150" value="100" /><output>100</output></div>
+            <label class="x-switch"><input type="checkbox" id="monitor" /> Hear myself (headphones only)</label>
+            <p class="x-hint">🎧 Use headphones: the music stays out of your mic and your recording sounds clean.</p>
+          </div>
+        </section>
+
+        <!-- DUET -->
+        <section class="x-view" id="v-duet" aria-label="Duet">
+          <div class="x-card x-home">
+            <img class="x-logo" src="logo.png" alt="" style="width: 90px; height: 90px" />
+            <h2>Duet coming next</h2>
+            <p class="x-muted">Sing a split-screen duet with a friend's recording. It's on its way in the next update.</p>
+            <button class="x-btn" data-go="sing">Sing solo for now</button>
+          </div>
+        </section>
+
+        <!-- RECORDINGS -->
+        <section class="x-view" id="v-recs" aria-label="Recordings">
+          <div class="x-card"><h2>This session's recordings</h2><p class="x-muted">They're kept in memory only, so save the ones you love before you close this tab.</p></div>
+          <div class="x-recs" id="recList"><p class="x-empty">No recordings yet. Tap Start Singing!</p></div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="x-tabs" aria-label="Tabs">
+      <button data-go="home" class="is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+      <button data-go="sing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Sing</button>
+      <button data-go="duet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15.5c3 0 8 1 8 4.5"/></svg>Duet</button>
+      <button data-go="recs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Recordings</button>
+    </nav>
+    <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
+    <video id="songEl" playsinline hidden></video>
+    <video id="camEl" playsinline muted hidden></video>
+
+    <script src="hark.js"></script>
+    <script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var W = 720, H = 1280;
+  var S = {
+    ctx: null, songUrl: null, songTitle: "", hasSong: false, playing: false,
+    camStream: null, micStream: null, lines: [], syncing: false, syncIdx: 0,
+    recorder: null, chunks: [], recStart: 0, recording: false, counting: false,
+    lastTake: null, takes: [], preset: "Natural"
+  };
+  var A = {}; // audio nodes
+
+  // ---------- Helpers ----------
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("is-on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("is-on"); }, 3200);
+  }
+  function fmt(s) { s = Math.max(0, s || 0); var m = Math.floor(s / 60), x = Math.floor(s % 60); return m + ":" + (x < 10 ? "0" : "") + x; }
+  function fmt2(s) { var m = Math.floor(s / 60), x = Math.floor(s % 60); return (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+  function slug(s) { return (s || "song").replace(/[^\w\u0C80-\u0CFF-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40) || "song"; }
+  function bindOut(input) { var o = input.parentNode.querySelector("output"); if (o) o.textContent = input.value; }
+
+  setTimeout(function () { $("splash").classList.add("is-gone"); }, 1100);
+
+  // ---------- Tabs ----------
+  function go(name) {
+    document.querySelectorAll(".x-view").forEach(function (v) { v.classList.toggle("is-on", v.id === "v-" + name); });
+    document.querySelectorAll(".x-tabs button").forEach(function (b) { b.classList.toggle("is-on", b.dataset.go === name); });
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+  }
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { go(b.dataset.go); if (b.dataset.go === "sing") ensureCtx(); });
+  });
+
+  // ---------- Audio graph ----------
+  function ensureCtx() {
+    try {
+      if (!S.ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { toast("This browser can't process audio. Try Chrome, Edge or Safari."); return null; }
+        var c = S.ctx = new AC();
+        A.dest = c.createMediaStreamDestination();
+        A.analyser = c.createAnalyser(); A.analyser.fftSize = 256; // music, for the visualiser
+        A.meter = c.createAnalyser(); A.meter.fftSize = 1024;      // mic + music, for loudness
+        A.musicGain = c.createGain();
+        A.musicGain.connect(c.destination); A.musicGain.connect(A.dest); A.musicGain.connect(A.analyser); A.musicGain.connect(A.meter);
+        A.normal = c.createGain(); A.kara = c.createGain(); A.kara.gain.value = 0;
+        A.normal.connect(A.musicGain); A.kara.connect(A.musicGain);
+        // Karaoke: (L - R) above 150 Hz removes centred vocals; (L + R) below 150 Hz keeps the bass.
+        A.split = c.createChannelSplitter(2);
+        var gl = c.createGain(), gr = c.createGain(); gr.gain.value = -1;
+        var side = c.createGain();
+        A.split.connect(gl, 0); A.split.connect(gr, 1); gl.connect(side); gr.connect(side);
+        var hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 150;
+        side.connect(hp); hp.connect(A.kara);
+        var bl = c.createGain(), br = c.createGain(); bl.gain.value = br.gain.value = 0.5;
+        var mono = c.createGain(); A.split.connect(bl, 0); A.split.connect(br, 1); bl.connect(mono); br.connect(mono);
+        var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 150;
+        mono.connect(lp); lp.connect(A.kara);
+        // Mic chain: EQ -> compressor -> dry + echo + reverb -> mic gain
+        A.hp = c.createBiquadFilter(); A.hp.type = "highpass";
+        A.lp = c.createBiquadFilter(); A.lp.type = "lowpass";
+        A.low = c.createBiquadFilter(); A.low.type = "lowshelf"; A.low.frequency.value = 200;
+        A.mid = c.createBiquadFilter(); A.mid.type = "peaking"; A.mid.frequency.value = 2000; A.mid.Q.value = 1;
+        A.high = c.createBiquadFilter(); A.high.type = "highshelf"; A.high.frequency.value = 6000;
+        A.comp = c.createDynamicsCompressor(); A.comp.threshold.value = -22; A.comp.ratio.value = 3;
+        A.hp.connect(A.lp); A.lp.connect(A.low); A.low.connect(A.mid); A.mid.connect(A.high); A.high.connect(A.comp);
+        A.micGain = c.createGain(); A.comp.connect(A.micGain);
+        A.delay = c.createDelay(2); A.fb = c.createGain(); A.fb.gain.value = 0.35; A.echoGain = c.createGain();
+        A.comp.connect(A.delay); A.delay.connect(A.fb); A.fb.connect(A.delay); A.delay.connect(A.echoGain); A.echoGain.connect(A.micGain);
+        A.conv = c.createConvolver(); A.revGain = c.createGain();
+        A.comp.connect(A.conv); A.conv.connect(A.revGain); A.revGain.connect(A.micGain);
+        A.micGain.connect(A.dest); A.micGain.connect(A.meter);
+        A.monitor = c.createGain(); A.monitor.gain.value = 0; A.micGain.connect(A.monitor); A.monitor.connect(c.destination);
+        // PITCH: phase 2 taps A.micGain here for pitch detection and scoring.
+        applyPreset(S.preset); applyVolumes(); applyKaraoke();
+      }
+      if (S.ctx.state === "suspended") S.ctx.resume().catch(function () {});
+      return S.ctx;
+    } catch (e) { toast("Audio couldn't start: " + (e.message || e)); return null; }
+  }
+  document.addEventListener("pointerdown", function () { if (S.ctx && S.ctx.state === "suspended") S.ctx.resume().catch(function () {}); });
+
+  function makeImpulse(seconds) {
+    var c = S.ctx, len = Math.floor(c.sampleRate * seconds), buf = c.createBuffer(2, len, c.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+    }
+    return buf;
+  }
+
+  // ---------- Voice presets ----------
+  var PRESETS = {
+    "Natural":      { low: 0,   mid: 0, high: 0,  hp: 80,  lp: 18000, echo: 0,  delay: 0.25, reverb: 0,  decay: 1.2 },
+    "Studio":       { low: -2,  mid: 2, high: 4,  hp: 100, lp: 18000, echo: 5,  delay: 0.18, reverb: 20, decay: 1.5 },
+    "Concert Hall": { low: 1,   mid: 0, high: 2,  hp: 90,  lp: 16000, echo: 10, delay: 0.3,  reverb: 55, decay: 3.2 },
+    "Temple Echo":  { low: 2,   mid: 1, high: 1,  hp: 90,  lp: 12000, echo: 45, delay: 0.38, reverb: 45, decay: 4.5 },
+    "Radio":        { low: -12, mid: 6, high: -6, hp: 400, lp: 3200,  echo: 0,  delay: 0.2,  reverb: 5,  decay: 0.8 }
+  };
+  var presetBox = $("presets");
+  Object.keys(PRESETS).forEach(function (name) {
+    var b = document.createElement("button");
+    b.className = "x-btn" + (name === S.preset ? " is-on" : ""); b.textContent = name; b.type = "button";
+    b.addEventListener("click", function () {
+      S.preset = name;
+      presetBox.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      $("echo").value = PRESETS[name].echo; $("reverb").value = PRESETS[name].reverb;
+      bindOut($("echo")); bindOut($("reverb"));
+      if (ensureCtx()) applyPreset(name);
+    });
+    presetBox.appendChild(b);
+  });
+  function applyPreset(name) {
+    try {
+      var p = PRESETS[name], t = S.ctx.currentTime;
+      A.low.gain.setValueAtTime(p.low, t); A.mid.gain.setValueAtTime(p.mid, t); A.high.gain.setValueAtTime(p.high, t);
+      A.hp.frequency.setValueAtTime(p.hp, t); A.lp.frequency.setValueAtTime(p.lp, t);
+      A.delay.delayTime.setValueAtTime(p.delay, t);
+      A.conv.buffer = makeImpulse(p.decay);
+      applyVolumes();
+    } catch (e) { toast("Couldn't apply that effect."); }
+  }
+  function applyVolumes() {
+    if (!S.ctx) return;
+    var t = S.ctx.currentTime;
+    A.musicGain.gain.setTargetAtTime($("musicVol").value / 100, t, 0.03);
+    A.micGain.gain.setTargetAtTime($("micVol").value / 100, t, 0.03);
+    A.echoGain.gain.setTargetAtTime($("echo").value / 100 * 0.8, t, 0.03);
+    A.revGain.gain.setTargetAtTime($("reverb").value / 100 * 1.2, t, 0.03);
+    A.monitor.gain.setTargetAtTime($("monitor").checked ? 1 : 0, t, 0.03);
+  }
+  function applyKaraoke() {
+    if (!S.ctx) return;
+    var on = $("karaoke").checked, t = S.ctx.currentTime;
+    A.normal.gain.setTargetAtTime(on ? 0 : 1, t, 0.05);
+    A.kara.gain.setTargetAtTime(on ? 1.2 : 0, t, 0.05);
+  }
+  ["musicVol", "micVol", "echo", "reverb"].forEach(function (id) {
+    $(id).addEventListener("input", function () { bindOut(this); applyVolumes(); });
+  });
+  $("monitor").addEventListener("change", function () { ensureCtx(); applyVolumes(); if (this.checked) toast("Monitoring on. Wear headphones to avoid feedback."); });
+  $("karaoke").addEventListener("change", function () { ensureCtx(); applyKaraoke(); });
+
+  // ---------- Song loading & playback ----------
+  var song = $("songEl");
+  $("songFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    try {
+      if (!ensureCtx()) return;
+      if (!A.songSrc) { A.songSrc = S.ctx.createMediaElementSource(song); A.songSrc.connect(A.normal); A.songSrc.connect(A.split); }
+      if (S.songUrl) URL.revokeObjectURL(S.songUrl);
+      S.songUrl = URL.createObjectURL(f);
+      song.src = S.songUrl; song.load();
+      S.songTitle = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+      S.hasSong = true;
+      $("songName").textContent = "♪ " + S.songTitle;
+      $("playBtn").disabled = false;
+      toast("Song loaded. Tap Play to rehearse or Record to go.");
+    } catch (e) { toast("Couldn't load that file. Try an MP3, M4A or MP4."); }
+  });
+  song.addEventListener("error", function () { if (S.hasSong) toast("This file format isn't supported here. Try MP3 or MP4."); });
+  song.addEventListener("play", function () { S.playing = true; $("playBtn").textContent = "❚❚ Pause"; });
+  song.addEventListener("pause", function () { S.playing = false; $("playBtn").textContent = "▶ Play"; });
+  song.addEventListener("ended", function () { if (S.recording) stopRecording(); });
+  song.addEventListener("timeupdate", function () {
+    var d = song.duration || 0;
+    $("songTime").textContent = fmt(song.currentTime) + " / " + fmt(d);
+    if (d && !seeking) $("seek").value = Math.round(song.currentTime / d * 1000);
+  });
+  var seeking = false;
+  $("seek").addEventListener("input", function () { seeking = true; });
+  $("seek").addEventListener("change", function () {
+    seeking = false;
+    if (song.duration && !S.recording) song.currentTime = this.value / 1000 * song.duration;
+  });
+  $("playBtn").addEventListener("click", function () {
+    if (!ensureCtx()) return;
+    if (S.recording) return toast("Stop the recording first.");
+    try {
+      if (song.paused) { var p = song.play(); if (p) p.catch(function () { toast("Tap Play again to start the music."); }); }
+      else song.pause();
+    } catch (e) { toast("Playback failed."); }
+  });
+
+  // ---------- Lyrics ----------
+  function parseLyrics(text) {
+    var out = [], tag = /\[(\d{1,2}):(\d{1,2}(?:[.:]\d{1,3})?)\]/g;
+    text.split(/\r?\n/).forEach(function (raw) {
+      var times = [], m; tag.lastIndex = 0;
+      while ((m = tag.exec(raw))) times.push(parseInt(m[1], 10) * 60 + parseFloat(m[2].replace(":", ".")));
+      var words = raw.replace(/\[[^\]]*\]/g, "").trim();
+      if (/^\[(ar|ti|al|by|offset|length|re|ve):/i.test(raw.trim())) return;
+      if (times.length) times.forEach(function (t) { out.push({ t: t, text: words }); });
+      else if (words) out.push({ t: null, text: words });
+    });
+    var timed = out.filter(function (l) { return l.t !== null; });
+    if (timed.length) { timed.sort(function (a, b) { return a.t - b.t; }); return { lines: timed.filter(function (l) { return l.text; }), lrc: true }; }
+    return { lines: out, lrc: false };
+  }
+  function refreshLyrics() {
+    var r = parseLyrics($("lyrics").value);
+    S.lines = r.lines; S.syncing = false; S.syncIdx = 0;
+    $("syncBtn").textContent = "👆 Tap to sync";
+    $("syncBtn").disabled = !S.lines.length || r.lrc;
+    $("lyricInfo").textContent = !S.lines.length ? "No lyrics yet" : r.lrc ? S.lines.length + " timed lines (LRC) ✓" : S.lines.length + " lines. Tap to sync while the song plays.";
+  }
+  $("lyrics").addEventListener("input", refreshLyrics);
+  $("syncBtn").addEventListener("click", function () {
+    if (!S.hasSong) return toast("Load a song first, then sync along with it.");
+    if (!ensureCtx()) return;
+    if (!S.syncing) {
+      S.lines.forEach(function (l) { l.t = null; });
+      S.syncing = true; S.syncIdx = 0;
+      try { song.currentTime = 0; song.play().catch(function () {}); } catch (e) {}
+      this.textContent = "👆 Tap at line 1";
+      $("lyricInfo").textContent = "Tap as each line starts: " + S.lines[0].text;
+      return;
+    }
+    S.lines[S.syncIdx].t = song.currentTime;
+    S.syncIdx++;
+    if (S.syncIdx >= S.lines.length) {
+      S.syncing = false;
+      $("lyrics").value = S.lines.map(function (l) {
+        var m = Math.floor(l.t / 60), s = (l.t % 60).toFixed(2);
+        return "[" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s + "]" + l.text;
+      }).join("\n");
+      refreshLyrics();
+      toast("Lyrics synced! Saved as LRC in the box.");
+    } else {
+      this.textContent = "👆 Tap at line " + (S.syncIdx + 1);
+      $("lyricInfo").textContent = "Next: " + S.lines[S.syncIdx].text;
+    }
+  });
+  function currentLyric(time) {
+    if (S.syncing) return { cur: S.lines[S.syncIdx - 1], next: S.lines[S.syncIdx], p: 1 };
+    var i = -1;
+    for (var k = 0; k < S.lines.length; k++) { if (S.lines[k].t !== null && S.lines[k].t <= time) i = k; }
+    if (i < 0) return { cur: null, next: S.lines[0] && S.lines[0].t !== null ? S.lines[0] : null, p: 0 };
+    var cur = S.lines[i], next = S.lines[i + 1];
+    var end = next && next.t !== null ? next.t : cur.t + 4;
+    return { cur: cur, next: next, p: Math.min(1, (time - cur.t) / Math.max(0.3, (end - cur.t) * 0.9)) };
+  }
+  try { if (document.fonts) document.fonts.load('700 56px "Noto Sans Kannada"', "ಸ್ವರ").catch(function () {}); } catch (e) {}
+
+  // ---------- Camera & mic (only on tap) ----------
+  async function getCamera() {
+    if (S.camStream) return true;
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
+      S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } }, audio: false });
+      var v = $("camEl"); v.srcObject = S.camStream; await v.play().catch(function () {});
+      $("camBtn").textContent = "📷 Camera on"; $("camBtn").classList.add("is-on");
+      return true;
+    } catch (e) {
+      toast(e && e.name === "NotAllowedError" ? "Camera blocked. Allow it in your browser, or use Audio only." : "No camera available. Switching to Audio only.");
+      $("audioOnly").checked = true; return false;
+    }
+  }
+  async function getMic() {
+    if (S.micStream) return true;
+    if (!ensureCtx()) return false;
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
+      S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
+      A.micSrc = S.ctx.createMediaStreamSource(S.micStream); A.micSrc.connect(A.hp);
+      $("micBtn").textContent = "🎙️ Mic on"; $("micBtn").classList.add("is-on");
+      return true;
+    } catch (e) {
+      toast(e && e.name === "NotAllowedError" ? "Mic blocked. Allow it in your browser settings to record your voice." : "No microphone found.");
+      return false;
+    }
+  }
+  $("camBtn").addEventListener("click", function () { $("audioOnly").checked = false; getCamera(); });
+  $("micBtn").addEventListener("click", function () { getMic(); });
+  $("audioOnly").addEventListener("change", function () { if (!this.checked) getCamera(); });
+
+  // ---------- Stage drawing ----------
+  var cv = $("stage"), g = cv.getContext("2d"), logo = $("logoImg"), cam = $("camEl");
+  var freq = new Uint8Array(128), tdata = new Float32Array(1024);
+
+  // BACKGROUNDS: phase 2 adds selectable stage backgrounds here (drawBackground picks one).
+  function drawBackground(now) {
+    var hue = (now / 80) % 360;
+    var grd = g.createLinearGradient(0, 0, W, H);
+    grd.addColorStop(0, "hsl(" + (300 + Math.sin(now / 3000) * 20) + ",55%,14%)");
+    grd.addColorStop(0.5, "hsl(" + (330 + Math.sin(now / 2400) * 15) + ",60%,22%)");
+    grd.addColorStop(1, "hsl(" + (30 + Math.sin(hue / 57) * 8) + ",70%,24%)");
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    // frequency-bar visualiser
+    if (A.analyser) A.analyser.getByteFrequencyData(freq); else freq.fill(0);
+    var n = 48, bw = W / n, base = 760;
+    for (var i = 0; i < n; i++) {
+      var v = freq[Math.floor(i * 1.6)] / 255, h = 20 + v * 380 + Math.sin(now / 400 + i) * 6;
+      var bg = g.createLinearGradient(0, base - h, 0, base);
+      bg.addColorStop(0, "#E0287A"); bg.addColorStop(1, "#F7A21B");
+      g.fillStyle = bg; g.globalAlpha = 0.85;
+      g.fillRect(i * bw + 3, base - h, bw - 6, h);
+      g.globalAlpha = 0.18; g.fillRect(i * bw + 3, base + 8, bw - 6, h * 0.35);
+    }
+    g.globalAlpha = 1;
+    if (logo.complete && logo.naturalWidth) { g.globalAlpha = 0.9; g.drawImage(logo, W / 2 - 110, 180, 220, 220); g.globalAlpha = 1; }
+  }
+  function drawCamera() {
+    var vw = cam.videoWidth, vh = cam.videoHeight;
+    if (!vw || !vh) { g.fillStyle = "#140A16"; g.fillRect(0, 0, W, H); return false; }
+    var s = Math.max(W / vw, H / vh), dw = vw * s, dh = vh * s;
+    g.save(); g.translate(W, 0); g.scale(-1, 1); g.drawImage(cam, (W - dw) / 2, (H - dh) / 2, dw, dh); g.restore();
+    return true;
+  }
+  function wrap(text, maxW) {
+    var words = text.split(/\s+/), rows = [], row = "";
+    words.forEach(function (w) { var t = row ? row + " " + w : w; if (g.measureText(t).width > maxW && row) { rows.push(row); row = w; } else row = t; });
+    if (row) rows.push(row);
+    return rows;
+  }
+  function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  var FONT = '"Noto Sans Kannada", "Kannada Sangam MN", system-ui, sans-serif';
+  function drawLyrics(time) {
+    if (!S.lines.length) return;
+    var L = currentLyric(time);
+    g.textAlign = "center"; g.textBaseline = "middle";
+    if (L.cur && L.cur.text) {
+      g.font = "700 56px " + FONT;
+      var rows = wrap(L.cur.text, 640).slice(0, 3), widths = rows.map(function (r) { return g.measureText(r).width; });
+      var total = widths.reduce(function (a, b) { return a + b; }, 0), filled = total * L.p, y0 = 1060 - (rows.length - 1) * 36;
+      rows.forEach(function (r, i) {
+        var y = y0 + i * 72, w = widths[i], x0 = W / 2 - w / 2;
+        g.lineWidth = 8; g.strokeStyle = "rgba(0,0,0,0.55)"; g.strokeText(r, W / 2, y);
+        g.fillStyle = "rgba(255,255,255,0.92)"; g.fillText(r, W / 2, y);
+        var fw = Math.max(0, Math.min(w, filled)); filled -= w;
+        if (fw > 0) {
+          g.save(); g.beginPath(); g.rect(x0 - 4, y - 50, fw + 4, 100); g.clip();
+          var grd = g.createLinearGradient(x0, 0, x0 + w, 0); grd.addColorStop(0, "#F7A21B"); grd.addColorStop(1, "#E0287A");
+          g.fillStyle = grd; g.fillText(r, W / 2, y); g.restore();
+        }
+      });
+    }
+    if (L.next && L.next.text) {
+      g.font = "500 38px " + FONT; g.fillStyle = "rgba(255,255,255,0.5)";
+      var nr = wrap(L.next.text, 640)[0]; g.lineWidth = 6; g.strokeStyle = "rgba(0,0,0,0.4)";
+      g.strokeText(nr, W / 2, 1200); g.fillText(nr, W / 2, 1200);
+    }
+  }
+  function drawLowerThird(time) {
+    if (!S.hasSong || time > 5) return;
+    var a = Math.min(1, time / 0.4, (5 - time) / 0.4); if (a <= 0) return;
+    g.save(); g.globalAlpha = a;
+    roundRect(40, 820, 560, 120, 24); g.fillStyle = "rgba(20,10,22,0.78)"; g.fill();
+    g.fillStyle = "#F7A21B"; g.fillRect(40, 844, 8, 72);
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#fff"; g.font = "700 40px " + FONT; g.fillText(S.songTitle.slice(0, 26), 72, 872);
+    g.fillStyle = "#F7A21B"; g.font = "500 30px " + FONT; g.fillText("🎤 " + ($("singer").value.trim() || "SurSangam singer").slice(0, 30), 72, 916);
+    g.restore();
+  }
+  function drawFrame(now) {
+    try {
+      var time = song.currentTime || 0;
+      var useCam = !$("audioOnly").checked && S.camStream;
+      if (!useCam || !drawCamera()) drawBackground(now);
+      // readability fade behind lyrics
+      var fade = g.createLinearGradient(0, 900, 0, H); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgba(0,0,0,0.6)");
+      g.fillStyle = fade; g.fillRect(0, 900, W, H - 900);
+      drawLowerThird(time);
+      drawLyrics(time);
+      if (logo.complete && logo.naturalWidth) { g.globalAlpha = 0.8; g.drawImage(logo, W - 112, 28, 84, 84); g.globalAlpha = 1; }
+      g.textAlign = "right"; g.textBaseline = "alphabetic"; g.font = "600 22px system-ui, sans-serif"; g.fillStyle = "rgba(255,255,255,0.75)";
+      g.fillText("SurSangam", W - 122, 78);
+      // DUET: phase 3 draws the partner's video in a split layout here.
+      updateMeter();
+    } catch (e) { /* skip a frame */ }
+    requestAnimationFrame(drawFrame);
+  }
+  function updateMeter() {
+    if (!A.meter) return;
+    A.meter.getFloatTimeDomainData(tdata);
+    var sum = 0; for (var i = 0; i < tdata.length; i++) sum += tdata[i] * tdata[i];
+    var rms = Math.sqrt(sum / tdata.length), db = 20 * Math.log10(rms + 1e-6);
+    $("meter").style.width = Math.max(0, Math.min(100, (db + 60) / 60 * 100)) + "%";
+    if (S.recording) $("recTime").textContent = fmt2((performance.now() - S.recStart) / 1000);
+  }
+  requestAnimationFrame(drawFrame);
+
+  // ---------- Recording ----------
+  function pickMime() {
+    var list = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+    try { for (var i = 0; i < list.length; i++) if (window.MediaRecorder && MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+    return "";
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  $("recBtn").addEventListener("click", startRecording);
+  $("stopBtn").addEventListener("click", stopRecording);
+  async function startRecording() {
+    if (S.recording || S.counting) return;
+    if (!window.MediaRecorder || !cv.captureStream) return toast("Recording isn't supported in this browser. Try Chrome or the latest Safari.");
+    if (!ensureCtx()) return;
+    var micOk = await getMic();
+    if (!micOk) toast("Recording without your voice. Enable the mic to sing along.");
+    if (!$("audioOnly").checked) await getCamera();
+    if (!S.hasSong) toast("No song loaded: recording a cappella.");
+    S.counting = true; $("recBtn").disabled = true; $("resultCard").hidden = true;
+    try { song.pause(); song.currentTime = 0; } catch (e) {}
+    for (var n = 3; n > 0; n--) { $("countdown").textContent = n; await sleep(1000); }
+    $("countdown").textContent = "";
+    S.counting = false;
+    try {
+      var stream = new MediaStream();
+      cv.captureStream(30).getVideoTracks().forEach(function (t) { stream.addTrack(t); });
+      A.dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
+      var mime = pickMime(), opts = { videoBitsPerSecond: 4000000, audioBitsPerSecond: 160000 };
+      if (mime) opts.mimeType = mime;
+      S.recorder = new MediaRecorder(stream, opts);
+      S.chunks = [];
+      S.recorder.ondataavailable = function (e) { if (e.data && e.data.size) S.chunks.push(e.data); };
+      S.recorder.onstop = finishRecording;
+      S.recorder.onerror = function () { toast("Recording hit a problem and stopped."); };
+      S.recorder.start(1000);
+      S.recording = true; S.recStart = performance.now();
+      $("recbar").classList.add("is-on"); $("stopBtn").disabled = false; $("stopBtn").classList.add("x-rec");
+      if (S.hasSong) { var p = song.play(); if (p) p.catch(function () { toast("The song couldn't start. Recording your voice only."); }); }
+    } catch (e) {
+      $("recBtn").disabled = false;
+      toast("Couldn't start recording: " + (e.message || "unknown error"));
+    }
+  }
+  function stopRecording() {
+    if (!S.recording) return;
+    S.recording = false;
+    try { S.recorder.stop(); } catch (e) { toast("Couldn't stop cleanly; saving what we have."); finishRecording(); }
+    try { song.pause(); } catch (e) {}
+    $("recbar").classList.remove("is-on"); $("stopBtn").disabled = true; $("stopBtn").classList.remove("x-rec"); $("recBtn").disabled = false;
+  }
+  function finishRecording() {
+    try {
+      var type = (S.recorder && S.recorder.mimeType || "video/webm").split(";")[0];
+      var ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm";
+      var blob = new Blob(S.chunks, { type: type });
+      if (!blob.size) return toast("Nothing was recorded. Try again.");
+      var take = {
+        id: Date.now(), blob: blob, url: URL.createObjectURL(blob), ext: ext, type: type,
+        name: "SurSangam_" + slug(S.songTitle) + "." + ext, title: S.songTitle || "A cappella",
+        secs: (performance.now() - S.recStart) / 1000, at: new Date()
+      };
+      S.takes.unshift(take); S.lastTake = take;
+      $("resultVid").src = take.url; $("resultCard").hidden = false;
+      $("resultCard").scrollIntoView({ behavior: "smooth", block: "center" });
+      renderRecs();
+      toast("Recorded! Save or share your take.");
+    } catch (e) { toast("Couldn't finish the recording."); }
+  }
+
+  // ---------- Save & share ----------
+  function saveTake(t) {
+    try {
+      var a = document.createElement("a"); a.href = t.url; a.download = t.name;
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) { toast("Download failed. Long-press the video to save it."); }
+  }
+  async function shareTake(t) {
+    try {
+      var file = new File([t.blob], t.name, { type: t.type });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        await navigator.share({ files: [file], title: "SurSangam · " + t.title, text: "I sang " + t.title + " on SurSangam 🎤" });
+        return;
+      }
+      toast("Sharing isn't available here, so it's downloading instead.");
+      saveTake(t);
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      toast("Share failed, so it's downloading instead."); saveTake(t);
+    }
+  }
+  $("saveBtn").addEventListener("click", function () { if (S.lastTake) saveTake(S.lastTake); else toast("Record a take first, then save it."); });
+  $("shareBtn").addEventListener("click", function () { if (S.lastTake) shareTake(S.lastTake); else toast("Record a take first, then share it."); });
+  $("againBtn").addEventListener("click", function () { $("resultCard").hidden = true; try { $("resultVid").pause(); } catch (e) {} startRecording(); });
+
+  // ---------- Recordings list ----------
+  function renderRecs() {
+    var box = $("recList"); box.innerHTML = "";
+    if (!S.takes.length) { box.innerHTML = '<p class="x-empty">No recordings yet. Tap Start Singing!</p>'; return; }
+    S.takes.forEach(function (t) {
+      var c = document.createElement("article"); c.className = "x-card";
+      var h = document.createElement("h3"); h.textContent = t.title;
+      var m = document.createElement("p"); m.className = "x-muted";
+      m.textContent = fmt(t.secs) + " · " + t.ext.toUpperCase() + " · " + (t.blob.size / 1048576).toFixed(1) + " MB · " + t.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      var v = document.createElement("video"); v.src = t.url; v.controls = true; v.playsInline = true; v.preload = "metadata";
+      var row = document.createElement("div"); row.className = "x-row";
+      [["▶ Play", function () { try { v.paused ? v.play() : v.pause(); } catch (e) { toast("Can't play this one here."); } }],
+       ["⬇ Save", function () { saveTake(t); }],
+       ["↗ Share", function () { shareTake(t); }],
+       ["🗑 Delete", function () {
+         if (!confirm("Delete this recording?")) return;
+         try { URL.revokeObjectURL(t.url); } catch (e) {}
+         S.takes = S.takes.filter(function (x) { return x !== t; });
+         if (S.lastTake === t) { S.lastTake = null; $("resultCard").hidden = true; }
+         renderRecs(); toast("Deleted.");
+       }]].forEach(function (b) {
+        var el = document.createElement("button"); el.className = "x-btn"; el.type = "button"; el.textContent = b[0];
+        el.addEventListener("click", b[1]); row.appendChild(el);
+      });
+      c.append(h, m, v, row); box.appendChild(c);
+    });
+  }
+
+  refreshLyrics();
+  window.addEventListener("error", function () { toast("Something went wrong, but you can keep singing."); });
+})();
+    </script>
+  </body>
+</html>
