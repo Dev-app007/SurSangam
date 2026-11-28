@@ -94,7 +94,7 @@
       .x-recs .x-card video { width: 100%; max-height: 420px; border-radius: var(--r-m); background: #000; }
       .x-empty { text-align: center; color: var(--x-dim); padding: 28px; }
       /* Tab bar */
-      .x-tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); width: min(calc(100% - 20px), 540px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; background: rgba(31, 16, 34, 0.86); backdrop-filter: blur(var(--hark-blur, 20px)); -webkit-backdrop-filter: blur(var(--hark-blur, 20px)); border: 1px solid var(--x-line); border-radius: var(--r-xl); z-index: 20; }
+      .x-tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); width: min(calc(100% - 20px), 540px); display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px; background: rgba(31, 16, 34, 0.86); backdrop-filter: blur(var(--hark-blur, 20px)); -webkit-backdrop-filter: blur(var(--hark-blur, 20px)); border: 1px solid var(--x-line); border-radius: var(--r-xl); z-index: 20; }
       .x-tabs button { min-height: 56px; border: 0; border-radius: var(--r-l); background: transparent; color: var(--x-dim); font: var(--type-tag); display: grid; place-items: center; gap: 2px; cursor: pointer; padding: 6px 0; }
       .x-tabs button svg { width: 22px; height: 22px; }
       .x-tabs button.is-on { color: var(--x-ink); background: #3d2034; }
@@ -125,7 +125,42 @@
       .x-lang button[data-lang="kn"] { font-family: var(--x-kn); }
       .x-lang button.is-on { color: var(--x-ink); background: #3a2a3d; }
       html[lang="kn"] :is(.x-app, .x-tabs, .x-toast) :not(.x-time):not(output):not(.x-recbar *), html[lang="kn"] .x-toast { font-family: var(--x-kn), var(--sans); }
-      @media (prefers-reduced-motion: reduce) { .x-logo, .x-splash img, .x-recbar i { animation: none; } }
+      /* Antakshari */
+      .x-tabs button span { max-width: 100%; padding: 0 2px; text-align: center; line-height: 1.15; overflow-wrap: anywhere; }
+      .x-ak-game { display: grid; gap: 16px; }
+      .x-ak-teams { display: grid; gap: 8px; }
+      .x-ak-team { display: flex; align-items: center; gap: 10px; }
+      .x-ak-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+      .x-ak-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap, 44px); padding: 0 14px; border: 1px solid var(--x-line); border-radius: var(--r-pill); background: #35203a; font: var(--type-label); }
+      .x-ak-chip b { font-family: "Geist Mono", monospace; font-size: 15px; }
+      .x-ak-chip.is-cur { border-color: var(--x-saffron); background: #4a2540; box-shadow: 0 0 0 1px var(--x-saffron); }
+      .x-ak-banner { border-style: solid; color: var(--x-ink); font: var(--type-label); text-align: center; }
+      .x-ak-banner::before { content: "✨ "; }
+      .x-ak-play { justify-items: center; text-align: center; }
+      .x-ak-who { font: var(--type-heading); font-weight: 600; }
+      .x-ak-stage { position: relative; width: 220px; height: 220px; display: grid; place-items: center; }
+      .x-ak-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+      .x-ak-ring circle { fill: none; stroke: var(--x-bg2); stroke-width: 6; }
+      .x-ak-ring #akArc { stroke: var(--x-saffron); stroke-linecap: round; stroke-dasharray: 289; transition: stroke-dashoffset 0.2s linear; }
+      .x-ak-ring.is-low #akArc { stroke: var(--x-magenta); }
+      .x-ak-tile { width: 150px; height: 150px; display: grid; place-items: center; border-radius: var(--r-xl); background: var(--x-grad); color: #fff; font-size: 84px; font-weight: 600; line-height: 1; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); box-shadow: 0 10px 40px rgba(224, 40, 122, 0.45); }
+      .x-ak-tile.is-spin { animation: x-ak-wob 0.16s ease-in-out infinite alternate; }
+      @keyframes x-ak-wob { from { transform: rotate(-4deg) scale(0.97); } to { transform: rotate(4deg) scale(1.03); } }
+      .x-ak-time { font-family: "Geist Mono", monospace; font-size: 15px; color: var(--x-dim); min-height: 20px; }
+      .x-ak-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+      .x-ak-two > * { min-height: 64px; padding: 0 12px; }
+      .x-ak-play .x-row, .x-ak-pickbox { width: 100%; }
+      .x-ak-pickbox { display: grid; gap: 10px; }
+      .x-ak-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+      .x-ak-letters .x-btn { padding: 0; min-height: 48px; font-size: 18px; }
+      .x-ak-hist, .x-ak-final { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; }
+      .x-ak-hist li, .x-ak-final li { display: flex; align-items: center; gap: 10px; background: var(--x-bg2); border-radius: var(--r-s); padding: 10px 12px; font: var(--type-label); }
+      .x-ak-hist li span:nth-child(2), .x-ak-final li span { flex: 1; text-align: left; }
+      .x-ak-ok { color: #5fd38d; font-weight: 600; } .x-ak-no { color: #ff6b8b; font-weight: 600; }
+      .x-ak-win { text-align: center; justify-items: center; }
+      .x-ak-trophy { font-size: 56px; line-height: 1; }
+      .x-ak-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+      @media (prefers-reduced-motion: reduce) { .x-logo, .x-splash img, .x-recbar i, .x-ak-tile.is-spin { animation: none; } }
     </style>
   </head>
   <body>
@@ -150,6 +185,59 @@
             <button class="x-btn is-on" type="button" id="installBtn" hidden data-i18n="install">⬇ Install app</button>
             <p class="x-hint" id="iosTip" hidden data-i18n="iosTip">📲 Tap Share → Add to Home Screen</p>
           </div>
+          <div class="x-card">
+            <h2 data-i18n="akTab">Antakshari</h2>
+            <p class="x-muted" data-i18n="akHomeP">Teams take turns singing songs that start with the last letter of the one before. Made for family nights.</p>
+            <button class="x-big" data-go="anta" data-i18n="akHome">🎲 Play Antakshari with family</button>
+          </div>
+        </section>
+
+        <!-- ANTAKSHARI -->
+        <section class="x-view" id="v-anta" aria-label="Antakshari">
+          <div class="x-card" id="akSetup">
+            <h2 data-i18n="akTab">Antakshari</h2>
+            <p class="x-muted" data-i18n="akTeamsL">Teams</p>
+            <div class="x-chips" id="akN"><button class="x-btn" type="button" data-v="2">2</button><button class="x-btn" type="button" data-v="3">3</button><button class="x-btn" type="button" data-v="4">4</button></div>
+            <div class="x-ak-teams" id="akTeams"></div>
+            <p class="x-muted" data-i18n="akTimerL">Turn timer</p>
+            <div class="x-chips" id="akT"><button class="x-btn" type="button" data-v="30" data-f="s">30</button><button class="x-btn" type="button" data-v="45" data-f="s">45</button><button class="x-btn" type="button" data-v="60" data-f="s">60</button></div>
+            <p class="x-muted" data-i18n="akSetL">Letter set</p>
+            <div class="x-chips" id="akS"><button class="x-btn" type="button" data-v="en">English A–Z</button><button class="x-btn" type="button" data-v="kn" lang="kn">ಕನ್ನಡ</button><button class="x-btn" type="button" data-v="hi" lang="hi">हिन्दी</button></div>
+            <p class="x-muted" data-i18n="akGoalL">Rounds to win</p>
+            <div class="x-chips" id="akG"><button class="x-btn" type="button" data-v="10" data-f="p">10</button><button class="x-btn" type="button" data-v="20" data-f="p">20</button><button class="x-btn" type="button" data-v="30" data-f="p">30</button></div>
+            <label class="x-switch"><input type="checkbox" id="akSur" /> <span data-i18n="akSur">Surprise rounds</span></label>
+            <p class="x-muted" data-i18n="akSurHint">Every 5th turn brings a twist. Scoring stays the same.</p>
+            <button class="x-big" type="button" id="akStart" data-i18n="akStart">Start game</button>
+          </div>
+          <div class="x-ak-game" id="akGame" hidden>
+            <div class="x-chips" id="akBoard"></div>
+            <p class="x-hint x-ak-banner" id="akBanner" hidden></p>
+            <div class="x-card x-ak-play">
+              <p class="x-ak-who" id="akWho"></p>
+              <p class="x-muted" id="akPrompt"></p>
+              <div class="x-ak-stage">
+                <svg class="x-ak-ring" id="akRing" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" /><circle id="akArc" cx="50" cy="50" r="46" /></svg>
+                <div class="x-ak-tile" id="akTile" aria-live="polite">?</div>
+              </div>
+              <p class="x-ak-time" id="akTime"></p>
+              <button class="x-big" type="button" id="akSpin" data-i18n="akSpin">🎲 Spin</button>
+              <div class="x-ak-two" id="akActs"><button class="x-big" type="button" id="akSang" data-i18n="akSang">Sang it ✓</button><button class="x-btn" type="button" id="akMiss" data-i18n="akMiss">Pass / Missed ✗</button></div>
+              <div class="x-row" id="akCtl"><button class="x-btn x-grow" type="button" id="akPause"></button><button class="x-btn x-grow" type="button" id="akSkip" data-i18n="akSkip">↻ Skip letter</button></div>
+              <div class="x-ak-pickbox" id="akPick" hidden>
+                <p class="x-muted" data-i18n="akPickL">Tap the last letter of the song that was sung</p>
+                <div class="x-ak-letters" id="akLetters"></div>
+                <button class="x-btn" type="button" id="akRand" data-i18n="akRand">🎲 Random</button>
+              </div>
+            </div>
+            <div class="x-card"><h3 data-i18n="akHist">Last turns</h3><ul class="x-ak-hist" id="akHist"></ul><button class="x-btn" type="button" id="akNew" data-i18n="akNewTeams">New teams</button></div>
+          </div>
+          <div class="x-card x-ak-win" id="akWin" hidden>
+            <p class="x-ak-trophy" aria-hidden="true">🏆</p>
+            <h2 id="akWinner"></h2>
+            <ul class="x-ak-final" id="akFinal"></ul>
+            <div class="x-row" style="width:100%"><button class="x-big x-grow" type="button" id="akAgain" data-i18n="akAgain">Play again</button><button class="x-btn x-grow" type="button" id="akNew2" data-i18n="akNewTeams">New teams</button></div>
+          </div>
+          <canvas class="x-ak-confetti" id="akConf" hidden aria-hidden="true"></canvas>
         </section>
 
         <!-- SING -->
@@ -312,6 +400,7 @@
       <button data-go="sing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="sing">Sing</span></button>
       <button data-go="duet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15.5c3 0 8 1 8 4.5"/></svg><span data-i18n="duet">Duet</span></button>
       <button data-go="recs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span data-i18n="recs">Recordings</span></button>
+      <button data-go="anta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/></svg><span data-i18n="akTab">Antakshari</span></button>
     </nav>
     <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
     <video id="songEl" playsinline hidden></video>
@@ -460,7 +549,24 @@
     tYt: { en: "Scored on your own voice: how steady you held each note and how much you sang.", kn: "ನಿಮ್ಮ ಧ್ವನಿಯ ಮೇಲೆ ಅಂಕ: ಸ್ವರವನ್ನು ಎಷ್ಟು ಸ್ಥಿರವಾಗಿ ಹಿಡಿದಿರಿ ಮತ್ತು ಎಷ್ಟು ಹಾಡಿದಿರಿ." },
     "q1": { en: "Kannada karaoke", kn: "ಕನ್ನಡ ಕರೋಕೆ" }, "q2": { en: "Hindi old songs karaoke", kn: "ಹಳೆಯ ಹಿಂದಿ ಹಾಡು ಕರೋಕೆ" },
     "q3": { en: "Kishore Kumar karaoke", kn: "ಕಿಶೋರ್ ಕುಮಾರ್ ಕರೋಕೆ" }, "q4": { en: "SPB karaoke", kn: "SPB ಕರೋಕೆ" },
-    "q5": { en: "Rafi karaoke", kn: "ರಫಿ ಕರೋಕೆ" }, "q6": { en: "Bollywood duet karaoke", kn: "ಬಾಲಿವುಡ್ ಜೋಡಿ ಕರೋಕೆ" }
+    "q5": { en: "Rafi karaoke", kn: "ರಫಿ ಕರೋಕೆ" }, "q6": { en: "Bollywood duet karaoke", kn: "ಬಾಲಿವುಡ್ ಜೋಡಿ ಕರೋಕೆ" },
+    akTab: { en: "Antakshari", kn: "ಅಂತ್ಯಾಕ್ಷರಿ" }, akHome: { en: "🎲 Play Antakshari with family", kn: "🎲 ಕುಟುಂಬದೊಂದಿಗೆ ಅಂತ್ಯಾಕ್ಷರಿ ಆಡಿ" },
+    akHomeP: { en: "Teams take turns singing songs that start with the last letter of the one before. Made for family nights.", kn: "ಹಿಂದಿನ ಹಾಡಿನ ಕೊನೆಯ ಅಕ್ಷರದಿಂದ ಶುರುವಾಗುವ ಹಾಡನ್ನು ತಂಡಗಳು ಸರದಿಯಲ್ಲಿ ಹಾಡುತ್ತವೆ. ಕುಟುಂಬದ ಸಂಜೆಗಳಿಗೆ ಸೂಕ್ತ." },
+    akTeamsL: { en: "Teams", kn: "ತಂಡಗಳು" }, akTimerL: { en: "Turn timer", kn: "ಸರದಿಯ ಸಮಯ" }, akSetL: { en: "Letter set", kn: "ಅಕ್ಷರಗಳ ಗುಂಪು" },
+    akGoalL: { en: "Rounds to win", kn: "ಗೆಲ್ಲಲು ಬೇಕಾದ ಅಂಕಗಳು" }, akSur: { en: "Surprise rounds", kn: "ಅಚ್ಚರಿಯ ಸುತ್ತುಗಳು" },
+    akSurHint: { en: "Every 5th turn brings a twist. Scoring stays the same.", kn: "ಪ್ರತಿ 5ನೇ ಸರದಿಯಲ್ಲಿ ಒಂದು ತಿರುವು. ಅಂಕಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ." },
+    akStart: { en: "Start game", kn: "ಆಟ ಶುರುಮಾಡಿ" }, akName: { en: "Team name", kn: "ತಂಡದ ಹೆಸರು" },
+    akSecs: { en: "{n} s", kn: "{n} ಸೆ" }, akPts: { en: "{n} pts", kn: "{n} ಅಂಕ" },
+    akSpin: { en: "🎲 Spin", kn: "🎲 ತಿರುಗಿಸಿ" }, akSang: { en: "Sang it ✓", kn: "ಹಾಡಿದರು ✓" }, akMiss: { en: "Pass / Missed ✗", kn: "ಬಿಟ್ಟರು / ತಪ್ಪಿತು ✗" },
+    akPause: { en: "⏸ Pause", kn: "⏸ ವಿರಾಮ" }, akResume: { en: "▶ Resume", kn: "▶ ಮುಂದುವರಿಸಿ" }, akSkip: { en: "↻ Skip letter", kn: "↻ ಅಕ್ಷರ ಬದಲಿಸಿ" },
+    akPickL: { en: "Tap the last letter of the song that was sung", kn: "ಈಗ ಹಾಡಿದ ಹಾಡಿನ ಕೊನೆಯ ಅಕ್ಷರವನ್ನು ಒತ್ತಿ" }, akRand: { en: "🎲 Random", kn: "🎲 ಯಾದೃಚ್ಛಿಕ" },
+    akHist: { en: "Last turns", kn: "ಹಿಂದಿನ ಸರದಿಗಳು" }, akNoHist: { en: "No turns yet", kn: "ಇನ್ನೂ ಸರದಿಗಳಿಲ್ಲ" },
+    akNewTeams: { en: "New teams", kn: "ಹೊಸ ತಂಡಗಳು" }, akAgain: { en: "Play again", kn: "ಮತ್ತೆ ಆಡಿ" }, akEnd: { en: "End this game?", kn: "ಈ ಆಟ ಮುಗಿಸಬೇಕೇ?" },
+    akWins: { en: "🏆 {t} wins!", kn: "🏆 {t} ಗೆದ್ದಿತು!" }, akPrompt: { en: "Sing a song starting with {l}", kn: "{l} ಅಕ್ಷರದಿಂದ ಶುರುವಾಗುವ ಹಾಡು ಹಾಡಿ" },
+    akFirst: { en: "Spin for the first letter", kn: "ಮೊದಲ ಅಕ್ಷರಕ್ಕಾಗಿ ತಿರುಗಿಸಿ" }, akNextL: { en: "Pick the next team's letter", kn: "ಮುಂದಿನ ತಂಡದ ಅಕ್ಷರ ಆರಿಸಿ" },
+    akUp: { en: "Time's up! Sang it or missed?", kn: "ಸಮಯ ಮುಗಿಯಿತು! ಹಾಡಿದರೇ ಅಥವಾ ತಪ್ಪಿತೇ?" },
+    akR1: { en: "Duet round: two members sing together", kn: "ಜೋಡಿ ಸುತ್ತು: ಇಬ್ಬರು ಸದಸ್ಯರು ಒಟ್ಟಿಗೆ ಹಾಡಿ" }, akR2: { en: "Kannada only", kn: "ಕನ್ನಡ ಹಾಡುಗಳು ಮಾತ್ರ" },
+    akR3: { en: "Old classics (before 1990)", kn: "ಹಳೆಯ ಕ್ಲಾಸಿಕ್ ಹಾಡುಗಳು (1990ಕ್ಕಿಂತ ಮೊದಲು)" }, akR4: { en: "Sing only the tune, hum, no words", kn: "ರಾಗ ಮಾತ್ರ ಗುನುಗಿ, ಪದಗಳಿಲ್ಲ" }
   };
   var BY_EN = {}; Object.keys(I18N).forEach(function (k) { BY_EN[I18N[k].en] = k; });
   var LANG = "";
@@ -1609,6 +1715,140 @@
       c.append(h, m, v, row); box.appendChild(c);
     });
   }
+
+  // ---------- Antakshari (own tiny AudioContext for beeps; never touches the singing graph) ----------
+  var AK_SETS = { en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""), kn: "ಅ ಆ ಇ ಈ ಉ ಎ ಒ ಕ ಗ ಚ ಜ ತ ದ ನ ಪ ಬ ಮ ಯ ರ ಲ ವ ಸ ಹ".split(" "), hi: "अ आ इ उ ए क ख ग च ज त द न प ब म य र ल व स ह".split(" ") };
+  var AK_COL = ["#f7a21b", "#e0287a", "#ff8fc8", "#22b8b0"], AK_DEF = ["Team Saffron", "Team Magenta", "Team Lotus", "Team Peacock"];
+  var AK_SUR = ["Duet round: two members sing together", "Kannada only", "Old classics (before 1990)", "Sing only the tune, hum, no words"];
+  var G = { n: 2, names: AK_DEF.slice(), timer: 45, set: "en", goal: 20, sur: false, phase: "setup" };
+  try { var akSaved = JSON.parse(localStorage.getItem("ss-anta") || "null"); if (akSaved && akSaved.names && akSaved.phase) G = akSaved; } catch (e) {}
+  G.run = false; // a refresh resumes paused
+  var akTick = 0, akAc = null, akSpinning = false;
+  function akSave() { try { localStorage.setItem("ss-anta", JSON.stringify(G)); } catch (e) {} }
+  function akTone(f, d, type, vol) {
+    try {
+      if (!akAc) akAc = new (window.AudioContext || window.webkitAudioContext)();
+      if (akAc.state === "suspended") akAc.resume();
+      var o = akAc.createOscillator(), g = akAc.createGain(), t = akAc.currentTime;
+      o.type = type || "sine"; o.frequency.value = f; g.gain.setValueAtTime(vol || 0.08, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(akAc.destination); o.start(t); o.stop(t + d + 0.05);
+    } catch (e) {}
+  }
+  function akEl(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function akDot(col) { var d = akEl("i", "x-ak-dot"); d.style.background = col; return d; }
+  function akVal(b) { return isNaN(b.dataset.v) ? b.dataset.v : +b.dataset.v; }
+  function akRenderSetup() {
+    [["akN", "n"], ["akT", "timer"], ["akS", "set"], ["akG", "goal"]].forEach(function (p) {
+      $(p[0]).querySelectorAll("button").forEach(function (b) {
+        var on = G[p[1]] === akVal(b); b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on));
+        if (b.dataset.f) b.textContent = L(b.dataset.f === "s" ? "{n} s" : "{n} pts", { n: b.dataset.v });
+      });
+    });
+    $("akSur").checked = !!G.sur;
+    var box = $("akTeams"); box.innerHTML = "";
+    for (var i = 0; i < G.n; i++) (function (i) {
+      var row = akEl("label", "x-ak-team"), inp = akEl("input", "x-input");
+      inp.value = G.names[i]; inp.maxLength = 24; inp.placeholder = L("Team name"); inp.setAttribute("aria-label", L("Team name") + " " + (i + 1));
+      inp.addEventListener("input", function () { G.names[i] = inp.value; akSave(); });
+      row.append(akDot(AK_COL[i]), inp); box.appendChild(row);
+    })(i);
+  }
+  [["akN", "n"], ["akT", "timer"], ["akS", "set"], ["akG", "goal"]].forEach(function (p) {
+    $(p[0]).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; G[p[1]] = akVal(b); akSave(); akRenderSetup(); });
+  });
+  $("akSur").addEventListener("change", function () { G.sur = this.checked; akSave(); });
+  function akStopTimer() { clearInterval(akTick); akTick = 0; G.run = false; }
+  function akRunTimer() {
+    clearInterval(akTick); G.run = true; var last = Date.now();
+    akTick = setInterval(function () {
+      var now = Date.now(), prev = Math.ceil(G.left); G.left = Math.max(0, G.left - (now - last) / 1000); last = now;
+      var c = Math.ceil(G.left);
+      if (c !== prev) {
+        if (c > 0 && c <= 5) akTone(880, 0.12, "sine", 0.05);
+        if (c === 0) { akStopTimer(); akTone(150, 0.8, "sawtooth", 0.12); akTone(110, 0.8, "square", 0.05); toast("Time's up! Sang it or missed?"); akRender(); }
+        akSave();
+      }
+      akRenderClock();
+    }, 200);
+  }
+  function akStartGame() {
+    G.teams = []; for (var i = 0; i < G.n; i++) G.teams.push({ name: (G.names[i] || "").trim() || AK_DEF[i], col: AK_COL[i], score: 0 });
+    G.cur = 0; G.letter = ""; G.turn = 1; G.hist = []; G.left = G.timer; G.picking = false; G.banner = -1; G.phase = "play";
+    akStopTimer(); akSave(); akRender();
+  }
+  function akBeginTurn() {
+    G.left = G.timer; G.picking = false;
+    G.banner = G.sur && G.turn % 5 === 0 ? Math.floor(Math.random() * AK_SUR.length) : -1;
+    akRunTimer(); akSave(); akRender();
+  }
+  function akNext() { G.cur = (G.cur + 1) % G.teams.length; G.turn++; }
+  function akSpin() {
+    if (akSpinning) return; akSpinning = true; akStopTimer(); G.picking = false; akRender();
+    var set = AK_SETS[G.set], tile = $("akTile"), t0 = Date.now(); tile.classList.add("is-spin");
+    $("akSpin").hidden = $("akActs").hidden = $("akCtl").hidden = true;
+    var iv = setInterval(function () {
+      tile.textContent = set[Math.floor(Math.random() * set.length)]; akTone(500 + Math.random() * 400, 0.04, "triangle", 0.03);
+      if (Date.now() - t0 > 1500) { clearInterval(iv); tile.classList.remove("is-spin"); akSpinning = false; G.letter = tile.textContent; akBeginTurn(); }
+    }, 80);
+  }
+  function akLog(ok) { G.hist.unshift({ t: G.cur, l: G.letter, ok: ok }); G.hist = G.hist.slice(0, 8); }
+  $("akStart").addEventListener("click", akStartGame);
+  $("akAgain").addEventListener("click", akStartGame);
+  $("akSpin").addEventListener("click", akSpin);
+  $("akSkip").addEventListener("click", akSpin);
+  $("akPause").addEventListener("click", function () { if (!G.letter || G.picking || G.left <= 0) return; if (G.run) akStopTimer(); else akRunTimer(); akSave(); akRender(); });
+  $("akSang").addEventListener("click", function () {
+    if (!G.letter || G.picking || akSpinning) return;
+    akStopTimer(); var tm = G.teams[G.cur]; tm.score++; akLog(true); akTone(660, 0.15); setTimeout(function () { akTone(990, 0.22); }, 120);
+    if (tm.score >= G.goal) { G.phase = "win"; akSave(); akRender(); akConfetti(); [523, 659, 784, 1047].forEach(function (f, i) { setTimeout(function () { akTone(f, 0.3, "triangle", 0.08); }, 300 + i * 160); }); return; }
+    G.picking = true; akSave(); akRender();
+  });
+  $("akMiss").addEventListener("click", function () { if (!G.letter || G.picking || akSpinning) return; akStopTimer(); akLog(false); akNext(); akBeginTurn(); });
+  $("akLetters").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || !G.picking) return; G.letter = b.textContent; akNext(); akBeginTurn(); });
+  $("akRand").addEventListener("click", function () { if (!G.picking) return; akNext(); akSpin(); });
+  function akToSetup() { akStopTimer(); G.phase = "setup"; akSave(); akRender(); }
+  $("akNew").addEventListener("click", function () { if (confirm(L("End this game?"))) akToSetup(); });
+  $("akNew2").addEventListener("click", akToSetup);
+  function akRenderClock() {
+    var f = G.timer ? G.left / G.timer : 0; $("akArc").style.strokeDashoffset = String(289 * (1 - (G.letter ? f : 1)));
+    $("akRing").classList.toggle("is-low", !!G.letter && G.left <= 5); $("akTime").textContent = G.letter && !G.picking ? L("{n} s", { n: Math.ceil(G.left) }) : "";
+  }
+  function akRender() {
+    var setup = G.phase === "setup", win = G.phase === "win";
+    $("akSetup").hidden = !setup; $("akGame").hidden = setup || win; $("akWin").hidden = !win;
+    if (setup) { akRenderSetup(); return; }
+    if (win) {
+      var best = G.teams.reduce(function (a, b) { return b.score > a.score ? b : a; }), fl = $("akFinal"); fl.innerHTML = "";
+      $("akWinner").textContent = L("🏆 {t} wins!", { t: best.name }); $("akWinner").style.color = best.col;
+      G.teams.slice().sort(function (a, b) { return b.score - a.score; }).forEach(function (tm) { var li = akEl("li"); li.append(akDot(tm.col), akEl("span", null, tm.name), akEl("b", null, L("{n} pts", { n: tm.score }))); fl.appendChild(li); });
+      return;
+    }
+    var board = $("akBoard"); board.innerHTML = "";
+    G.teams.forEach(function (tm, i) { var c = akEl("span", "x-ak-chip" + (i === G.cur ? " is-cur" : "")); c.append(akDot(tm.col), akEl("span", null, tm.name), akEl("b", null, String(tm.score))); board.appendChild(c); });
+    var tm = G.teams[G.cur]; $("akWho").textContent = tm.name; $("akWho").style.color = tm.col;
+    $("akPrompt").textContent = G.picking ? L("Pick the next team's letter") : G.letter ? L("Sing a song starting with {l}", { l: G.letter }) : L("Spin for the first letter");
+    if (!akSpinning) $("akTile").textContent = G.letter || "?";
+    $("akSpin").hidden = !!G.letter || akSpinning; $("akActs").hidden = $("akCtl").hidden = !G.letter || G.picking || akSpinning; $("akPick").hidden = !G.picking;
+    tx($("akPause"), G.run ? "⏸ Pause" : "▶ Resume"); $("akPause").disabled = G.left <= 0;
+    var ban = $("akBanner"); ban.hidden = G.banner < 0 || G.picking; if (G.banner >= 0) tx(ban, AK_SUR[G.banner]);
+    var lt = $("akLetters"); if (lt.dataset.set !== G.set) { lt.innerHTML = ""; AK_SETS[G.set].forEach(function (l) { var b = akEl("button", "x-btn", l); b.type = "button"; lt.appendChild(b); }); lt.dataset.set = G.set; }
+    var h = $("akHist"); h.innerHTML = ""; if (!G.hist.length) h.appendChild(akEl("li", "x-muted", L("No turns yet")));
+    G.hist.forEach(function (x) { var t = G.teams[x.t], li = akEl("li"); li.append(akDot(t.col), akEl("span", null, t.name), akEl("b", null, x.l), akEl("span", x.ok ? "x-ak-ok" : "x-ak-no", x.ok ? "✓" : "✗")); h.appendChild(li); });
+    akRenderClock();
+  }
+  function akConfetti() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cv = $("akConf"), cx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1), w = cv.width = innerWidth * dpr, h = cv.height = innerHeight * dpr, ps = [], t0 = performance.now();
+    cv.hidden = false;
+    for (var i = 0; i < 160; i++) ps.push({ x: Math.random() * w, y: -Math.random() * h * 0.6, vx: (Math.random() - 0.5) * 4 * dpr, vy: (2 + Math.random() * 4) * dpr, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3, s: (6 + Math.random() * 6) * dpr, c: AK_COL[i % 4] });
+    (function frame(now) {
+      cx.clearRect(0, 0, w, h);
+      ps.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += 0.04 * dpr; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+      if (now - t0 < 4000) requestAnimationFrame(frame); else { cx.clearRect(0, 0, w, h); cv.hidden = true; }
+    })(t0);
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (b) { b.addEventListener("click", akRender); });
+  akRender();
 
   refreshLyrics();
   window.addEventListener("error", function () { toast("Something went wrong, but you can keep singing."); });
