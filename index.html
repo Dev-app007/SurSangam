@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>SurSangam · Where voices meet</title>
     <link rel="icon" type="image/png" href="logo.png" />
-    <meta name="theme-color" content="#140A16" />
+    <meta name="theme-color" content="#1a0b1e" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -101,6 +105,14 @@
       .x-score__big { font: var(--type-display); color: var(--x-saffron); line-height: 1; }
       .x-score__grade { font: var(--type-heading); color: var(--x-ink); }
       .x-score ul { grid-column: 1 / -1; margin: 6px 0 0; padding-left: 18px; font: var(--type-small); color: var(--x-ink); display: grid; gap: 4px; }
+      [hidden] { display: none !important; }
+      /* Language switch */
+      .x-lang { display: flex; align-items: center; gap: 2px; }
+      .x-lang i { font-style: normal; color: var(--x-dim); }
+      .x-lang button { min-height: var(--tap, 44px); min-width: var(--tap, 44px); padding: 0 8px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--x-dim); font: var(--type-label); cursor: pointer; }
+      .x-lang button[data-lang="kn"] { font-family: var(--x-kn); }
+      .x-lang button.is-on { color: var(--x-ink); background: rgba(255, 255, 255, 0.1); }
+      html[lang="kn"] :is(.x-app, .x-tabs, .x-toast) :not(.x-time):not(output):not(.x-recbar *), html[lang="kn"] .x-toast { font-family: var(--x-kn), var(--sans); }
       @media (prefers-reduced-motion: reduce) { .x-logo, .x-splash img, .x-recbar i { animation: none; } }
     </style>
   </head>
@@ -108,20 +120,23 @@
     <div class="x-splash" id="splash" aria-hidden="true"><img src="logo.png" alt="" /><p>ಸ್ವರಗಳ ಸಂಗಮ</p></div>
     <div class="page" id="top">
       <main class="main x-app">
-        <div class="x-top"><img id="logoImg" src="logo.png" alt="SurSangam logo" /><b>SurSangam</b><span>ಸ್ವರಗಳ ಸಂಗಮ</span></div>
+        <div class="x-top"><img id="logoImg" src="logo.png" alt="SurSangam logo" /><b>SurSangam</b><span>ಸ್ವರಗಳ ಸಂಗಮ</span>
+          <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><i aria-hidden="true">|</i><button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button></div></div>
 
         <!-- HOME -->
         <section class="x-view is-on" id="v-home" aria-label="Home">
           <div class="x-card x-home">
             <img class="x-logo" src="logo.png" alt="" />
             <h1>SurSangam</h1>
-            <p class="x-tag">Where voices meet · ಸ್ವರಗಳ ಸಂಗಮ</p>
-            <button class="x-big" data-go="sing">🎤 Start Singing</button>
+            <p class="x-tag" data-i18n="tag">Where voices meet · ಸ್ವರಗಳ ಸಂಗಮ</p>
+            <button class="x-big" data-go="sing" data-i18n="start">🎤 Start Singing</button>
             <ol class="x-steps">
-              <li><span class="x-num">1</span>Pick a song</li>
-              <li><span class="x-num">2</span>Sing with lyrics</li>
-              <li><span class="x-num">3</span>Save &amp; share</li>
+              <li><span class="x-num">1</span><span data-i18n="step1">Pick a song</span></li>
+              <li><span class="x-num">2</span><span data-i18n="step2">Sing with lyrics</span></li>
+              <li><span class="x-num">3</span><span data-i18n="step3">Save &amp; share</span></li>
             </ol>
+            <button class="x-btn is-on" type="button" id="installBtn" hidden data-i18n="install">⬇ Install app</button>
+            <p class="x-hint" id="iosTip" hidden data-i18n="iosTip">📲 Tap Share → Add to Home Screen</p>
           </div>
         </section>
 
@@ -133,54 +148,54 @@
             <div class="x-recbar" id="recbar"><i></i><span id="recTime">00:00</span></div>
           </div>
           <div class="x-card" id="duetBar" hidden>
-            <p><span class="x-badge">Duet</span> <span class="x-muted" id="duetMode"></span></p>
-            <div class="x-slider" id="alignRow" hidden><span>Align (ms)</span><input type="range" id="duetAlign" min="-500" max="500" step="10" value="0" /><output>0</output></div>
-            <button class="x-btn" type="button" data-solo>Back to solo</button>
+            <p><span class="x-badge" data-i18n="duet">Duet</span> <span class="x-muted" id="duetMode"></span></p>
+            <div class="x-slider" id="alignRow" hidden><span data-i18n="align">Align (ms)</span><input type="range" id="duetAlign" min="-500" max="500" step="10" value="0" /><output>0</output></div>
+            <button class="x-btn" type="button" data-solo data-i18n="solo">Back to solo</button>
           </div>
           <div class="x-card" id="recCard">
             <div class="x-row">
-              <button class="x-big x-grow" id="recBtn">● Record</button>
-              <button class="x-btn" id="stopBtn" disabled>■ Stop</button>
+              <button class="x-big x-grow" id="recBtn" data-i18n="rec">● Record</button>
+              <button class="x-btn" id="stopBtn" disabled data-i18n="stop">■ Stop</button>
             </div>
             <div class="x-meter" aria-label="Loudness"><div id="meter"></div></div>
-            <label class="x-switch"><input type="checkbox" id="audioOnly" /> Audio only (visualiser, no camera)</label>
-            <label class="x-switch"><input type="checkbox" id="laneOn" checked /> Show pitch lane</label>
-            <div class="x-row"><button class="x-btn" id="camBtn">📷 Enable camera</button><button class="x-btn" id="micBtn">🎙️ Enable mic</button></div>
+            <label class="x-switch"><input type="checkbox" id="audioOnly" /> <span data-i18n="audioOnly">Audio only (visualiser, no camera)</span></label>
+            <label class="x-switch"><input type="checkbox" id="laneOn" checked /> <span data-i18n="lane">Show pitch lane</span></label>
+            <div class="x-row"><button class="x-btn" id="camBtn" data-i18n="cam">📷 Enable camera</button><button class="x-btn" id="micBtn" data-i18n="mic">🎙️ Enable mic</button></div>
           </div>
           <div class="x-card">
-            <h2>Stage background</h2>
+            <h2 data-i18n="stageBg">Stage background</h2>
             <div class="x-chips" id="bgChips"></div>
-            <label class="x-switch"><input type="checkbox" id="beatReact" checked /> Beat react</label>
-            <p class="x-muted">Cuts you out of the camera and puts you on stage. In a duet it applies to your camera half.</p>
+            <label class="x-switch"><input type="checkbox" id="beatReact" checked /> <span data-i18n="beat">Beat react</span></label>
+            <p class="x-muted" data-i18n="bgHint">Cuts you out of the camera and puts you on stage. In a duet it applies to your camera half.</p>
           </div>
           <div class="x-card" id="resultCard" hidden>
-            <h2>Your take</h2>
+            <h2 data-i18n="take">Your take</h2>
             <div class="x-score" id="scoreBox" hidden></div>
             <video class="x-vid" id="resultVid" controls playsinline></video>
             <div class="x-row">
-              <button class="x-btn is-on" id="saveBtn">⬇ Save</button>
-              <button class="x-btn" id="shareBtn">↗ Share</button>
-              <button class="x-btn" id="againBtn">↺ Re-record</button>
+              <button class="x-btn is-on" id="saveBtn" data-i18n="save">⬇ Save</button>
+              <button class="x-btn" id="shareBtn" data-i18n="share">↗ Share</button>
+              <button class="x-btn" id="againBtn" data-i18n="again">↺ Re-record</button>
             </div>
           </div>
 
           <div class="x-card">
-            <h2><span class="x-num">1</span>Song</h2>
+            <h2><span class="x-num">1</span><span data-i18n="song">Song</span></h2>
             <div class="x-row">
-              <label class="x-btn x-file x-grow">🎵 Load song<input type="file" id="songFile" accept="audio/*,video/*" /></label>
-              <button class="x-btn" id="playBtn" disabled>▶ Play</button>
+              <label class="x-btn x-file x-grow"><span data-i18n="load">🎵 Load song</span><input type="file" id="songFile" accept="audio/*,video/*" /></label>
+              <button class="x-btn" id="playBtn" disabled data-i18n="play">▶ Play</button>
             </div>
-            <p class="x-muted" id="songName">No song loaded</p>
+            <p class="x-muted" id="songName" data-i18n="noSong">No song loaded</p>
             <div class="x-row"><input type="range" id="seek" class="x-grow" min="0" max="1000" value="0" aria-label="Seek" /><span class="x-time" id="songTime">0:00 / 0:00</span></div>
-            <label class="x-switch"><input type="checkbox" id="karaoke" /> Karaoke mode (reduce vocals)</label>
-            <p class="x-muted">Works best on stereo tracks with centred vocals; bass under 150 Hz is kept.</p>
-            <div class="x-slider"><span>Music volume</span><input type="range" id="musicVol" min="0" max="150" value="90" /><output>90</output></div>
-            <input class="x-input" id="singer" placeholder="Singer name (shown on video)" />
+            <label class="x-switch"><input type="checkbox" id="karaoke" /> <span data-i18n="karaoke">Karaoke mode (reduce vocals)</span></label>
+            <p class="x-muted" data-i18n="karaHint">Works best on stereo tracks with centred vocals; bass under 150 Hz is kept.</p>
+            <div class="x-slider"><span data-i18n="musicVol">Music volume</span><input type="range" id="musicVol" min="0" max="150" value="90" /><output>90</output></div>
+            <input class="x-input" id="singer" placeholder="Singer name (shown on video)" data-i18n-ph="singerPh" />
           </div>
 
           <div class="x-card">
-            <h2><span class="x-num">2</span>Lyrics</h2>
-            <textarea id="lyrics" placeholder="Paste lyrics: one line each, or LRC like [00:12.50] ನನ್ನ ಹಾಡು"></textarea>
+            <h2><span class="x-num">2</span><span data-i18n="lyrics">Lyrics</span></h2>
+            <textarea id="lyrics" placeholder="Paste lyrics: one line each, or LRC like [00:12.50] ನನ್ನ ಹಾಡು" data-i18n-ph="lyricsPh"></textarea>
             <div class="x-row">
               <button class="x-btn" id="syncBtn">👆 Tap to sync</button>
               <span class="x-muted x-grow" id="lyricInfo">No lyrics yet</span>
@@ -188,55 +203,55 @@
           </div>
 
           <div class="x-card">
-            <h2><span class="x-num">3</span>Voice effects</h2>
+            <h2><span class="x-num">3</span><span data-i18n="fx">Voice effects</span></h2>
             <div class="x-chips" id="presets"></div>
-            <div class="x-slider"><span>Echo</span><input type="range" id="echo" min="0" max="100" value="0" /><output>0</output></div>
-            <div class="x-slider"><span>Reverb</span><input type="range" id="reverb" min="0" max="100" value="0" /><output>0</output></div>
-            <div class="x-slider"><span>Mic volume</span><input type="range" id="micVol" min="0" max="150" value="100" /><output>100</output></div>
-            <label class="x-switch"><input type="checkbox" id="monitor" /> Hear myself (headphones only)</label>
-            <p class="x-hint">🎧 Use headphones: the music stays out of your mic and your recording sounds clean.</p>
+            <div class="x-slider"><span data-i18n="echo">Echo</span><input type="range" id="echo" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="reverb">Reverb</span><input type="range" id="reverb" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="micVol">Mic volume</span><input type="range" id="micVol" min="0" max="150" value="100" /><output>100</output></div>
+            <label class="x-switch"><input type="checkbox" id="monitor" /> <span data-i18n="monitor">Hear myself (headphones only)</span></label>
+            <p class="x-hint" data-i18n="phones">🎧 Use headphones: the music stays out of your mic and your recording sounds clean.</p>
           </div>
         </section>
 
         <!-- DUET -->
         <section class="x-view" id="v-duet" aria-label="Duet">
           <div class="x-card">
-            <h2>Duet</h2>
-            <p class="x-muted">Sing a split-screen duet. Start one with the song, or join a friend's duet video.</p>
+            <h2 data-i18n="duet">Duet</h2>
+            <p class="x-muted" data-i18n="duetIntro">Sing a split-screen duet. Start one with the song, or join a friend's duet video.</p>
             <div class="x-row" role="group" aria-label="Layout">
-              <button class="x-btn is-on x-grow" type="button" data-layout="side">Side by side</button>
-              <button class="x-btn x-grow" type="button" data-layout="stack">Top &amp; bottom</button>
+              <button class="x-btn is-on x-grow" type="button" data-layout="side" data-i18n="side">Side by side</button>
+              <button class="x-btn x-grow" type="button" data-layout="stack" data-i18n="stack">Top &amp; bottom</button>
             </div>
-            <input class="x-input" id="duetPartner" placeholder="Partner name" />
-            <input class="x-input" id="duetMe" placeholder="Your name" />
+            <input class="x-input" id="duetPartner" placeholder="Partner name" data-i18n-ph="partnerPh" />
+            <input class="x-input" id="duetMe" placeholder="Your name" data-i18n-ph="mePh" />
           </div>
           <div class="x-card">
-            <h2><span class="x-num">A</span>Start a duet</h2>
-            <p class="x-muted">Your camera fills your half; your partner's half waits for them. The song plays as usual.</p>
-            <button class="x-btn is-on" type="button" id="duetA">Part A, start a duet</button>
+            <h2><span class="x-num">A</span><span data-i18n="startDuet">Start a duet</span></h2>
+            <p class="x-muted" data-i18n="startHint">Your camera fills your half; your partner's half waits for them. The song plays as usual.</p>
+            <button class="x-btn is-on" type="button" id="duetA" data-i18n="partA">Part A, start a duet</button>
           </div>
           <div class="x-card">
-            <h2><span class="x-num">B</span>Join a duet</h2>
-            <p class="x-muted">Load your partner's Part A video. Its sound replaces the song, and recording stops when it ends.</p>
-            <label class="x-btn x-file is-on">Part B, join a duet<input type="file" id="duetFile" accept="video/*" /></label>
-            <p class="x-muted" id="duetInfo">No partner video yet</p>
+            <h2><span class="x-num">B</span><span data-i18n="joinDuet">Join a duet</span></h2>
+            <p class="x-muted" data-i18n="joinHint">Load your partner's Part A video. Its sound replaces the song, and recording stops when it ends.</p>
+            <label class="x-btn x-file is-on"><span data-i18n="partB">Part B, join a duet</span><input type="file" id="duetFile" accept="video/*" /></label>
+            <p class="x-muted" id="duetInfo" data-i18n="noPartner">No partner video yet</p>
           </div>
-          <button class="x-btn" type="button" data-solo hidden>Back to solo</button>
+          <button class="x-btn" type="button" data-solo hidden data-i18n="solo">Back to solo</button>
         </section>
 
         <!-- RECORDINGS -->
         <section class="x-view" id="v-recs" aria-label="Recordings">
-          <div class="x-card"><h2>This session's recordings</h2><p class="x-muted">They're kept in memory only, so save the ones you love before you close this tab.</p></div>
+          <div class="x-card"><h2 data-i18n="recsHead">This session's recordings</h2><p class="x-muted" data-i18n="recsHint">They're kept in memory only, so save the ones you love before you close this tab.</p></div>
           <div class="x-recs" id="recList"><p class="x-empty">No recordings yet. Tap Start Singing!</p></div>
         </section>
       </main>
     </div>
 
     <nav class="x-tabs" aria-label="Tabs">
-      <button data-go="home" class="is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-      <button data-go="sing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Sing</button>
-      <button data-go="duet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15.5c3 0 8 1 8 4.5"/></svg>Duet</button>
-      <button data-go="recs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Recordings</button>
+      <button data-go="home" class="is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="home">Home</span></button>
+      <button data-go="sing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="sing">Sing</span></button>
+      <button data-go="duet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15.5c3 0 8 1 8 4.5"/></svg><span data-i18n="duet">Duet</span></button>
+      <button data-go="recs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span data-i18n="recs">Recordings</span></button>
     </nav>
     <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
     <video id="songEl" playsinline hidden></video>
@@ -258,9 +273,142 @@
   var A = {}; // audio nodes
 
   // ---------- Helpers ----------
+  // ---------- Language: EN | ಕನ್ನಡ ----------
+  var I18N = {
+    home: { en: "Home", kn: "ಮುಖಪುಟ" }, sing: { en: "Sing", kn: "ಹಾಡು" }, duet: { en: "Duet", kn: "ಜೋಡಿ ಗಾಯನ" }, recs: { en: "Recordings", kn: "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು" },
+    tag: { en: "Where voices meet · ಸ್ವರಗಳ ಸಂಗಮ", kn: "ಧ್ವನಿಗಳು ಸೇರುವ ತಾಣ" },
+    start: { en: "🎤 Start Singing", kn: "🎤 ಹಾಡಲು ಪ್ರಾರಂಭಿಸಿ" },
+    step1: { en: "Pick a song", kn: "ಹಾಡನ್ನು ಆರಿಸಿ" }, step2: { en: "Sing with lyrics", kn: "ಸಾಹಿತ್ಯದೊಂದಿಗೆ ಹಾಡಿ" }, step3: { en: "Save & share", kn: "ಉಳಿಸಿ ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಿ" },
+    install: { en: "⬇ Install app", kn: "⬇ ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ" },
+    iosTip: { en: "📲 Tap Share → Add to Home Screen", kn: "📲 ಹಂಚಿಕೊಳ್ಳಿ ಒತ್ತಿ → ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ" },
+    align: { en: "Align (ms)", kn: "ಹೊಂದಿಸಿ (ms)" }, solo: { en: "Back to solo", kn: "ಏಕ ಗಾಯನಕ್ಕೆ ಹಿಂತಿರುಗಿ" },
+    rec: { en: "● Record", kn: "● ರೆಕಾರ್ಡ್" }, stop: { en: "■ Stop", kn: "■ ನಿಲ್ಲಿಸಿ" },
+    audioOnly: { en: "Audio only (visualiser, no camera)", kn: "ಆಡಿಯೋ ಮಾತ್ರ (ದೃಶ್ಯ ಪರಿಣಾಮ, ಕ್ಯಾಮೆರಾ ಇಲ್ಲ)" },
+    lane: { en: "Show pitch lane", kn: "ಶ್ರುತಿ ರೇಖೆ ತೋರಿಸಿ" },
+    cam: { en: "📷 Enable camera", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOn: { en: "📷 Camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ" },
+    mic: { en: "🎙️ Enable mic", kn: "🎙️ ಮೈಕ್ ಆನ್ ಮಾಡಿ" }, micOn: { en: "🎙️ Mic on", kn: "🎙️ ಮೈಕ್ ಆನ್ ಆಗಿದೆ" },
+    stageBg: { en: "Stage background", kn: "ವೇದಿಕೆ ಹಿನ್ನೆಲೆ" }, beat: { en: "Beat react", kn: "ತಾಳಕ್ಕೆ ಸ್ಪಂದನೆ" },
+    bgHint: { en: "Cuts you out of the camera and puts you on stage. In a duet it applies to your camera half.", kn: "ಕ್ಯಾಮೆರಾದಿಂದ ನಿಮ್ಮನ್ನು ಬೇರ್ಪಡಿಸಿ ವೇದಿಕೆಯ ಮೇಲೆ ಇರಿಸುತ್ತದೆ. ಜೋಡಿ ಗಾಯನದಲ್ಲಿ ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ಭಾಗಕ್ಕೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ." },
+    take: { en: "Your take", kn: "ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್" }, save: { en: "⬇ Save", kn: "⬇ ಉಳಿಸಿ" }, share: { en: "↗ Share", kn: "↗ ಹಂಚಿಕೊಳ್ಳಿ" },
+    again: { en: "↺ Re-record", kn: "↺ ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ" }, del: { en: "🗑 Delete", kn: "🗑 ಅಳಿಸಿ" }, confirmDel: { en: "Delete this recording?", kn: "ಈ ರೆಕಾರ್ಡಿಂಗ್ ಅಳಿಸಬೇಕೇ?" },
+    song: { en: "Song", kn: "ಹಾಡು" }, load: { en: "🎵 Load song", kn: "🎵 ಹಾಡು ಆಯ್ಕೆಮಾಡಿ" },
+    play: { en: "▶ Play", kn: "▶ ಪ್ಲೇ" }, pause: { en: "❚❚ Pause", kn: "❚❚ ವಿರಾಮ" }, noSong: { en: "No song loaded", kn: "ಯಾವುದೇ ಹಾಡು ಆಯ್ಕೆಯಾಗಿಲ್ಲ" },
+    karaoke: { en: "Karaoke mode (reduce vocals)", kn: "ಕರೋಕೆ ಮೋಡ್ (ಹಾಡಿನ ಧ್ವನಿ ಕಡಿಮೆ)" },
+    karaHint: { en: "Works best on stereo tracks with centred vocals; bass under 150 Hz is kept.", kn: "ಮಧ್ಯದಲ್ಲಿ ಗಾಯನವಿರುವ ಸ್ಟೀರಿಯೋ ಹಾಡುಗಳಲ್ಲಿ ಉತ್ತಮ; 150 Hz ಕೆಳಗಿನ ಬಾಸ್ ಉಳಿಯುತ್ತದೆ." },
+    musicVol: { en: "Music volume", kn: "ಸಂಗೀತದ ಧ್ವನಿಮಟ್ಟ" }, singerPh: { en: "Singer name (shown on video)", kn: "ಗಾಯಕರ ಹೆಸರು (ವೀಡಿಯೋದಲ್ಲಿ ಕಾಣುತ್ತದೆ)" },
+    lyrics: { en: "Lyrics", kn: "ಸಾಹಿತ್ಯ" }, lyricsPh: { en: "Paste lyrics: one line each, or LRC like [00:12.50] ನನ್ನ ಹಾಡು", kn: "ಸಾಹಿತ್ಯ ಅಂಟಿಸಿ: ಸಾಲಿಗೊಂದು, ಅಥವಾ LRC ರೀತಿ [00:12.50] ನನ್ನ ಹಾಡು" },
+    sync: { en: "👆 Tap to sync", kn: "👆 ಹೊಂದಿಸಲು ತಟ್ಟಿ" }, syncAt: { en: "👆 Tap at line {n}", kn: "👆 ಸಾಲು {n} ರಲ್ಲಿ ತಟ್ಟಿ" },
+    noLyrics: { en: "No lyrics yet", kn: "ಇನ್ನೂ ಸಾಹಿತ್ಯ ಇಲ್ಲ" }, lrcLines: { en: "{n} timed lines (LRC) ✓", kn: "{n} ಸಮಯಬದ್ಧ ಸಾಲುಗಳು (LRC) ✓" },
+    plainLines: { en: "{n} lines. Tap to sync while the song plays.", kn: "{n} ಸಾಲುಗಳು. ಹಾಡು ನುಡಿಯುವಾಗ ತಟ್ಟಿ ಹೊಂದಿಸಿ." },
+    syncFirst: { en: "Tap as each line starts: {t}", kn: "ಪ್ರತಿ ಸಾಲು ಶುರುವಾದಾಗ ತಟ್ಟಿ: {t}" }, syncNext: { en: "Next: {t}", kn: "ಮುಂದಿನದು: {t}" },
+    fx: { en: "Voice effects", kn: "ಧ್ವನಿ ಪರಿಣಾಮಗಳು" }, echo: { en: "Echo", kn: "ಪ್ರತಿಧ್ವನಿ" }, reverb: { en: "Reverb", kn: "ಅನುರಣನ" }, micVol: { en: "Mic volume", kn: "ಮೈಕ್ ಧ್ವನಿಮಟ್ಟ" },
+    monitor: { en: "Hear myself (headphones only)", kn: "ನನ್ನ ಧ್ವನಿ ಕೇಳಿಸಲಿ (ಹೆಡ್‌ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ)" },
+    phones: { en: "🎧 Use headphones: the music stays out of your mic and your recording sounds clean.", kn: "🎧 ಹೆಡ್‌ಫೋನ್ ಬಳಸಿ: ಸಂಗೀತ ಮೈಕ್‌ಗೆ ಸೇರುವುದಿಲ್ಲ, ರೆಕಾರ್ಡಿಂಗ್ ಸ್ಪಷ್ಟವಾಗಿರುತ್ತದೆ." },
+    pNatural: { en: "Natural", kn: "ಸಹಜ" }, pStudio: { en: "Studio", kn: "ಸ್ಟುಡಿಯೋ" }, pHall: { en: "Concert Hall", kn: "ಸಂಗೀತ ಸಭಾಂಗಣ" }, pTemple: { en: "Temple Echo", kn: "ದೇವಾಲಯದ ಪ್ರತಿಧ್ವನಿ" }, pRadio: { en: "Radio", kn: "ರೇಡಿಯೋ" },
+    bNone: { en: "None", kn: "ಯಾವುದೂ ಇಲ್ಲ" }, bConcert: { en: "Concert Stage", kn: "ಸಂಗೀತ ವೇದಿಕೆ" }, bTemple: { en: "Temple Lamps", kn: "ದೇವಾಲಯದ ದೀಪಗಳು" }, bStars: { en: "Starry Night", kn: "ನಕ್ಷತ್ರದ ರಾತ್ರಿ" }, bNeon: { en: "Neon", kn: "ನಿಯಾನ್" }, bBlur: { en: "Blur", kn: "ಮಸುಕು" },
+    duetIntro: { en: "Sing a split-screen duet. Start one with the song, or join a friend's duet video.", kn: "ವಿಭಜಿತ ಪರದೆಯಲ್ಲಿ ಜೋಡಿ ಗಾಯನ ಮಾಡಿ. ಹಾಡಿನೊಂದಿಗೆ ಹೊಸದನ್ನು ಶುರುಮಾಡಿ, ಅಥವಾ ಸ್ನೇಹಿತರ ಜೋಡಿ ವೀಡಿಯೋಗೆ ಸೇರಿ." },
+    side: { en: "Side by side", kn: "ಅಕ್ಕಪಕ್ಕ" }, stack: { en: "Top & bottom", kn: "ಮೇಲೆ ಮತ್ತು ಕೆಳಗೆ" },
+    partnerPh: { en: "Partner name", kn: "ಜೊತೆಗಾರರ ಹೆಸರು" }, mePh: { en: "Your name", kn: "ನಿಮ್ಮ ಹೆಸರು" },
+    startDuet: { en: "Start a duet", kn: "ಜೋಡಿ ಗಾಯನ ಶುರುಮಾಡಿ" }, partA: { en: "Part A, start a duet", kn: "ಭಾಗ A, ಜೋಡಿ ಗಾಯನ ಶುರುಮಾಡಿ" },
+    startHint: { en: "Your camera fills your half; your partner's half waits for them. The song plays as usual.", kn: "ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ನಿಮ್ಮ ಅರ್ಧ ಭಾಗ ತುಂಬುತ್ತದೆ; ಉಳಿದ ಅರ್ಧ ಜೊತೆಗಾರರಿಗಾಗಿ ಕಾಯುತ್ತದೆ. ಹಾಡು ಎಂದಿನಂತೆ ನುಡಿಯುತ್ತದೆ." },
+    joinDuet: { en: "Join a duet", kn: "ಜೋಡಿ ಗಾಯನಕ್ಕೆ ಸೇರಿ" }, partB: { en: "Part B, join a duet", kn: "ಭಾಗ B, ಜೋಡಿ ಗಾಯನಕ್ಕೆ ಸೇರಿ" },
+    joinHint: { en: "Load your partner's Part A video. Its sound replaces the song, and recording stops when it ends.", kn: "ಜೊತೆಗಾರರ ಭಾಗ A ವೀಡಿಯೋ ಆಯ್ಕೆಮಾಡಿ. ಅದರ ಧ್ವನಿ ಹಾಡಿನ ಬದಲು ನುಡಿಯುತ್ತದೆ, ಅದು ಮುಗಿದಾಗ ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲುತ್ತದೆ." },
+    noPartner: { en: "No partner video yet", kn: "ಇನ್ನೂ ಜೊತೆಗಾರರ ವೀಡಿಯೋ ಇಲ್ಲ" },
+    modeA: { en: "Part A · the song plays as usual", kn: "ಭಾಗ A · ಹಾಡು ಎಂದಿನಂತೆ ನುಡಿಯುತ್ತದೆ" }, modeB: { en: "Part B · singing with your partner's video", kn: "ಭಾಗ B · ಜೊತೆಗಾರರ ವೀಡಿಯೋದೊಂದಿಗೆ ಹಾಡುತ್ತಿದ್ದೀರಿ" },
+    recsHead: { en: "This session's recordings", kn: "ಈ ಅವಧಿಯ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು" },
+    recsHint: { en: "They're kept in memory only, so save the ones you love before you close this tab.", kn: "ಇವು ಮೆಮೊರಿಯಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ, ಟ್ಯಾಬ್ ಮುಚ್ಚುವ ಮೊದಲು ಇಷ್ಟವಾದವನ್ನು ಉಳಿಸಿ." },
+    noRecs: { en: "No recordings yet. Tap Start Singing!", kn: "ಇನ್ನೂ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಲ್ಲ. ‘ಹಾಡಲು ಪ್ರಾರಂಭಿಸಿ’ ಒತ್ತಿ!" },
+    partnerHere: { en: "Partner sings here", kn: "ಜೊತೆಗಾರರು ಇಲ್ಲಿ ಹಾಡುತ್ತಾರೆ" }, perfect: { en: "Perfect", kn: "ಅದ್ಭುತ" }, good: { en: "Good", kn: "ಚೆನ್ನಾಗಿದೆ" },
+    chip: { en: "♪ {n}", kn: "ಅಂಕ {n}" }, you: { en: "You", kn: "ನೀವು" }, partner: { en: "Partner", kn: "ಜೊತೆಗಾರ" }, singer: { en: "SurSangam singer", kn: "SurSangam ಗಾಯಕ" },
+    grade: { en: "Grade {g}", kn: "ದರ್ಜೆ {g}" }, stats: { en: "Pitch accuracy {a}% · Coverage {c}%", kn: "ಶ್ರುತಿ ನಿಖರತೆ {a}% · ವ್ಯಾಪ್ತಿ {c}%" },
+    tFlat: { en: "You leaned flat, about {n} cents under the melody. Breathe from the belly and aim a touch higher.", kn: "ನೀವು ಸ್ವಲ್ಪ ತಗ್ಗಿದ ಶ್ರುತಿಯಲ್ಲಿ ಹಾಡಿದಿರಿ, ಮಧುರಕ್ಕಿಂತ ಸುಮಾರು {n} ಸೆಂಟ್ ಕೆಳಗೆ. ಹೊಟ್ಟೆಯಿಂದ ಉಸಿರಾಡಿ, ಸ್ವಲ್ಪ ಎತ್ತರಕ್ಕೆ ಗುರಿಯಿಡಿ." },
+    tSharp: { en: "You leaned sharp, about {n} cents over the melody. Relax your throat and let each note settle.", kn: "ನೀವು ಸ್ವಲ್ಪ ಏರಿದ ಶ್ರುತಿಯಲ್ಲಿ ಹಾಡಿದಿರಿ, ಮಧುರಕ್ಕಿಂತ ಸುಮಾರು {n} ಸೆಂಟ್ ಮೇಲೆ. ಗಂಟಲನ್ನು ಸಡಿಲಿಸಿ, ಪ್ರತಿ ಸ್ವರ ನೆಲೆಗೊಳ್ಳಲಿ." },
+    tCentre: { en: "Nicely centred: on average you were within {n} cents of the melody.", kn: "ಚೆನ್ನಾಗಿ ಹೊಂದಿಕೊಂಡಿದೆ: ಸರಾಸರಿ ನೀವು ಮಧುರದ {n} ಸೆಂಟ್ ಒಳಗೆ ಇದ್ದಿರಿ." },
+    tWeak: { en: "Weakest line ({n}): “{t}”. Loop it a few times on its own.", kn: "ದುರ್ಬಲ ಸಾಲು ({n}): “{t}”. ಅದನ್ನೇ ಕೆಲವು ಬಾರಿ ಪುನರಾವರ್ತಿಸಿ." },
+    tGap: { en: "You went quiet for {n} s around {t}. Keep singing through, even softly.", kn: "{t} ಸುಮಾರಿಗೆ ನೀವು {n} ಸೆಕೆಂಡ್ ಮೌನವಾಗಿದ್ದಿರಿ. ಮೃದುವಾಗಿಯಾದರೂ ಹಾಡುತ್ತಲೇ ಇರಿ." },
+    tGaps: { en: "You went quiet for {n} s around {t} (and {m} more). Keep singing through, even softly.", kn: "{t} ಸುಮಾರಿಗೆ ನೀವು {n} ಸೆಕೆಂಡ್ ಮೌನವಾಗಿದ್ದಿರಿ (ಇನ್ನೂ {m} ಕಡೆ). ಮೃದುವಾಗಿಯಾದರೂ ಹಾಡುತ್ತಲೇ ಇರಿ." },
+    tAcc: { en: "Strong pitch accuracy at {n}%. Your ear is doing the work.", kn: "ಉತ್ತಮ ಶ್ರುತಿ ನಿಖರತೆ: {n}%. ನಿಮ್ಮ ಕಿವಿ ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ." },
+    tCov: { en: "Great coverage: you sang along with {n}% of the melody.", kn: "ಉತ್ತಮ ವ್ಯಾಪ್ತಿ: ಮಧುರದ {n}% ಭಾಗದೊಂದಿಗೆ ನೀವು ಹಾಡಿದಿರಿ." },
+    tNoMel: { en: "No melody was detected, so this scores your tuning to the nearest note. Load a song to be scored against it.", kn: "ಮಧುರ ಪತ್ತೆಯಾಗಲಿಲ್ಲ, ಹಾಗಾಗಿ ಹತ್ತಿರದ ಸ್ವರಕ್ಕೆ ನಿಮ್ಮ ಶ್ರುತಿಯನ್ನು ಅಳೆಯಲಾಗಿದೆ. ಹಾಡಿಗೆ ಹೋಲಿಸಿ ಅಂಕ ಪಡೆಯಲು ಹಾಡು ಆಯ್ಕೆಮಾಡಿ." },
+    tHum: { en: "Hum the tune along with the song first, then add the words.", kn: "ಮೊದಲು ಹಾಡಿನೊಂದಿಗೆ ರಾಗವನ್ನು ಗುನುಗಿ, ನಂತರ ಪದಗಳನ್ನು ಸೇರಿಸಿ." },
+    tAgain: { en: "Record another take: every run trains your ear.", kn: "ಇನ್ನೊಮ್ಮೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ: ಪ್ರತಿ ಪ್ರಯತ್ನವೂ ನಿಮ್ಮ ಕಿವಿಗೆ ತರಬೇತಿ." },
+    m1: { en: "This browser can't process audio. Try Chrome, Edge or Safari.", kn: "ಈ ಬ್ರೌಸರ್ ಆಡಿಯೋ ಸಂಸ್ಕರಿಸಲಾರದು. Chrome, Edge ಅಥವಾ Safari ಬಳಸಿ." },
+    m2: { en: "Audio couldn't start: ", kn: "ಆಡಿಯೋ ಶುರುವಾಗಲಿಲ್ಲ: " }, m3: { en: "Couldn't apply that effect.", kn: "ಆ ಪರಿಣಾಮ ಅನ್ವಯಿಸಲಾಗಲಿಲ್ಲ." },
+    m4: { en: "Monitoring on. Wear headphones to avoid feedback.", kn: "ನಿಮ್ಮ ಧ್ವನಿ ಕೇಳಿಸುತ್ತಿದೆ. ಗುಂಯ್‌ಗುಡುವಿಕೆ ತಪ್ಪಿಸಲು ಹೆಡ್‌ಫೋನ್ ಧರಿಸಿ." },
+    m5: { en: "Song loaded. Tap Play to rehearse or Record to go.", kn: "ಹಾಡು ಸಿದ್ಧ. ಅಭ್ಯಾಸಕ್ಕೆ ಪ್ಲೇ, ಹಾಡಲು ರೆಕಾರ್ಡ್ ಒತ್ತಿ." },
+    m6: { en: "Couldn't load that file. Try an MP3, M4A or MP4.", kn: "ಆ ಫೈಲ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. MP3, M4A ಅಥವಾ MP4 ಪ್ರಯತ್ನಿಸಿ." },
+    m7: { en: "This file format isn't supported here. Try MP3 or MP4.", kn: "ಈ ಫೈಲ್ ಸ್ವರೂಪ ಇಲ್ಲಿ ಬೆಂಬಲಿತವಿಲ್ಲ. MP3 ಅಥವಾ MP4 ಪ್ರಯತ್ನಿಸಿ." },
+    m8: { en: "Stop the recording first.", kn: "ಮೊದಲು ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಿ." }, m9: { en: "Tap Play again to start the music.", kn: "ಸಂಗೀತ ಶುರುಮಾಡಲು ಮತ್ತೆ ಪ್ಲೇ ಒತ್ತಿ." },
+    m10: { en: "Playback failed.", kn: "ಪ್ಲೇ ಮಾಡಲಾಗಲಿಲ್ಲ." }, m11: { en: "Load a song first, then sync along with it.", kn: "ಮೊದಲು ಹಾಡು ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಅದರೊಂದಿಗೆ ಹೊಂದಿಸಿ." },
+    m12: { en: "Lyrics synced! Saved as LRC in the box.", kn: "ಸಾಹಿತ್ಯ ಹೊಂದಿಸಲಾಗಿದೆ! ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ LRC ಆಗಿ ಉಳಿಸಲಾಗಿದೆ." },
+    m13: { en: "Camera blocked. Allow it in your browser, or use Audio only.", kn: "ಕ್ಯಾಮೆರಾ ತಡೆಯಲಾಗಿದೆ. ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅನುಮತಿಸಿ, ಅಥವಾ ಆಡಿಯೋ ಮಾತ್ರ ಬಳಸಿ." },
+    m14: { en: "No camera available. Switching to Audio only.", kn: "ಕ್ಯಾಮೆರಾ ಲಭ್ಯವಿಲ್ಲ. ಆಡಿಯೋ ಮಾತ್ರಕ್ಕೆ ಬದಲಾಯಿಸಲಾಗುತ್ತಿದೆ." },
+    m15: { en: "Mic blocked. Allow it in your browser settings to record your voice.", kn: "ಮೈಕ್ ತಡೆಯಲಾಗಿದೆ. ನಿಮ್ಮ ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ." },
+    m16: { en: "No microphone found.", kn: "ಮೈಕ್ರೋಫೋನ್ ಸಿಗಲಿಲ್ಲ." }, m17: { en: "Stage backgrounds need a newer browser", kn: "ವೇದಿಕೆ ಹಿನ್ನೆಲೆಗಳಿಗೆ ಹೊಸ ಬ್ರೌಸರ್ ಬೇಕು" },
+    m18: { en: "Loading stage…", kn: "ವೇದಿಕೆ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…" }, m19: { en: "Back to solo.", kn: "ಏಕ ಗಾಯನಕ್ಕೆ ಹಿಂತಿರುಗಿದೆ." },
+    m20: { en: "Partner video loaded. Tap Record to sing your part.", kn: "ಜೊತೆಗಾರರ ವೀಡಿಯೋ ಸಿದ್ಧ. ನಿಮ್ಮ ಭಾಗ ಹಾಡಲು ರೆಕಾರ್ಡ್ ಒತ್ತಿ." },
+    m21: { en: "Couldn't load that video. Try an MP4 or WebM.", kn: "ಆ ವೀಡಿಯೋ ತೆರೆಯಲಾಗಲಿಲ್ಲ. MP4 ಅಥವಾ WebM ಪ್ರಯತ್ನಿಸಿ." },
+    m22: { en: "This video format isn't supported here. Try MP4 or WebM.", kn: "ಈ ವೀಡಿಯೋ ಸ್ವರೂಪ ಇಲ್ಲಿ ಬೆಂಬಲಿತವಿಲ್ಲ. MP4 ಅಥವಾ WebM ಪ್ರಯತ್ನಿಸಿ." },
+    m23: { en: "The partner video couldn't start.", kn: "ಜೊತೆಗಾರರ ವೀಡಿಯೋ ಶುರುವಾಗಲಿಲ್ಲ." },
+    m24: { en: "Recording isn't supported in this browser. Try Chrome or the latest Safari.", kn: "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ರೆಕಾರ್ಡಿಂಗ್ ಬೆಂಬಲಿತವಿಲ್ಲ. Chrome ಅಥವಾ ಹೊಸ Safari ಬಳಸಿ." },
+    m25: { en: "Recording without your voice. Enable the mic to sing along.", kn: "ನಿಮ್ಮ ಧ್ವನಿ ಇಲ್ಲದೆ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ಜೊತೆಗೆ ಹಾಡಲು ಮೈಕ್ ಆನ್ ಮಾಡಿ." },
+    m26: { en: "No song loaded: recording a cappella.", kn: "ಹಾಡು ಆಯ್ಕೆಯಾಗಿಲ್ಲ: ವಾದ್ಯವಿಲ್ಲದೆ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ." },
+    m27: { en: "Recording hit a problem and stopped.", kn: "ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ತೊಂದರೆಯಾಗಿ ನಿಂತಿತು." },
+    m28: { en: "The song couldn't start. Recording your voice only.", kn: "ಹಾಡು ಶುರುವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಧ್ವನಿ ಮಾತ್ರ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ." },
+    m29: { en: "Couldn't start recording: ", kn: "ರೆಕಾರ್ಡಿಂಗ್ ಶುರುವಾಗಲಿಲ್ಲ: " }, m30: { en: "Couldn't stop cleanly; saving what we have.", kn: "ಸರಿಯಾಗಿ ನಿಲ್ಲಿಸಲಾಗಲಿಲ್ಲ; ಇದ್ದಷ್ಟನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ." },
+    m31: { en: "Nothing was recorded. Try again.", kn: "ಏನೂ ರೆಕಾರ್ಡ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ." }, m32: { en: "Recorded! Save or share your take.", kn: "ರೆಕಾರ್ಡ್ ಆಯಿತು! ಉಳಿಸಿ ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಿ." },
+    m33: { en: "Couldn't finish the recording.", kn: "ರೆಕಾರ್ಡಿಂಗ್ ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ." }, m34: { en: "Download failed. Long-press the video to save it.", kn: "ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಯಿತು. ಉಳಿಸಲು ವೀಡಿಯೋವನ್ನು ಒತ್ತಿ ಹಿಡಿಯಿರಿ." },
+    m35: { en: "Sharing isn't available here, so it's downloading instead.", kn: "ಇಲ್ಲಿ ಹಂಚಿಕೆ ಲಭ್ಯವಿಲ್ಲ, ಹಾಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ." },
+    m36: { en: "Share failed, so it's downloading instead.", kn: "ಹಂಚಿಕೆ ವಿಫಲವಾಯಿತು, ಹಾಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ." },
+    m37: { en: "Record a take first, then save it.", kn: "ಮೊದಲು ರೆಕಾರ್ಡ್ ಮಾಡಿ, ನಂತರ ಉಳಿಸಿ." }, m38: { en: "Record a take first, then share it.", kn: "ಮೊದಲು ರೆಕಾರ್ಡ್ ಮಾಡಿ, ನಂತರ ಹಂಚಿಕೊಳ್ಳಿ." },
+    m39: { en: "Can't play this one here.", kn: "ಇದನ್ನು ಇಲ್ಲಿ ಪ್ಲೇ ಮಾಡಲಾಗದು." }, m40: { en: "Deleted.", kn: "ಅಳಿಸಲಾಗಿದೆ." },
+    m41: { en: "Something went wrong, but you can keep singing.", kn: "ಏನೋ ತಪ್ಪಾಯಿತು, ಆದರೂ ನೀವು ಹಾಡುತ್ತಲೇ ಇರಬಹುದು." }
+  };
+  var BY_EN = {}; Object.keys(I18N).forEach(function (k) { BY_EN[I18N[k].en] = k; });
+  var LANG = "";
+  try { LANG = localStorage.getItem("ss-lang") || ""; } catch (e) {}
+  if (LANG !== "en" && LANG !== "kn") LANG = /^kn/i.test(navigator.language || "") ? "kn" : "en";
+  // L() translates by the English text, filling {n}-style slots from v.
+  function L(en, v) {
+    var k = BY_EN[en], s = k ? I18N[k][LANG] : en;
+    if (v) Object.keys(v).forEach(function (n) { s = s.split("{" + n + "}").join(v[n]); });
+    return s;
+  }
+  // tx() sets translatable text that JS changes, so a language switch can redraw it.
+  function tx(el, en, v) { el.removeAttribute("data-i18n"); el.dataset.en = en; el.dataset.v = v ? JSON.stringify(v) : ""; el.textContent = L(en, v); }
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { var d = I18N[el.dataset.i18n]; if (d) el.textContent = d[LANG]; });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { var d = I18N[el.dataset.i18nPh]; if (d) el.placeholder = d[LANG]; });
+    document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = L(el.dataset.en, el.dataset.v ? JSON.parse(el.dataset.v) : null); });
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.classList.toggle("is-on", b.dataset.lang === LANG); b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)); });
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      LANG = b.dataset.lang; try { localStorage.setItem("ss-lang", LANG); } catch (e) {}
+      applyLang(); renderRecs(); if (S.lastTake) showScore(S.lastTake.score);
+    });
+  });
+  applyLang();
+
+  // ---------- Install as an app ----------
+  var installEvt = null, standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  try { if (location.protocol === "https:" && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); installEvt = e; $("iosTip").hidden = true; $("installBtn").hidden = standalone;
+  });
+  window.addEventListener("appinstalled", function () { installEvt = null; $("installBtn").hidden = true; });
+  $("installBtn").addEventListener("click", function () {
+    if (!installEvt) return;
+    try { installEvt.prompt(); Promise.resolve(installEvt.userChoice).then(function () { installEvt = null; $("installBtn").hidden = true; }); } catch (e) {}
+  });
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isIOS && !standalone && !("onbeforeinstallprompt" in window)) $("iosTip").hidden = false;
+
   var toastTimer;
   function toast(msg) {
-    var t = $("toast"); t.textContent = msg; t.classList.add("is-on");
+    var pre = ["Audio couldn't start: ", "Couldn't start recording: "].filter(function (p) { return msg.indexOf(p) === 0; })[0];
+    var t = $("toast"); t.textContent = pre ? L(pre) + msg.slice(pre.length) : L(msg); t.classList.add("is-on");
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("is-on"); }, 3200);
   }
   function fmt(s) { s = Math.max(0, s || 0); var m = Math.floor(s / 60), x = Math.floor(s % 60); return m + ":" + (x < 10 ? "0" : "") + x; }
@@ -357,7 +505,7 @@
   var presetBox = $("presets");
   Object.keys(PRESETS).forEach(function (name) {
     var b = document.createElement("button");
-    b.className = "x-btn" + (name === S.preset ? " is-on" : ""); b.textContent = name; b.type = "button";
+    b.className = "x-btn" + (name === S.preset ? " is-on" : ""); tx(b, name); b.type = "button";
     b.addEventListener("click", function () {
       S.preset = name;
       presetBox.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
@@ -414,14 +562,14 @@
       song.src = S.songUrl; song.load();
       S.songTitle = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
       S.hasSong = true;
-      $("songName").textContent = "♪ " + S.songTitle;
+      tx($("songName"), "♪ {t}", { t: S.songTitle });
       $("playBtn").disabled = false;
       toast("Song loaded. Tap Play to rehearse or Record to go.");
     } catch (e) { toast("Couldn't load that file. Try an MP3, M4A or MP4."); }
   });
   song.addEventListener("error", function () { if (S.hasSong) toast("This file format isn't supported here. Try MP3 or MP4."); });
-  song.addEventListener("play", function () { S.playing = true; $("playBtn").textContent = "❚❚ Pause"; });
-  song.addEventListener("pause", function () { S.playing = false; $("playBtn").textContent = "▶ Play"; });
+  song.addEventListener("play", function () { S.playing = true; tx($("playBtn"), "❚❚ Pause"); });
+  song.addEventListener("pause", function () { S.playing = false; tx($("playBtn"), "▶ Play"); });
   song.addEventListener("ended", function () { if (S.recording) stopRecording(); });
   song.addEventListener("timeupdate", function () {
     var d = song.duration || 0;
@@ -461,9 +609,9 @@
   function refreshLyrics() {
     var r = parseLyrics($("lyrics").value);
     S.lines = r.lines; S.syncing = false; S.syncIdx = 0;
-    $("syncBtn").textContent = "👆 Tap to sync";
+    tx($("syncBtn"), "👆 Tap to sync");
     $("syncBtn").disabled = !S.lines.length || r.lrc;
-    $("lyricInfo").textContent = !S.lines.length ? "No lyrics yet" : r.lrc ? S.lines.length + " timed lines (LRC) ✓" : S.lines.length + " lines. Tap to sync while the song plays.";
+    tx($("lyricInfo"), !S.lines.length ? "No lyrics yet" : r.lrc ? "{n} timed lines (LRC) ✓" : "{n} lines. Tap to sync while the song plays.", { n: S.lines.length });
   }
   $("lyrics").addEventListener("input", refreshLyrics);
   $("syncBtn").addEventListener("click", function () {
@@ -473,8 +621,8 @@
       S.lines.forEach(function (l) { l.t = null; });
       S.syncing = true; S.syncIdx = 0;
       try { song.currentTime = 0; song.play().catch(function () {}); } catch (e) {}
-      this.textContent = "👆 Tap at line 1";
-      $("lyricInfo").textContent = "Tap as each line starts: " + S.lines[0].text;
+      tx(this, "👆 Tap at line {n}", { n: 1 });
+      tx($("lyricInfo"), "Tap as each line starts: {t}", { t: S.lines[0].text });
       return;
     }
     S.lines[S.syncIdx].t = song.currentTime;
@@ -488,8 +636,8 @@
       refreshLyrics();
       toast("Lyrics synced! Saved as LRC in the box.");
     } else {
-      this.textContent = "👆 Tap at line " + (S.syncIdx + 1);
-      $("lyricInfo").textContent = "Next: " + S.lines[S.syncIdx].text;
+      tx(this, "👆 Tap at line {n}", { n: S.syncIdx + 1 });
+      tx($("lyricInfo"), "Next: {t}", { t: S.lines[S.syncIdx].text });
     }
   });
   function currentLyric(time) {
@@ -510,7 +658,7 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
       S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } }, audio: false });
       var v = $("camEl"); v.srcObject = S.camStream; await v.play().catch(function () {});
-      $("camBtn").textContent = "📷 Camera on"; $("camBtn").classList.add("is-on");
+      tx($("camBtn"), "📷 Camera on"); $("camBtn").classList.add("is-on");
       return true;
     } catch (e) {
       toast(e && e.name === "NotAllowedError" ? "Camera blocked. Allow it in your browser, or use Audio only." : "No camera available. Switching to Audio only.");
@@ -524,7 +672,7 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
       S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
       A.micSrc = S.ctx.createMediaStreamSource(S.micStream); A.micSrc.connect(A.hp); A.micSrc.connect(A.micPitch);
-      $("micBtn").textContent = "🎙️ Mic on"; $("micBtn").classList.add("is-on");
+      tx($("micBtn"), "🎙️ Mic on"); $("micBtn").classList.add("is-on");
       return true;
     } catch (e) {
       toast(e && e.name === "NotAllowedError" ? "Mic blocked. Allow it in your browser settings to record your voice." : "No microphone found.");
@@ -548,7 +696,7 @@
   var bgBox = $("bgChips");
   BG_LIST.forEach(function (o) {
     var b = document.createElement("button");
-    b.type = "button"; b.className = "x-btn" + (o[0] === "none" ? " is-on" : ""); b.textContent = o[1]; b.dataset.bg = o[0];
+    b.type = "button"; b.className = "x-btn" + (o[0] === "none" ? " is-on" : ""); tx(b, o[1]); b.dataset.bg = o[0];
     b.addEventListener("click", function () { pickBg(o[0]); });
     bgBox.appendChild(b);
   });
@@ -734,7 +882,7 @@
     g.fillStyle = "#F7A21B"; g.fillRect(40, 844, 8, 72);
     g.textAlign = "left"; g.textBaseline = "alphabetic";
     g.fillStyle = "#fff"; g.font = "700 40px " + FONT; g.fillText(S.songTitle.slice(0, 26), 72, 872);
-    g.fillStyle = "#F7A21B"; g.font = "500 30px " + FONT; g.fillText("🎤 " + ($("singer").value.trim() || "SurSangam singer").slice(0, 30), 72, 916);
+    g.fillStyle = "#F7A21B"; g.font = "500 30px " + FONT; g.fillText("🎤 " + ($("singer").value.trim() || L("SurSangam singer")).slice(0, 30), 72, 916);
     g.restore();
   }
   // ---------- Duet ----------
@@ -756,10 +904,10 @@
     var cx = x + w / 2, cy = y + h / 2;
     if (logo.complete && logo.naturalWidth) { g.globalAlpha = 0.9; g.drawImage(logo, cx - 70, cy - 120, 140, 140); g.globalAlpha = 1; }
     g.textAlign = "center"; g.textBaseline = "middle"; g.font = "600 34px " + FONT; g.fillStyle = "#fff";
-    g.fillText("Partner sings here", cx, cy + 60); g.restore();
+    g.fillText(L("Partner sings here"), cx, cy + 60); g.restore();
   }
   function nameTag(r, text) {
-    g.font = "600 26px system-ui, sans-serif"; text = text.slice(0, 12);
+    g.font = "600 26px " + FONT; text = text.slice(0, 12);
     var w = g.measureText(text).width + 32;
     roundRect(r[0] + 16, r[1] + 16, w, 46, 23); g.fillStyle = "rgba(20,10,22,0.7)"; g.fill();
     g.fillStyle = "#fff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(text, r[0] + 32, r[1] + 40);
@@ -782,15 +930,15 @@
     g.save(); g.shadowColor = "#F7A21B"; g.shadowBlur = 18; g.fillStyle = "#FFE2B0";
     if (side) g.fillRect(W / 2 - 2, 0, 4, H); else g.fillRect(0, H / 2 - 2, W, 4);
     g.restore();
-    nameTag(me, $("duetMe").value.trim() || $("singer").value.trim() || "You");
-    nameTag(pr, $("duetPartner").value.trim() || "Partner");
+    nameTag(me, $("duetMe").value.trim() || $("singer").value.trim() || L("You"));
+    nameTag(pr, $("duetPartner").value.trim() || L("Partner"));
   }
   function setDuet(on, partner) {
     if (S.recording) return toast("Stop the recording first.");
     D.on = on; D.usePartner = on && partner;
     try { pv.pause(); pv.currentTime = 0; } catch (e) {}
     $("duetBar").hidden = !on; $("alignRow").hidden = !D.usePartner;
-    $("duetMode").textContent = D.usePartner ? "Part B · singing with your partner's video" : "Part A · the song plays as usual";
+    tx($("duetMode"), D.usePartner ? "Part B · singing with your partner's video" : "Part A · the song plays as usual");
     document.querySelectorAll("[data-solo]").forEach(function (b) { b.hidden = !on; });
     if (on) { go("sing"); ensureCtx(); } else toast("Back to solo.");
     applyKaraoke();
@@ -813,7 +961,7 @@
       if (D.url) URL.revokeObjectURL(D.url);
       D.url = URL.createObjectURL(f); pv.src = D.url; pv.load();
       D.title = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
-      $("duetInfo").textContent = "🎬 " + D.title;
+      tx($("duetInfo"), "🎬 {t}", { t: D.title });
       pv.addEventListener("loadedmetadata", function () { setDuet(true, true); toast("Partner video loaded. Tap Record to sing your part."); }, { once: true });
     } catch (e) { toast("Couldn't load that video. Try an MP4 or WebM."); }
   });
@@ -899,12 +1047,13 @@
       pen = true;
     }
     g.stroke(); g.shadowBlur = 0;
-    roundRect(x0 + 12, y0 + 12, 112, 44, 22); g.fillStyle = "rgba(20,10,22,0.78)"; g.fill();
-    g.fillStyle = "#fff"; g.font = "600 26px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText("♪ " + scoreOf(P).score, x0 + 68, y0 + 35);
+    g.font = "600 26px " + FONT; g.textAlign = "center"; g.textBaseline = "middle";
+    var chip = L("♪ {n}", { n: scoreOf(P).score }), cw = Math.max(112, g.measureText(chip).width + 36);
+    roundRect(x0 + 12, y0 + 12, cw, 44, 22); g.fillStyle = "rgba(20,10,22,0.78)"; g.fill();
+    g.fillStyle = "#fff"; g.fillText(chip, x0 + 12 + cw / 2, y0 + 35);
     if (flash && now - flash.t < 600) {
-      g.globalAlpha = 1 - (now - flash.t) / 600; g.textAlign = "right"; g.font = "800 32px system-ui, sans-serif";
-      g.shadowColor = flash.col; g.shadowBlur = 16; g.fillStyle = flash.col; g.fillText(flash.txt, x0 + w - 18, y0 + 36);
+      g.globalAlpha = 1 - (now - flash.t) / 600; g.textAlign = "right"; g.font = "800 32px " + FONT;
+      g.shadowColor = flash.col; g.shadowBlur = 16; g.fillStyle = flash.col; g.fillText(L(flash.txt), x0 + w - 18, y0 + 36);
     }
     g.restore();
   }
@@ -912,34 +1061,35 @@
     if (!P || P.n < 20) return null;
     var r = scoreOf(P), issues = [], praise = [], mc = P.cn >= 20 ? P.cents / P.cn : 0;
     r.grade = r.score >= 95 ? "SSS" : r.score >= 90 ? "SS" : r.score >= 85 ? "S" : r.score >= 75 ? "A" : r.score >= 60 ? "B" : "C";
-    if (mc < -25) issues.push("You leaned flat, about " + Math.round(-mc) + " cents under the melody. Breathe from the belly and aim a touch higher.");
-    else if (mc > 25) issues.push("You leaned sharp, about " + Math.round(mc) + " cents over the melody. Relax your throat and let each note settle.");
-    else if (P.cn >= 20) praise.push("Nicely centred: on average you were within " + Math.abs(Math.round(mc)) + " cents of the melody.");
+    // Tips are kept as [English, slots] so they can be shown in either language.
+    if (mc < -25) issues.push([I18N.tFlat.en, { n: Math.round(-mc) }]);
+    else if (mc > 25) issues.push([I18N.tSharp.en, { n: Math.round(mc) }]);
+    else if (P.cn >= 20) praise.push([I18N.tCentre.en, { n: Math.abs(Math.round(mc)) }]);
     var weak = null;
     Object.keys(P.lines).forEach(function (k) { var o = P.lines[k]; if (o.n < 20) return; var sc = scoreOf(o).score; if (!weak || sc < weak.sc) weak = { sc: sc, k: k }; });
-    if (weak && weak.sc < 85) issues.push("Weakest line (" + weak.sc + "): “" + S.lines[weak.k].text.slice(0, 40) + "”. Loop it a few times on its own.");
+    if (weak && weak.sc < 85) issues.push([I18N.tWeak.en, { n: weak.sc, t: S.lines[weak.k].text.slice(0, 40) }]);
     var gaps = P.gaps.concat(P.gap >= 30 ? [{ at: (song.currentTime || 0) - P.gap / 20, len: P.gap / 20 }] : []);
     if (gaps.length) {
       var lg = gaps.reduce(function (a, b) { return b.len > a.len ? b : a; });
-      issues.push("You went quiet for " + lg.len.toFixed(1) + " s around " + fmt(lg.at) + (gaps.length > 1 ? " (and " + (gaps.length - 1) + " more gap" + (gaps.length > 2 ? "s" : "") + ")" : "") + ". Keep singing through, even softly.");
+      issues.push([gaps.length > 1 ? I18N.tGaps.en : I18N.tGap.en, { n: lg.len.toFixed(1), t: fmt(lg.at), m: gaps.length - 1 }]);
     }
-    if (r.acc >= 80) praise.push("Strong pitch accuracy at " + r.acc + "%. Your ear is doing the work.");
-    if (r.cov >= 85 && P.mv) praise.push("Great coverage: you sang along with " + r.cov + "% of the melody.");
-    if (!P.mv) issues.push("No melody was detected, so this scores your tuning to the nearest note. Load a song to be scored against it.");
-    else if (r.acc < 60) issues.push("Hum the tune along with the song first, then add the words.");
+    if (r.acc >= 80) praise.push([I18N.tAcc.en, { n: r.acc }]);
+    if (r.cov >= 85 && P.mv) praise.push([I18N.tCov.en, { n: r.cov }]);
+    if (!P.mv) issues.push([I18N.tNoMel.en]);
+    else if (r.acc < 60) issues.push([I18N.tHum.en]);
     r.tips = issues.slice(0, praise.length ? 2 : 3).concat(praise).slice(0, 3);
-    if (r.tips.length < 3) r.tips.push("Record another take: every run trains your ear.");
+    if (r.tips.length < 3) r.tips.push([I18N.tAgain.en]);
     return r;
   }
   function showScore(r) {
     var box = $("scoreBox"); box.hidden = !r; box.innerHTML = ""; if (!r) return;
     var big = document.createElement("div"); big.className = "x-score__big"; big.textContent = "♪ " + r.score;
     var side = document.createElement("div"), gr = document.createElement("div"), st = document.createElement("div");
-    gr.className = "x-score__grade"; gr.textContent = "Grade " + r.grade;
-    st.className = "x-muted"; st.textContent = "Pitch accuracy " + r.acc + "% · Coverage " + r.cov + "%";
+    gr.className = "x-score__grade"; gr.textContent = L("Grade {g}", { g: r.grade });
+    st.className = "x-muted"; st.textContent = L("Pitch accuracy {a}% · Coverage {c}%", { a: r.acc, c: r.cov });
     side.append(gr, st);
     var ul = document.createElement("ul");
-    r.tips.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    r.tips.forEach(function (t) { var li = document.createElement("li"); li.textContent = L(t[0], t[1]); ul.appendChild(li); });
     box.append(big, side, ul);
   }
 
@@ -1073,11 +1223,11 @@
   // ---------- Recordings list ----------
   function renderRecs() {
     var box = $("recList"); box.innerHTML = "";
-    if (!S.takes.length) { box.innerHTML = '<p class="x-empty">No recordings yet. Tap Start Singing!</p>'; return; }
+    if (!S.takes.length) { box.innerHTML = '<p class="x-empty"></p>'; box.firstChild.textContent = L("No recordings yet. Tap Start Singing!"); return; }
     S.takes.forEach(function (t) {
       var c = document.createElement("article"); c.className = "x-card";
       var h = document.createElement("h3"); h.textContent = t.title;
-      if (t.duet) { var bd = document.createElement("span"); bd.className = "x-badge"; bd.textContent = "Duet"; h.appendChild(bd); }
+      if (t.duet) { var bd = document.createElement("span"); bd.className = "x-badge"; bd.textContent = L("Duet"); h.appendChild(bd); }
       var m = document.createElement("p"); m.className = "x-muted";
       m.textContent = fmt(t.secs) + " · " + t.ext.toUpperCase() + " · " + (t.blob.size / 1048576).toFixed(1) + " MB · " + t.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + (t.score ? " · ♪ " + t.score.score + " " + t.score.grade : "");
       var v = document.createElement("video"); v.src = t.url; v.controls = true; v.playsInline = true; v.preload = "metadata";
@@ -1086,13 +1236,13 @@
        ["⬇ Save", function () { saveTake(t); }],
        ["↗ Share", function () { shareTake(t); }],
        ["🗑 Delete", function () {
-         if (!confirm("Delete this recording?")) return;
+         if (!confirm(L("Delete this recording?"))) return;
          try { URL.revokeObjectURL(t.url); } catch (e) {}
          S.takes = S.takes.filter(function (x) { return x !== t; });
          if (S.lastTake === t) { S.lastTake = null; $("resultCard").hidden = true; }
          renderRecs(); toast("Deleted.");
        }]].forEach(function (b) {
-        var el = document.createElement("button"); el.className = "x-btn"; el.type = "button"; el.textContent = b[0];
+        var el = document.createElement("button"); el.className = "x-btn"; el.type = "button"; el.textContent = L(b[0]);
         el.addEventListener("click", b[1]); row.appendChild(el);
       });
       c.append(h, m, v, row); box.appendChild(c);
