@@ -73,6 +73,11 @@
       /* Stage */
       .x-stage { position: relative; width: min(100%, 360px); margin: 0 auto; aspect-ratio: 9 / 16; border-radius: var(--r-l); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--x-line), 0 20px 50px rgba(0, 0, 0, 0.5); }
       .x-stage canvas { width: 100%; height: 100%; display: block; }
+      /* YouTube karaoke */
+      .x-src { display: grid; gap: 12px; }
+      .x-yt { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-l); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--x-line); }
+      .x-yt iframe, .x-yt > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .x-ytlabel { display: inline-block; padding: 2px 10px; border-radius: var(--r-pill); background: var(--x-bg2); font: var(--type-tag); color: var(--x-ink); }
       .x-over { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: var(--type-display); font-size: 96px; color: #fff; text-shadow: 0 0 30px var(--x-magenta); }
       .x-recbar { position: absolute; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.55); border-radius: var(--r-pill); padding: 6px 12px; font-family: "Geist Mono", monospace; font-size: 13px; }
       .x-recbar.is-on { display: flex; }
@@ -149,6 +154,7 @@
 
         <!-- SING -->
         <section class="x-view" id="v-sing" aria-label="Sing">
+          <div class="x-yt" id="ytBox" hidden><div id="ytHost"><div id="ytPlayer"></div></div></div>
           <div class="x-stage">
             <canvas id="stage" width="720" height="1280" aria-label="Video preview"></canvas>
             <div class="x-over" id="countdown"></div>
@@ -204,6 +210,22 @@
 
           <div class="x-card">
             <h2><span class="x-num">1</span><span data-i18n="song">Song</span></h2>
+            <div class="x-row" role="group" aria-label="Song source">
+              <button class="x-btn is-on x-grow" type="button" data-src="file" data-i18n="srcFile">My song file</button>
+              <button class="x-btn x-grow" type="button" data-src="yt" data-i18n="srcYt">YouTube karaoke</button>
+            </div>
+            <div class="x-src" id="ytSrc" hidden>
+              <div class="x-row"><input class="x-input x-grow" id="ytQuery" style="width:auto" placeholder="Song or singer" data-i18n-ph="ytQueryPh" /><button class="x-btn is-on" type="button" id="ytFind" data-i18n="ytFind">Find karaoke</button></div>
+              <div class="x-chips" id="ytChips"></div>
+              <div class="x-row"><input class="x-input x-grow" id="ytLink" style="width:auto" inputmode="url" placeholder="Paste YouTube link" data-i18n-ph="ytLinkPh" /><button class="x-btn" type="button" id="ytLoad" data-i18n="ytLoad">Load</button></div>
+              <p class="x-muted" id="ytName" data-i18n="ytNone">No video loaded. Find one, copy its link and paste it here.</p>
+              <div class="x-hint" id="ytErr" hidden><span data-i18n="ytBlocked">This video blocks embedding, try another karaoke version</span> <a class="x-btn" id="ytOpen" target="_blank" rel="noopener" data-i18n="ytOpen">Open on YouTube</a></div>
+              <p class="x-hint" data-i18n="ytSpeaker">Play the song through your phone speaker (not headphones) so the music is recorded with your voice</p>
+              <p><span class="x-ytlabel" id="ytVia" data-i18n="ytVia">Music in recording: via speaker</span></p>
+              <button class="x-btn" type="button" id="ytCap" hidden data-i18n="ytCap">Capture YouTube audio (share this tab)</button>
+              <p class="x-muted" data-i18n="ytScoreHint">Lyrics come from the video. Your pitch lane shows your own voice, scored as a practice score.</p>
+            </div>
+            <div class="x-src" id="fileSrc">
             <div class="x-row">
               <label class="x-btn x-file x-grow"><span data-i18n="load">🎵 Load song</span><input type="file" id="songFile" accept="audio/*,video/*" /></label>
               <button class="x-btn" id="playBtn" disabled data-i18n="play">▶ Play</button>
@@ -217,6 +239,7 @@
             <p class="x-muted" data-i18n="keyNote">Key change also shifts tempo slightly</p>
             <p class="x-muted" data-i18n="speed">Practice speed</p>
             <div class="x-chips" id="speedChips"><button class="x-btn" type="button" data-speed="0.75">0.75×</button><button class="x-btn" type="button" data-speed="0.9">0.9×</button><button class="x-btn is-on" type="button" data-speed="1">1×</button></div>
+            </div>
             <input class="x-input" id="singer" placeholder="Singer name (shown on video)" data-i18n-ph="singerPh" />
           </div>
 
@@ -294,6 +317,7 @@
     <video id="camEl" playsinline muted hidden></video>
     <video id="partnerEl" playsinline hidden></video>
 
+    <script src="https://www.youtube.com/iframe_api" async></script>
     <script src="hark.js"></script>
     <script>
 (function () {
@@ -411,7 +435,30 @@
     titleCard: { en: "Title card", kn: "ಶೀರ್ಷಿಕೆ ಕಾರ್ಡ್" },
     titleHint: { en: "Opens your video with a 3 s title and closes it with a 2 s outro.", kn: "ವೀಡಿಯೋ 3 ಸೆಕೆಂಡ್ ಶೀರ್ಷಿಕೆಯಿಂದ ಶುರುವಾಗಿ 2 ಸೆಕೆಂಡ್ ಸಮಾಪನದೊಂದಿಗೆ ಮುಗಿಯುತ್ತದೆ." },
     outroTag: { en: "SurSangam · Where voices meet", kn: "SurSangam · ಸ್ವರಗಳ ಸಂಗಮ" }, outroScore: { en: "Score ♪ {n}", kn: "ಅಂಕ {n}" },
-    keyDown: { en: "Key down", kn: "ಶ್ರುತಿ ಇಳಿಸಿ" }, keyUp: { en: "Key up", kn: "ಶ್ರುತಿ ಏರಿಸಿ" }
+    keyDown: { en: "Key down", kn: "ಶ್ರುತಿ ಇಳಿಸಿ" }, keyUp: { en: "Key up", kn: "ಶ್ರುತಿ ಏರಿಸಿ" },
+    srcFile: { en: "My song file", kn: "ನನ್ನ ಹಾಡಿನ ಫೈಲ್" }, srcYt: { en: "YouTube karaoke", kn: "YouTube ಕರೋಕೆ" },
+    ytQueryPh: { en: "Song or singer", kn: "ಹಾಡು ಅಥವಾ ಗಾಯಕ" }, ytFind: { en: "Find karaoke", kn: "ಕರೋಕೆ ಹುಡುಕಿ" },
+    ytLinkPh: { en: "Paste YouTube link", kn: "YouTube ಲಿಂಕ್ ಅಂಟಿಸಿ" }, ytLoad: { en: "Load", kn: "ತೆರೆಯಿರಿ" },
+    ytNone: { en: "No video loaded. Find one, copy its link and paste it here.", kn: "ವೀಡಿಯೋ ಇಲ್ಲ. ಒಂದನ್ನು ಹುಡುಕಿ, ಅದರ ಲಿಂಕ್ ನಕಲಿಸಿ ಇಲ್ಲಿ ಅಂಟಿಸಿ." },
+    ytBlocked: { en: "This video blocks embedding, try another karaoke version", kn: "ಈ ವೀಡಿಯೋ ಇಲ್ಲಿ ಪ್ಲೇ ಆಗಲು ಅನುಮತಿಸುವುದಿಲ್ಲ, ಬೇರೆ ಕರೋಕೆ ಆವೃತ್ತಿ ಪ್ರಯತ್ನಿಸಿ" },
+    ytOpen: { en: "Open on YouTube", kn: "YouTube ನಲ್ಲಿ ತೆರೆಯಿರಿ" },
+    ytSpeaker: { en: "Play the song through your phone speaker (not headphones) so the music is recorded with your voice", kn: "ಸಂಗೀತ ನಿಮ್ಮ ಧ್ವನಿಯೊಂದಿಗೆ ರೆಕಾರ್ಡ್ ಆಗಲು ಹಾಡನ್ನು ಫೋನ್ ಸ್ಪೀಕರ್‌ನಲ್ಲಿ (ಹೆಡ್‌ಫೋನ್ ಅಲ್ಲ) ಪ್ಲೇ ಮಾಡಿ" },
+    ytVia: { en: "Music in recording: via speaker", kn: "ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಸಂಗೀತ: ಸ್ಪೀಕರ್ ಮೂಲಕ" },
+    ytViaTab: { en: "Music in recording: captured from this tab", kn: "ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಸಂಗೀತ: ಈ ಟ್ಯಾಬ್‌ನಿಂದ ನೇರವಾಗಿ" },
+    ytCap: { en: "Capture YouTube audio (share this tab)", kn: "YouTube ಧ್ವನಿ ಸೆರೆಹಿಡಿಯಿರಿ (ಈ ಟ್ಯಾಬ್ ಹಂಚಿ)" },
+    ytScoreHint: { en: "Lyrics come from the video. Your pitch lane shows your own voice, scored as a practice score.", kn: "ಸಾಹಿತ್ಯ ವೀಡಿಯೋದಲ್ಲೇ ಇದೆ. ಶ್ರುತಿ ಪಟ್ಟಿ ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ತೋರಿಸುತ್ತದೆ, ಅಭ್ಯಾಸ ಅಂಕವಾಗಿ." },
+    ytBadLink: { en: "That doesn't look like a YouTube link.", kn: "ಇದು YouTube ಲಿಂಕ್‌ನಂತೆ ಕಾಣುತ್ತಿಲ್ಲ." },
+    ytLoadFirst: { en: "Load a YouTube karaoke video first.", kn: "ಮೊದಲು YouTube ಕರೋಕೆ ವೀಡಿಯೋ ತೆರೆಯಿರಿ." },
+    ytCapOk: { en: "YouTube audio is being captured. It will be recorded clean.", kn: "YouTube ಧ್ವನಿ ಸೆರೆಯಾಗುತ್ತಿದೆ. ಸ್ಪಷ್ಟವಾಗಿ ರೆಕಾರ್ಡ್ ಆಗುತ್ತದೆ." },
+    ytCapNo: { en: "No tab audio was shared. Tick 'Share tab audio' and try again.", kn: "ಟ್ಯಾಬ್ ಧ್ವನಿ ಹಂಚಿಲ್ಲ. 'Share tab audio' ಆಯ್ಕೆಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ." },
+    ytFallback: { en: "Simple player: press play on the video when the countdown ends.", kn: "ಸರಳ ಪ್ಲೇಯರ್: ಎಣಿಕೆ ಮುಗಿದಾಗ ವೀಡಿಯೋದಲ್ಲಿ ಪ್ಲೇ ಒತ್ತಿ." },
+    practice: { en: "Practice score", kn: "ಅಭ್ಯಾಸ ಅಂಕ" },
+    bgOff: { en: "Stage background off: your camera shows as it is.", kn: "ವೇದಿಕೆ ಹಿನ್ನೆಲೆ ಆಫ್: ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ಇದ್ದಂತೆಯೇ ಕಾಣುತ್ತದೆ." },
+    ytStats: { en: "Pitch stability {a}% · Voice coverage {c}%", kn: "ಶ್ರುತಿ ಸ್ಥಿರತೆ {a}% · ಧ್ವನಿ ವ್ಯಾಪ್ತಿ {c}%" },
+    tYt: { en: "Scored on your own voice: how steady you held each note and how much you sang.", kn: "ನಿಮ್ಮ ಧ್ವನಿಯ ಮೇಲೆ ಅಂಕ: ಸ್ವರವನ್ನು ಎಷ್ಟು ಸ್ಥಿರವಾಗಿ ಹಿಡಿದಿರಿ ಮತ್ತು ಎಷ್ಟು ಹಾಡಿದಿರಿ." },
+    "q1": { en: "Kannada karaoke", kn: "ಕನ್ನಡ ಕರೋಕೆ" }, "q2": { en: "Hindi old songs karaoke", kn: "ಹಳೆಯ ಹಿಂದಿ ಹಾಡು ಕರೋಕೆ" },
+    "q3": { en: "Kishore Kumar karaoke", kn: "ಕಿಶೋರ್ ಕುಮಾರ್ ಕರೋಕೆ" }, "q4": { en: "SPB karaoke", kn: "SPB ಕರೋಕೆ" },
+    "q5": { en: "Rafi karaoke", kn: "ರಫಿ ಕರೋಕೆ" }, "q6": { en: "Bollywood duet karaoke", kn: "ಬಾಲಿವುಡ್ ಜೋಡಿ ಕರೋಕೆ" }
   };
   var BY_EN = {}; Object.keys(I18N).forEach(function (k) { BY_EN[I18N[k].en] = k; });
   var LANG = "";
@@ -811,7 +858,7 @@
   BG_LIST.forEach(function (o) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "x-btn" + (o[0] === "none" ? " is-on" : ""); tx(b, o[1]); b.dataset.bg = o[0];
-    b.addEventListener("click", function () { pickBg(o[0]); });
+    b.addEventListener("click", function () { pickBg(o[0]); if (o[0] === "none") toast("Stage background off: your camera shows as it is."); });
     bgBox.appendChild(b);
   });
   function pickBg(k) {
@@ -1043,7 +1090,8 @@
   }
   function outroOn(time) {
     if (S.ending) return true;
-    var d = D.on && D.usePartner ? pv.duration : S.hasSong ? song.duration : 0;
+    var yd = 0; try { yd = ytActive() && Y.player && Y.player.getDuration ? Y.player.getDuration() : 0; } catch (e) {}
+    var d = D.on && D.usePartner ? pv.duration : ytActive() ? yd : S.hasSong ? song.duration : 0;
     return !!(d && isFinite(d) && time > d - 2);
   }
   function drawOutro(now, time) {
@@ -1144,6 +1192,95 @@
     if (ms > 0) D.timer = setTimeout(play, ms); else play();
   }
 
+  // ---------- YouTube karaoke source ----------
+  var Y = { on: false, id: "", player: null, frame: null, title: "", fileTitle: "", tab: null };
+  var isMobile = isIOS || /Android|Mobi|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  function ytActive() { return Y.on && !(D.on && D.usePartner); }
+  function ytTime() { try { return Y.player && Y.player.getCurrentTime ? Y.player.getCurrentTime() || 0 : 0; } catch (e) { return 0; } }
+  function ytId(s) {
+    s = (s || "").trim();
+    if (/^[\w-]{11}$/.test(s)) return s;
+    var m = s.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : "";
+  }
+  function ytSearch(q) {
+    q = (q || "").trim().replace(/\s*karaoke\s*$/i, "");
+    window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(q).replace(/%20/g, "+") + "+karaoke+with+lyrics", "_blank", "noopener");
+  }
+  function setSrc(mode) {
+    if (S.recording || S.counting) return toast("Stop the recording first.");
+    Y.on = mode === "yt";
+    document.querySelectorAll("[data-src]").forEach(function (b) { b.classList.toggle("is-on", b.dataset.src === mode); b.setAttribute("aria-pressed", String(b.dataset.src === mode)); });
+    $("ytSrc").hidden = !Y.on; $("fileSrc").hidden = Y.on; $("ytBox").hidden = !Y.on || !Y.id;
+    if (Y.on) { try { song.pause(); } catch (e) {} Y.fileTitle = S.songTitle; if (Y.title) S.songTitle = Y.title; }
+    else { try { if (Y.player && Y.player.pauseVideo) Y.player.pauseVideo(); } catch (e) {} S.songTitle = Y.fileTitle; }
+  }
+  document.querySelectorAll("[data-src]").forEach(function (b) { b.addEventListener("click", function () { setSrc(b.dataset.src); }); });
+  ["q1", "q2", "q3", "q4", "q5", "q6"].forEach(function (k) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "x-btn"; b.dataset.i18n = k; b.textContent = I18N[k][LANG];
+    b.addEventListener("click", function () { $("ytQuery").value = I18N[k].en; ytSearch(I18N[k].en); });
+    $("ytChips").appendChild(b);
+  });
+  $("ytFind").addEventListener("click", function () { ytSearch($("ytQuery").value || "Kannada"); });
+  $("ytQuery").addEventListener("keydown", function (e) { if (e.key === "Enter") ytSearch(this.value || "Kannada"); });
+  $("ytLoad").addEventListener("click", function () { loadYT($("ytLink").value); });
+  $("ytLink").addEventListener("keydown", function (e) { if (e.key === "Enter") loadYT(this.value); });
+  $("ytLink").addEventListener("paste", function () { var el = this; setTimeout(function () { if (ytId(el.value)) loadYT(el.value); }, 0); });
+  function ytError() { $("ytErr").hidden = false; $("ytOpen").href = "https://www.youtube.com/watch?v=" + Y.id; }
+  function ytFallback() {
+    Y.player = null; Y.frame = document.createElement("iframe");
+    Y.frame.src = "https://www.youtube-nocookie.com/embed/" + Y.id + "?playsinline=1&rel=0";
+    Y.frame.allow = "autoplay; encrypted-media; picture-in-picture"; Y.frame.title = "YouTube karaoke";
+    $("ytHost").innerHTML = ""; $("ytHost").appendChild(Y.frame);
+    toast("Simple player: press play on the video when the countdown ends.");
+  }
+  function loadYT(raw, tries) {
+    var id = ytId(raw);
+    if (!id) return toast("That doesn't look like a YouTube link.");
+    Y.id = id; $("ytErr").hidden = true; $("ytBox").hidden = false; tx($("ytName"), "▶ {t}", { t: id });
+    try {
+      if (Y.player && Y.player.cueVideoById) return Y.player.cueVideoById(id);
+      if (!(window.YT && YT.Player)) {
+        if ((tries || 0) < 15) return void setTimeout(function () { loadYT(raw, (tries || 0) + 1); }, 200);
+        throw new Error("no api");
+      }
+      $("ytHost").innerHTML = '<div id="ytPlayer"></div>';
+      Y.player = new YT.Player("ytPlayer", {
+        videoId: id, width: "100%", height: "100%",
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
+        events: { onError: ytError, onStateChange: ytState }
+      });
+    } catch (e) { ytFallback(); }
+  }
+  function ytState(e) {
+    try { var d = Y.player.getVideoData(); if (d && d.title) { Y.title = d.title; S.songTitle = d.title; tx($("ytName"), "▶ {t}", { t: d.title }); } } catch (x) {}
+    S.playing = e.data === 1;
+    if (!S.recording || !ytActive() || !S.recorder) return;
+    if (e.data === 0) stopRecording();
+    else if (e.data === 2 && S.recorder.state === "recording") S.recorder.pause();
+    else if (e.data === 1 && S.recorder.state === "paused") S.recorder.resume();
+  }
+  function ytPlay() {
+    if (Y.player && Y.player.playVideo) { try { Y.player.seekTo(0, true); Y.player.playVideo(); } catch (e) {} }
+    else if (Y.frame) Y.frame.src = "https://www.youtube-nocookie.com/embed/" + Y.id + "?playsinline=1&rel=0&autoplay=1";
+  }
+  function ytPause() { try { if (Y.player && Y.player.pauseVideo) Y.player.pauseVideo(); } catch (e) {} }
+  if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && !isMobile) $("ytCap").hidden = false;
+  $("ytCap").addEventListener("click", async function () {
+    if (!ensureCtx()) return;
+    try {
+      var st = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, preferCurrentTab: true });
+      st.getVideoTracks().forEach(function (t) { t.stop(); });
+      var au = st.getAudioTracks();
+      if (!au.length) return toast("No tab audio was shared. Tick 'Share tab audio' and try again.");
+      if (Y.tab) try { Y.tab.disconnect(); } catch (e) {}
+      Y.tab = S.ctx.createMediaStreamSource(new MediaStream([au[0]])); Y.tab.connect(A.dest);
+      au[0].addEventListener("ended", function () { try { Y.tab.disconnect(); } catch (e) {} Y.tab = null; $("ytVia").dataset.i18n = "ytVia"; applyLang(); });
+      $("ytVia").dataset.i18n = "ytViaTab"; applyLang(); $("ytCap").classList.add("is-on");
+      toast("YouTube audio is being captured. It will be recorded clean.");
+    } catch (e) { if (!e || e.name !== "NotAllowedError") toast("No tab audio was shared. Tick 'Share tab audio' and try again."); }
+  });
+
   // ---------- Pitch scoring & coach ----------
   var pbuf = new Float32Array(2048), pdiff = new Float32Array(1025), P = null, lane = [], flash = null;
   function detectPitch(an) { // YIN-style; returns a MIDI note number or null
@@ -1165,9 +1302,13 @@
     return f >= 80 && f <= 1000 ? 69 + 12 * Math.log2(f / 440) : null;
   }
   function fold(s, m) { var x = s - m; return x - 12 * Math.round(x / 12); } // pitch class, within ±6 semitones
-  function blank() { return { n: 0, sv: 0, sHit: 0, mv: 0, both: 0, hit: 0 }; }
-  function resetScore() { P = blank(); P.cents = 0; P.cn = 0; P.lines = {}; P.gap = 0; P.gaps = []; P.c = 0; lane = []; flash = null; }
+  function blank() { return { n: 0, sv: 0, sHit: 0, mv: 0, both: 0, hit: 0, sp: 0, st: 0 }; }
+  function resetScore() { P = blank(); P.cents = 0; P.cn = 0; P.lines = {}; P.gap = 0; P.gaps = []; P.c = 0; P.prev = null; lane = []; flash = null; }
   function scoreOf(o) {
+    if (ytActive()) { // practice score: pitch stability + voiced coverage, from the mic alone
+      var stab = o.sp ? o.st / o.sp : 0, vc = o.n ? o.sv / o.n : 0;
+      return { acc: Math.round(stab * 100), cov: Math.round(vc * 100), score: Math.round(50 * stab + 50 * Math.min(1, vc * 1.4)), practice: true };
+    }
     var acc = o.mv ? (o.both ? o.hit / o.both : 0) : (o.sv ? o.sHit / o.sv : 0);
     var cov = o.mv ? o.both / o.mv : (o.n ? o.sv / o.n : 0);
     return { acc: Math.round(acc * 100), cov: Math.round(cov * 100), score: Math.round(65 * acc + 35 * cov) };
@@ -1176,12 +1317,13 @@
     var active = S.recording || S.playing || (D.usePartner && !pv.paused);
     if (!S.ctx || !A.micPitch || !active) { if (P) P.live = false; return; }
     if (!P || !P.live) { resetScore(); P.live = true; }
-    var s = A.micSrc ? detectPitch(A.micPitch) : null, m = detectPitch(A.musPitch), now = performance.now();
-    var d = s != null && m != null ? fold(s, m) : null;
+    var yt = ytActive(), s = A.micSrc ? detectPitch(A.micPitch) : null, m = yt ? null : detectPitch(A.musPitch), now = performance.now();
+    var d = s != null && m != null ? fold(s, m) : null, prev = P.prev; P.prev = s;
     var time = (D.on && D.usePartner ? pv.currentTime : song.currentTime) || 0;
-    var L = S.lines.length && !S.syncing ? currentLyric(time) : null, li = L && L.cur ? S.lines.indexOf(L.cur) : -1;
+    var L = S.lines.length && !S.syncing && !yt ? currentLyric(time) : null, li = L && L.cur ? S.lines.indexOf(L.cur) : -1;
     function add(o) {
       o.n++;
+      if (s != null && prev != null) { o.sp++; if (Math.abs(s - prev) < 0.5) o.st++; }
       if (s != null) { o.sv++; if (Math.abs(s - Math.round(s)) < 0.3) o.sHit++; }
       if (m != null) { o.mv++; if (s != null) { o.both++; if (Math.abs(d) <= 1.5) o.hit++; } }
     }
@@ -1245,6 +1387,7 @@
     }
     if (r.acc >= 80) praise.push([I18N.tAcc.en, { n: r.acc }]);
     if (r.cov >= 85 && P.mv) praise.push([I18N.tCov.en, { n: r.cov }]);
+    if (r.practice) { r.tips = [[I18N.tYt.en]].concat(issues.filter(function (t) { return t[0] !== I18N.tGap.en && t[0] !== I18N.tGaps.en; })).slice(0, 2).concat([[I18N.tAgain.en]]); return r; }
     if (!P.mv) issues.push([I18N.tNoMel.en]);
     else if (r.acc < 60) issues.push([I18N.tHum.en]);
     r.tips = issues.slice(0, praise.length ? 2 : 3).concat(praise).slice(0, 3);
@@ -1255,8 +1398,8 @@
     var box = $("scoreBox"); box.hidden = !r; box.innerHTML = ""; if (!r) return;
     var big = document.createElement("div"); big.className = "x-score__big"; big.textContent = "♪ " + r.score;
     var side = document.createElement("div"), gr = document.createElement("div"), st = document.createElement("div");
-    gr.className = "x-score__grade"; gr.textContent = L("Grade {g}", { g: r.grade });
-    st.className = "x-muted"; st.textContent = L("Pitch accuracy {a}% · Coverage {c}%", { a: r.acc, c: r.cov });
+    gr.className = "x-score__grade"; gr.textContent = (r.practice ? L("Practice score") + " · " : "") + L("Grade {g}", { g: r.grade });
+    st.className = "x-muted"; st.textContent = L(r.practice ? "Pitch stability {a}% · Voice coverage {c}%" : "Pitch accuracy {a}% · Coverage {c}%", { a: r.acc, c: r.cov });
     side.append(gr, st);
     var ul = document.createElement("ul");
     r.tips.forEach(function (t) { var li = document.createElement("li"); li.textContent = L(t[0], t[1]); ul.appendChild(li); });
@@ -1265,7 +1408,7 @@
 
   function drawFrame(now) {
     try {
-      var time = (D.on && D.usePartner ? pv.currentTime : song.currentTime) || 0;
+      var time = (D.on && D.usePartner ? pv.currentTime : ytActive() ? ytTime() : song.currentTime) || 0;
       var useCam = !$("audioOnly").checked && S.camStream;
       if (D.on) drawDuet(now, useCam);
       else if (!useCam || !stageCam(now, 0, 0, W, H)) drawBackground(now);
@@ -1274,7 +1417,7 @@
       g.fillStyle = fade; g.fillRect(0, 900, W, H - 900);
       var tc = $("titleCard").checked;
       if (!tc) drawLowerThird(time);
-      drawLyrics(time);
+      if (!ytActive()) drawLyrics(time); // in YouTube mode the lyrics are in the video itself
       drawLane(now);
       if (tc && S.recording) { drawTitleCard((now - S.recStart) / 1000); if (outroOn(time)) drawOutro(now, time); }
       if (logo.complete && logo.naturalWidth) { g.globalAlpha = 0.8; g.drawImage(logo, W - 112, 28, 84, 84); g.globalAlpha = 1; }
@@ -1311,8 +1454,10 @@
     var micOk = await getMic();
     if (!micOk) toast("Recording without your voice. Enable the mic to sing along.");
     if (!$("audioOnly").checked) await getCamera();
-    if (!S.hasSong && !(D.on && D.usePartner)) toast("No song loaded: recording a cappella.");
+    if (ytActive() && !Y.id) toast("Load a YouTube karaoke video first.");
+    else if (!S.hasSong && !(D.on && D.usePartner) && !ytActive()) toast("No song loaded: recording a cappella.");
     try { clearTimeout(D.timer); pv.pause(); pv.currentTime = 0; } catch (e) {}
+    if (ytActive()) { ytPause(); try { if (Y.player && Y.player.seekTo) Y.player.seekTo(0, true); } catch (e) {} }
     S.counting = true; $("recBtn").disabled = true; $("resultCard").hidden = true;
     try { song.pause(); song.currentTime = 0; } catch (e) {}
     for (var n = 3; n > 0; n--) { $("countdown").textContent = n; await sleep(1000); }
@@ -1333,6 +1478,7 @@
       S.recording = true; S.recStart = performance.now();
       $("recbar").classList.add("is-on"); $("stopBtn").disabled = false; $("stopBtn").classList.add("x-rec");
       if (D.on && D.usePartner) startPartner();
+      else if (ytActive()) { if (Y.id) ytPlay(); }
       else if (S.hasSong) { var p = song.play(); if (p) p.catch(function () { toast("The song couldn't start. Recording your voice only."); }); }
     } catch (e) {
       $("recBtn").disabled = false;
@@ -1341,7 +1487,7 @@
   }
   function stopRecording(force) {
     if (!S.recording) return;
-    var time = (D.on && D.usePartner ? pv.currentTime : song.currentTime) || 0;
+    var time = (D.on && D.usePartner ? pv.currentTime : ytActive() ? ytTime() : song.currentTime) || 0;
     if (force !== true && $("titleCard").checked && !outroOn(time)) { // play the 2 s outro, then stop
       S.ending = performance.now(); $("stopBtn").disabled = true;
       setTimeout(function () { stopRecording(true); }, 2000);
@@ -1353,6 +1499,7 @@
     try { S.lastScore = summarize(); } catch (e) { S.lastScore = null; }
     try { S.recorder.stop(); } catch (e) { toast("Couldn't stop cleanly; saving what we have."); finishRecording(); }
     try { song.pause(); clearTimeout(D.timer); pv.pause(); } catch (e) {}
+    if (ytActive()) ytPause();
     $("recbar").classList.remove("is-on"); $("stopBtn").disabled = true; $("stopBtn").classList.remove("x-rec"); $("recBtn").disabled = false;
   }
   function finishRecording() {
