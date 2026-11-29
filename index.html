@@ -125,6 +125,22 @@
       .x-lines .x-btn small { font-family: "Geist Mono", monospace; font-size: 12px; opacity: 0.7; min-width: 40px; }
       /* Language switch */
       .x-lang { display: flex; align-items: center; gap: 2px; }
+      .x-pbtn { margin-left: auto; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #F7A21B; background: linear-gradient(135deg,#E0287A,#F7A21B); padding: 0; overflow: hidden; display: grid; place-items: center; font-size: 20px; cursor: pointer; flex: none; }
+      .x-pbtn img { width: 100%; height: 100%; object-fit: cover; }
+      .x-sheet { position: fixed; inset: 0; z-index: 60; background: rgba(10,4,12,.72); display: grid; place-items: end center; }
+      .x-sheet[hidden] { display: none; }
+      .x-sheet-in { width: min(520px, 100%); max-height: 92vh; overflow: auto; background: #1d0e20; border: 1px solid rgba(255,255,255,.12); border-radius: 22px 22px 0 0; padding: 18px; display: grid; gap: 12px; }
+      @media (min-width: 700px) { .x-sheet { place-items: center; } .x-sheet-in { border-radius: 22px; } }
+      .x-pf-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
+      .x-pf { background: none; border: 0; color: inherit; display: grid; justify-items: center; gap: 6px; cursor: pointer; font: inherit; }
+      .x-pf img { width: 76px; height: 76px; border-radius: 50%; border: 3px solid transparent; }
+      .x-pf.is-on img { border-color: #F7A21B; box-shadow: 0 0 0 3px rgba(224,40,122,.5); }
+      .x-pf span { font-size: 13px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-pf-prev { display: grid; place-items: center; } .x-pf-prev canvas { width: 112px; height: 112px; border-radius: 50%; }
+      .x-pf-toons { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+      .x-toon { font-size: 26px; aspect-ratio: 1; border-radius: 12px; border: 2px solid transparent; background: rgba(255,255,255,.06); cursor: pointer; padding: 0; }
+      .x-toon.is-on { border-color: #F7A21B; background: rgba(247,162,27,.18); }
+      .x-rec-by { display: inline-flex; align-items: center; gap: 6px; } .x-rec-by img { width: 22px; height: 22px; border-radius: 50%; }
       .x-lang i { font-style: normal; color: var(--x-dim); }
       .x-lang button { min-height: var(--tap, 44px); min-width: var(--tap, 44px); padding: 0 8px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--x-dim); font: var(--type-label); cursor: pointer; }
       .x-lang button[data-lang="kn"] { font-family: var(--x-kn); }
@@ -173,6 +189,7 @@
     <div class="page" id="top">
       <main class="main x-app">
         <div class="x-top"><img id="logoImg" src="logo.png" alt="SurSangam logo" /><b>SurSangam</b><span>ಸ್ವರಗಳ ಸಂಗಮ</span>
+          <button type="button" class="x-pbtn" id="profBtn" aria-label="Profile"><span id="profAv">👤</span></button>
           <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><i aria-hidden="true">|</i><button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button></div></div>
 
         <!-- HOME -->
@@ -460,6 +477,26 @@
       <button data-go="anta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/></svg><span data-i18n="akTab">Antakshari</span></button>
     </nav>
     <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="x-sheet" id="profSheet" hidden role="dialog" aria-modal="true" aria-labelledby="pfTitle">
+      <div class="x-sheet-in">
+        <div class="x-row"><h2 class="x-grow" id="pfTitle" data-i18n="pfWho">Who's singing?</h2><button class="x-btn" type="button" id="pfClose" aria-label="Close">✕</button></div>
+        <div id="pfList" class="x-pf-list"></div>
+        <div id="pfPin" hidden><p data-i18n="pfPinAsk">Enter your 4-digit PIN</p><div class="x-row"><input class="x-input x-grow" id="pfPinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" /><button class="x-big" type="button" id="pfPinGo" data-i18n="pfLogin">Log in</button></div></div>
+        <div id="pfForm" hidden>
+          <h3 id="pfFormT" data-i18n="pfNew">Create your profile</h3>
+          <div class="x-pf-prev"><canvas id="pfPrev" width="256" height="256"></canvas></div>
+          <input class="x-input" id="pfName" maxlength="30" placeholder="Your name" data-i18n-ph="pfNamePh" />
+          <div class="x-row"><label class="x-btn x-file x-grow"><span data-i18n="pfPhoto">📷 Add my photo</span><input type="file" id="pfPhotoIn" accept="image/*" capture="user" /></label></div>
+          <p class="x-muted" data-i18n="pfToon">Or pick a toon avatar</p>
+          <div class="x-pf-toons" id="pfToons"><button type="button" class="x-toon" data-t="🧑‍🎤">🧑‍🎤</button><button type="button" class="x-toon" data-t="👩‍🎤">👩‍🎤</button><button type="button" class="x-toon" data-t="👨‍🎤">👨‍🎤</button><button type="button" class="x-toon" data-t="🦁">🦁</button><button type="button" class="x-toon" data-t="🐯">🐯</button><button type="button" class="x-toon" data-t="🦚">🦚</button><button type="button" class="x-toon" data-t="🐘">🐘</button><button type="button" class="x-toon" data-t="🐒">🐒</button><button type="button" class="x-toon" data-t="🦜">🦜</button><button type="button" class="x-toon" data-t="🐼">🐼</button><button type="button" class="x-toon" data-t="🦊">🦊</button><button type="button" class="x-toon" data-t="🐱">🐱</button><button type="button" class="x-toon" data-t="🐶">🐶</button><button type="button" class="x-toon" data-t="🐰">🐰</button><button type="button" class="x-toon" data-t="🦄">🦄</button><button type="button" class="x-toon" data-t="🐨">🐨</button><button type="button" class="x-toon" data-t="🌸">🌸</button><button type="button" class="x-toon" data-t="⭐">⭐</button><button type="button" class="x-toon" data-t="🎸">🎸</button><button type="button" class="x-toon" data-t="🪕">🪕</button><button type="button" class="x-toon" data-t="🥁">🥁</button><button type="button" class="x-toon" data-t="🎻">🎻</button><button type="button" class="x-toon" data-t="👑">👑</button><button type="button" class="x-toon" data-t="🌞">🌞</button></div>
+          <input class="x-input" id="pfPinNew" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="PIN (optional, 4 digits)" data-i18n-ph="pfPinPh" />
+          <div class="x-row"><button class="x-big x-grow" type="button" id="pfSave" data-i18n="pfSave">✓ Save profile</button><button class="x-btn" type="button" id="pfDel" hidden data-i18n="pfDel">🗑 Delete</button></div>
+        </div>
+        <div class="x-row" id="pfActs"><button class="x-btn x-grow" type="button" id="pfAdd" data-i18n="pfAdd">＋ New profile</button><button class="x-btn x-grow" type="button" id="pfEdit" hidden data-i18n="pfEdit">✎ Edit my profile</button><button class="x-btn" type="button" id="pfOut" hidden data-i18n="pfOut">Log out</button></div>
+        <button class="x-btn" type="button" id="pfShare" data-i18n="pfShare">↗ Invite family &amp; friends to SurSangam</button>
+        <p class="x-muted" data-i18n="pfNote">Profiles are saved on this device only, so the whole family can share one phone.</p>
+      </div>
+    </div>
     <video id="songEl" playsinline hidden></video>
     <video id="camEl" playsinline muted hidden></video>
     <video id="partnerEl" playsinline hidden></video>
@@ -635,6 +672,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     pWarm: { en: "Warm", kn: "ಬೆಚ್ಚಗೆ" }, pBright: { en: "Bright", kn: "ಪ್ರಖರ" }, pOldFilm: { en: "Old Film", kn: "ಹಳೆಯ ಸಿನಿಮಾ" },
     edClean: { en: "Clean up", kn: "ಸ್ವಚ್ಛಗೊಳಿಸಿ" }, edHiss: { en: "Remove hiss/hum", kn: "ಸೀಳು/ಗುಂಯ್ ಶಬ್ದ ತೆಗೆದುಹಾಕಿ" }, edPolish: { en: "Polish", kn: "ಹೊಳಪು" },
     edTune: { en: "Auto-tune", kn: "ಆಟೋ-ಟ್ಯೂನ್" }, edTuneAmt: { en: "Strength", kn: "ತೀವ್ರತೆ" }, scChr: { en: "Any song (all notes)", kn: "ಯಾವುದೇ ಹಾಡು (ಎಲ್ಲಾ ಸ್ವರ)" }, scMaj: { en: "Major key", kn: "ಮೇಜರ್ ಕೀ" }, scMin: { en: "Minor key", kn: "ಮೈನರ್ ಕೀ" }, edTuneHint: { en: "Gently pulls off-key notes onto the right note. 20–40 sounds natural, 100 gives the robotic pop effect.", kn: "ತಪ್ಪಿದ ಸ್ವರಗಳನ್ನು ಸರಿಯಾದ ಸ್ವರಕ್ಕೆ ನಿಧಾನವಾಗಿ ಎಳೆಯುತ್ತದೆ. 20–40 ಸಹಜ, 100 ರೋಬೋಟಿಕ್ ಪಾಪ್ ಪರಿಣಾಮ." }, edVoice: { en: "Voice character", kn: "ಧ್ವನಿಯ ಸ್ವಭಾವ" }, edDbl: { en: "Doubler (fuller voice)", kn: "ಡಬ್ಲರ್ (ಪೂರ್ಣ ಧ್ವನಿ)" }, edEss: { en: "De-esser (soften S sounds)", kn: "ಡಿ-ಎಸ್ಸರ್ (ಸ್ ಶಬ್ದ ಮೃದು)" }, hOff: { en: "No harmony", kn: "ಹಾರ್ಮನಿ ಇಲ್ಲ" }, h3: { en: "+ 3rd", kn: "+ 3ನೇ" }, h5: { en: "+ 5th", kn: "+ 5ನೇ" }, h35: { en: "3rd + 5th", kn: "3ನೇ + 5ನೇ" }, h8: { en: "Octave below", kn: "ಕೆಳ ಅಷ್ಟಕ" }, edAuto: { en: "✨ Auto mix (balance voice & music)", kn: "✨ ಆಟೋ ಮಿಕ್ಸ್ (ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತ ಸಮತೋಲನ)" }, edLoud: { en: "Streaming loudness (−14 LUFS, like YouTube/Spotify)", kn: "ಸ್ಟ್ರೀಮಿಂಗ್ ಧ್ವನಿಮಟ್ಟ (−14 LUFS, YouTube/Spotify ಹಾಗೆ)" }, vqHD: { en: "Full HD 1080p video", kn: "ಫುಲ್ HD 1080p ವಿಡಿಯೋ" }, autoMixed: { en: "Auto mix set: voice sits clearly above the music.", kn: "ಆಟೋ ಮಿಕ್ಸ್: ಧ್ವನಿ ಸಂಗೀತದ ಮೇಲೆ ಸ್ಪಷ್ಟವಾಗಿದೆ." },
+    pfWho: { en: "Who's singing?", kn: "ಯಾರು ಹಾಡುತ್ತಿದ್ದಾರೆ?" }, pfPinAsk: { en: "Enter your 4-digit PIN", kn: "ನಿಮ್ಮ 4-ಅಂಕಿ PIN ನಮೂದಿಸಿ" }, pfLogin: { en: "Log in", kn: "ಲಾಗಿನ್" }, pfNew: { en: "Create your profile", kn: "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ರಚಿಸಿ" }, pfNamePh: { en: "Your name", kn: "ನಿಮ್ಮ ಹೆಸರು" }, pfPhoto: { en: "📷 Add my photo", kn: "📷 ನನ್ನ ಫೋಟೋ ಸೇರಿಸಿ" }, pfToon: { en: "Or pick a toon avatar", kn: "ಅಥವಾ ಕಾರ್ಟೂನ್ ಅವತಾರ ಆರಿಸಿ" }, pfPinPh: { en: "PIN (optional, 4 digits)", kn: "PIN (ಐಚ್ಛಿಕ, 4 ಅಂಕಿ)" }, pfSave: { en: "✓ Save profile", kn: "✓ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ" }, pfDel: { en: "🗑 Delete", kn: "🗑 ಅಳಿಸಿ" }, pfAdd: { en: "＋ New profile", kn: "＋ ಹೊಸ ಪ್ರೊಫೈಲ್" }, pfEdit: { en: "✎ Edit my profile", kn: "✎ ನನ್ನ ಪ್ರೊಫೈಲ್ ಬದಲಿಸಿ" }, pfOut: { en: "Log out", kn: "ಲಾಗ್ ಔಟ್" }, pfShare: { en: "↗ Invite family & friends to SurSangam", kn: "↗ ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರನ್ನು SurSangam ಗೆ ಆಹ್ವಾನಿಸಿ" }, pfNote: { en: "Profiles are saved on this device only, so the whole family can share one phone.", kn: "ಪ್ರೊಫೈಲ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ, ಇಡೀ ಕುಟುಂಬ ಒಂದೇ ಫೋನ್ ಬಳಸಬಹುದು." }, pfHi: { en: "Welcome, {n}! 🎤", kn: "ಸ್ವಾಗತ, {n}! 🎤" }, pfBye: { en: "Logged out.", kn: "ಲಾಗ್ ಔಟ್ ಆಗಿದೆ." }, pfWrong: { en: "Wrong PIN. Try again.", kn: "ತಪ್ಪು PIN. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ." }, pfNeedName: { en: "Add your name first.", kn: "ಮೊದಲು ನಿಮ್ಮ ಹೆಸರು ಸೇರಿಸಿ." }, pfPin4: { en: "The PIN must be 4 digits.", kn: "PIN 4 ಅಂಕಿಗಳಾಗಿರಬೇಕು." }, pfDelQ: { en: "Delete this profile?", kn: "ಈ ಪ್ರೊಫೈಲ್ ಅಳಿಸಬೇಕೇ?" }, pfCopied: { en: "Link copied. Paste it in WhatsApp to invite.", kn: "ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ. ಆಹ್ವಾನಿಸಲು WhatsApp ನಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ." }, pfInvite: { en: "Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in Kannada and more:", kn: "SurSangam ನಲ್ಲಿ ನನ್ನೊಂದಿಗೆ ಹಾಡಿ 🎤 ಕರಾಒಕೆ, ಡ್ಯುಯೆಟ್ ಮತ್ತು ಅಂತ್ಯಾಕ್ಷರಿ:" },
     edSpace: { en: "Echo & reverb", kn: "ಪ್ರತಿಧ್ವನಿ ಮತ್ತು ರಿವರ್ಬ್" }, edMix: { en: "Mix", kn: "ಮಿಶ್ರಣ" }, edVoxVol: { en: "Voice volume", kn: "ಧ್ವನಿಯ ವಾಲ್ಯೂಮ್" },
     edApply: { en: "✓ Apply & save new take", kn: "✓ ಅನ್ವಯಿಸಿ, ಹೊಸ ಟೇಕ್ ಉಳಿಸಿ" }, edApplying: { en: "Applying… keep this tab open", kn: "ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ… ಈ ಟ್ಯಾಬ್ ತೆರೆದಿಡಿ" },
     m42: { en: "Edited take saved. Tap Save to download.", kn: "ತಿದ್ದಿದ ಟೇಕ್ ಉಳಿಯಿತು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಉಳಿಸಿ ಒತ್ತಿ." },
@@ -1389,6 +1427,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     g.textAlign = "left"; g.textBaseline = "alphabetic";
     g.fillStyle = "#fff"; g.font = "700 40px " + FONT; g.fillText(S.songTitle.slice(0, 26), 72, 872);
     g.fillStyle = "#F7A21B"; g.font = "500 30px " + FONT; g.fillText("🎤 " + ($("singer").value.trim() || L("SurSangam singer")).slice(0, 30), 72, 916);
+    if (PF.img) avatarAt(560, 880, 46);
     g.restore();
   }
   // ---------- Title card (first 3 s) and outro (last 2 s), drawn so they're recorded ----------
@@ -1409,7 +1448,9 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     if (S.songTitle) lines.push([S.songTitle.slice(0, 26), "700 52px ", "#fff"]);
     lines.push(["🎤 " + ($("singer").value.trim() || L("SurSangam singer")).slice(0, 30), "500 36px ", "#F7A21B"]);
     card(a, lines, 500 - Math.max(0, 0.6 - rt) * 80);
+    if (PF.img) { g.save(); g.globalAlpha = a; avatarAt(W / 2, 330 - Math.max(0, 0.6 - rt) * 80, 70); g.restore(); }
   }
+  function avatarAt(x, y, r) { g.save(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.closePath(); g.fillStyle = "#F7A21B"; g.fill(); g.beginPath(); g.arc(x, y, r - 5, 0, Math.PI * 2); g.clip(); g.drawImage(PF.img, x - r + 5, y - r + 5, 2 * r - 10, 2 * r - 10); g.restore(); }
   function outroOn(time) {
     if (S.ending) return true;
     var yd = 0; try { yd = ytActive() && Y.player && Y.player.getDuration ? Y.player.getDuration() : 0; } catch (e) {}
@@ -1862,7 +1903,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
         id: Date.now(), blob: blob, url: URL.createObjectURL(blob), ext: ext, type: type,
         duet: D.on, name: (D.on ? "SurSangam_Duet_" : "SurSangam_") + slug(D.usePartner ? S.songTitle || D.title : S.songTitle) + "." + ext,
         title: (D.usePartner ? S.songTitle || D.title : S.songTitle) || "A cappella",
-        secs: (performance.now() - S.recStart) / 1000, at: new Date(), score: S.lastScore
+        secs: (performance.now() - S.recStart) / 1000, at: new Date(), score: S.lastScore, by: PF.cur ? { name: PF.cur.name, av: PF.cur.av } : null
       };
       take.dur = take.secs; edAttach(take);
       S.takes.unshift(take); S.lastTake = take;
@@ -2125,6 +2166,84 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   });
 
   // ---------- Recordings list ----------
+  // ---------- Profiles (saved on this device) ----------
+  var PF = { list: [], cur: null, img: null, edit: null, av: null, pending: null };
+  try { PF.list = JSON.parse(localStorage.getItem("ss-profiles") || "[]"); } catch (e) { PF.list = []; }
+  function pfSaveAll() { try { localStorage.setItem("ss-profiles", JSON.stringify(PF.list)); } catch (e) { toast("Couldn't save: storage is full."); } }
+  async function pfHash(pin) { try { var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("ss|" + pin)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); } catch (e) { return "p" + pin; } }
+  function pfToon(t) { var c = document.createElement("canvas"); c.width = c.height = 256; var x = c.getContext("2d"), gr = x.createLinearGradient(0, 0, 256, 256);
+    gr.addColorStop(0, "#E0287A"); gr.addColorStop(1, "#F7A21B"); x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+    x.font = "150px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, 128, 140); return c.toDataURL("image/png"); }
+  function pfPreview(url) { var c = $("pfPrev"), x = c.getContext("2d"); x.clearRect(0, 0, 256, 256); if (!url) return; var im = new Image(); im.onload = function () { x.drawImage(im, 0, 0, 256, 256); }; im.src = url; }
+  function pfSetCur(p) {
+    PF.cur = p || null; try { localStorage.setItem("ss-active", p ? p.id : ""); } catch (e) {}
+    var av = $("profAv"); av.innerHTML = "";
+    if (p) { var im = new Image(); im.src = p.av; im.alt = p.name; av.appendChild(im); PF.img = new Image(); PF.img.src = p.av; $("singer").value = p.name; }
+    else { av.textContent = "👤"; PF.img = null; }
+    $("pfEdit").hidden = $("pfOut").hidden = !p;
+  }
+  function pfRender() {
+    var box = $("pfList"); box.innerHTML = "";
+    PF.list.forEach(function (p) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "x-pf" + (PF.cur && PF.cur.id === p.id ? " is-on" : "");
+      var im = document.createElement("img"); im.src = p.av; im.alt = ""; var sp = document.createElement("span"); sp.textContent = (p.pin ? "🔒 " : "") + p.name;
+      b.appendChild(im); b.appendChild(sp); b.addEventListener("click", function () { pfLogin(p); }); box.appendChild(b);
+    });
+    $("pfPin").hidden = true; $("pfForm").hidden = true; $("pfActs").hidden = false; $("pfList").hidden = false;
+  }
+  function pfOpen() { $("profSheet").hidden = false; pfRender(); if (!PF.list.length) pfForm(null); }
+  function pfClose() { $("profSheet").hidden = true; }
+  function pfLogin(p) {
+    if (!p.pin) { pfSetCur(p); pfClose(); return toast(L("Welcome, {n}! 🎤", { n: p.name })); }
+    PF.pending = p; $("pfPin").hidden = false; $("pfPinIn").value = ""; $("pfPinIn").focus();
+  }
+  $("pfPinGo").addEventListener("click", async function () {
+    var p = PF.pending; if (!p) return;
+    if ((await pfHash($("pfPinIn").value)) !== p.pin) return toast(L("Wrong PIN. Try again."));
+    pfSetCur(p); pfClose(); toast(L("Welcome, {n}! 🎤", { n: p.name }));
+  });
+  $("pfPinIn").addEventListener("keydown", function (e) { if (e.key === "Enter") $("pfPinGo").click(); });
+  function pfForm(p) {
+    PF.edit = p; PF.av = p ? p.av : pfToon("🧑‍🎤");
+    $("pfList").hidden = true; $("pfPin").hidden = true; $("pfActs").hidden = true; $("pfForm").hidden = false;
+    tx($("pfFormT"), p ? "✎ Edit my profile" : "Create your profile");
+    $("pfName").value = p ? p.name : ""; $("pfPinNew").value = ""; $("pfDel").hidden = !p;
+    document.querySelectorAll(".x-toon").forEach(function (b) { b.classList.toggle("is-on", !p && b.dataset.t === "🧑‍🎤"); });
+    pfPreview(PF.av);
+  }
+  document.querySelectorAll(".x-toon").forEach(function (b) { b.addEventListener("click", function () {
+    PF.av = pfToon(b.dataset.t); pfPreview(PF.av); document.querySelectorAll(".x-toon").forEach(function (x) { x.classList.toggle("is-on", x === b); }); }); });
+  $("pfPhotoIn").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return; var url = URL.createObjectURL(f), im = new Image();
+    im.onload = function () { var c = document.createElement("canvas"); c.width = c.height = 256; var x = c.getContext("2d"), s = Math.min(im.width, im.height);
+      x.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 256, 256); PF.av = c.toDataURL("image/jpeg", 0.85); URL.revokeObjectURL(url); pfPreview(PF.av);
+      document.querySelectorAll(".x-toon").forEach(function (x2) { x2.classList.remove("is-on"); }); };
+    im.onerror = function () { toast("Couldn't open that photo."); }; im.src = url; this.value = "";
+  });
+  $("pfSave").addEventListener("click", async function () {
+    var name = $("pfName").value.trim(), pin = $("pfPinNew").value.trim();
+    if (!name) return toast(L("Add your name first."));
+    if (pin && !/^\d{4}$/.test(pin)) return toast(L("The PIN must be 4 digits."));
+    var p = PF.edit || { id: "p" + Date.now().toString(36), created: Date.now() };
+    p.name = name; p.av = PF.av; if (pin) p.pin = await pfHash(pin);
+    if (!PF.edit) PF.list.push(p); pfSaveAll(); pfSetCur(p); pfClose(); toast(L("Welcome, {n}! 🎤", { n: name }));
+  });
+  $("pfDel").addEventListener("click", function () {
+    var p = PF.edit; if (!p || !confirm(L("Delete this profile?"))) return;
+    PF.list = PF.list.filter(function (x) { return x.id !== p.id; }); pfSaveAll(); if (PF.cur && PF.cur.id === p.id) pfSetCur(null); pfRender();
+  });
+  $("pfAdd").addEventListener("click", function () { pfForm(null); });
+  $("pfEdit").addEventListener("click", function () { if (PF.cur) pfForm(PF.cur); });
+  $("pfOut").addEventListener("click", function () { pfSetCur(null); pfRender(); toast(L("Logged out.")); });
+  $("pfClose").addEventListener("click", pfClose);
+  $("profSheet").addEventListener("click", function (e) { if (e.target === this) pfClose(); });
+  $("profBtn").addEventListener("click", pfOpen);
+  $("pfShare").addEventListener("click", async function () {
+    var url = location.href.split("#")[0].split("?")[0], text = L("Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in Kannada and more:");
+    try { if (navigator.share) { await navigator.share({ title: "SurSangam", text: text, url: url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(text + " " + url); toast(L("Link copied. Paste it in WhatsApp to invite.")); } catch (e) { prompt("Copy this link:", url); }
+  });
+  (function () { var id = ""; try { id = localStorage.getItem("ss-active") || ""; } catch (e) {} var p = PF.list.filter(function (x) { return x.id === id; })[0]; if (p && !p.pin) pfSetCur(p); })();
   function renderRecs() {
     var box = $("recList"); box.innerHTML = "";
     if (!S.takes.length) { box.innerHTML = '<p class="x-empty"></p>'; box.firstChild.textContent = L("No recordings yet. Tap Start Singing!"); return; }
@@ -2132,6 +2251,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       var c = document.createElement("article"); c.className = "x-card";
       var h = document.createElement("h3"); h.textContent = t.title;
       if (t.duet) { var bd = document.createElement("span"); bd.className = "x-badge"; bd.textContent = L("Duet"); h.appendChild(bd); }
+      if (t.by) { var by = document.createElement("p"); by.className = "x-rec-by"; var bi = document.createElement("img"); bi.src = t.by.av; bi.alt = ""; var bn = document.createElement("span"); bn.textContent = t.by.name; by.appendChild(bi); by.appendChild(bn); c.appendChild(by); }
       var m = document.createElement("p"); m.className = "x-muted";
       m.textContent = fmt(t.secs) + " · " + t.ext.toUpperCase() + " · " + (t.blob.size / 1048576).toFixed(1) + " MB · " + t.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + (t.score ? " · ♪ " + t.score.score + " " + t.score.grade : "");
       var v = document.createElement("video"); v.src = t.url; v.controls = true; v.playsInline = true; v.preload = "metadata";
