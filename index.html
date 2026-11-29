@@ -81,6 +81,9 @@
       .x-over { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: var(--type-display); font-size: 96px; color: #fff; text-shadow: 0 0 30px var(--x-magenta); }
       .x-recbar { position: absolute; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.55); border-radius: var(--r-pill); padding: 6px 12px; font-family: "Geist Mono", monospace; font-size: 13px; }
       .x-recbar.is-on { display: flex; }
+      .x-camtog { position: absolute; top: 10px; right: 10px; z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.55); color: #fff; font-size: 21px; cursor: pointer; display: grid; place-items: center; }
+      .x-camtog.is-off { background: rgba(224,40,122,.75); }
+      .x-camtog.is-off::after { content: ""; position: absolute; width: 30px; height: 2.5px; background: #fff; transform: rotate(-45deg); border-radius: 2px; }
       .x-recbar i { width: 10px; height: 10px; border-radius: 50%; background: #ff3b5c; animation: x-blink 1s infinite; }
       @keyframes x-blink { 50% { opacity: 0.2; } }
       .x-meter { height: 8px; border-radius: var(--r-pill); background: var(--x-bg2); overflow: hidden; }
@@ -246,6 +249,7 @@
           <div class="x-stage">
             <canvas id="stage" width="720" height="1280" aria-label="Video preview"></canvas>
             <div class="x-over" id="countdown"></div>
+            <button class="x-camtog" id="camTog" type="button" aria-label="Camera on or off">📷</button>
             <div class="x-recbar" id="recbar"><i></i><span id="recTime">00:00</span></div>
           </div>
           <div class="x-card" id="duetBar" hidden>
@@ -462,7 +466,7 @@
     rec: { en: "● Record", kn: "● ರೆಕಾರ್ಡ್" }, stop: { en: "■ Stop", kn: "■ ನಿಲ್ಲಿಸಿ" },
     audioOnly: { en: "Audio only (visualiser, no camera)", kn: "ಆಡಿಯೋ ಮಾತ್ರ (ದೃಶ್ಯ ಪರಿಣಾಮ, ಕ್ಯಾಮೆರಾ ಇಲ್ಲ)" },
     lane: { en: "Show pitch lane", kn: "ಶ್ರುತಿ ರೇಖೆ ತೋರಿಸಿ" },
-    cam: { en: "📷 Enable camera", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOn: { en: "📷 Camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ" },
+    cam: { en: "📷 Enable camera", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOn: { en: "📷 Camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ" }, camTurnOff: { en: "📷 Turn camera off", kn: "📷 ಕ್ಯಾಮೆರಾ ಆಫ್ ಮಾಡಿ" }, camTurnOn: { en: "📷 Turn camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOffT: { en: "Camera off", kn: "ಕ್ಯಾಮೆರಾ ಆಫ್" }, camOnT: { en: "Camera on", kn: "ಕ್ಯಾಮೆರಾ ಆನ್" },
     mic: { en: "🎙️ Enable mic", kn: "🎙️ ಮೈಕ್ ಆನ್ ಮಾಡಿ" }, micOn: { en: "🎙️ Mic on", kn: "🎙️ ಮೈಕ್ ಆನ್ ಆಗಿದೆ" },
     stageBg: { en: "Stage background", kn: "ವೇದಿಕೆ ಹಿನ್ನೆಲೆ" }, beat: { en: "Beat react", kn: "ತಾಳಕ್ಕೆ ಸ್ಪಂದನೆ" },
     bgHint: { en: "Cuts you out of the camera and puts you on stage. In a duet it applies to your camera half.", kn: "ಕ್ಯಾಮೆರಾದಿಂದ ನಿಮ್ಮನ್ನು ಬೇರ್ಪಡಿಸಿ ವೇದಿಕೆಯ ಮೇಲೆ ಇರಿಸುತ್ತದೆ. ಜೋಡಿ ಗಾಯನದಲ್ಲಿ ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ಭಾಗಕ್ಕೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ." },
@@ -972,10 +976,10 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
       try { S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } }, audio: false }); }
       catch (e1) { if (e1 && e1.name === "NotAllowedError") throw e1; S.camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); }
-      S.camStream.getVideoTracks().forEach(function (t) { t.addEventListener("ended", function () { S.camStream = null; $("camBtn").classList.remove("is-on"); toast("Camera stopped. Tap Camera to turn it back on."); }); });
+      S.camStream.getVideoTracks().forEach(function (t) { t.addEventListener("ended", function () { S.camStream = null; camSync(); toast("Camera stopped. Tap Camera to turn it back on."); }); });
       if (S.autoAudio) { $("audioOnly").checked = false; S.autoAudio = false; }
       var v = $("camEl"); v.srcObject = S.camStream; await v.play().catch(function () {});
-      tx($("camBtn"), "📷 Camera on"); $("camBtn").classList.add("is-on");
+      camSync();
       return true;
     } catch (e) {
       toast(e && e.name === "NotAllowedError" ? "Camera blocked. Allow it in your browser, or use Audio only." : "No camera available. Switching to Audio only.");
@@ -1017,9 +1021,20 @@
       return false;
     }
   }
-  $("camBtn").addEventListener("click", function () { $("audioOnly").checked = false; getCamera(); });
+  function camSync() { var on = !!S.camStream && !$("audioOnly").checked; $("camTog").classList.toggle("is-off", !on); $("camTog").setAttribute("aria-pressed", on ? "true" : "false"); $("camBtn").classList.toggle("is-on", on); tx($("camBtn"), on ? "📷 Turn camera off" : "📷 Turn camera on"); }
+  function camOff() { // works any time, even mid-recording: the stage switches to the visualiser and the light goes off
+    S.autoAudio = false; $("audioOnly").checked = true;
+    if (S.camStream) { S.camStream.getTracks().forEach(function (t) { t.stop(); }); S.camStream = null; }
+    try { $("camEl").srcObject = null; } catch (e) {}
+    camSync(); toast(L("Camera off"));
+  }
+  async function camOn() { S.autoAudio = false; $("audioOnly").checked = false; var ok = await getCamera(); camSync(); if (ok) toast(L("Camera on")); }
+  function camToggle() { if (S.camStream && !$("audioOnly").checked) camOff(); else camOn(); }
+  $("camTog").addEventListener("click", camToggle);
+  $("camBtn").addEventListener("click", camToggle);
   $("micBtn").addEventListener("click", function () { getMic(); });
-  $("audioOnly").addEventListener("change", function () { if (!this.checked) getCamera(); });
+  $("audioOnly").addEventListener("change", function () { if (this.checked) camOff(); else camOn(); });
+  setTimeout(camSync, 0);
 
   // ---------- Stage drawing ----------
   var cv = $("stage"), g = cv.getContext("2d"), logo = $("logoImg"), cam = $("camEl");
@@ -1637,6 +1652,7 @@
     if (S.autoAudio) $("audioOnly").checked = false;
     if (!$("audioOnly").checked) { var camOk = await getCamera(); if (camOk) { var cv0 = $("camEl"); if (cv0.paused) await cv0.play().catch(function () {}); } }
     else toast("Audio only is on, so the camera isn't recorded.");
+    camSync();
     if (ytActive() && !Y.id) toast("Load a YouTube karaoke video first.");
     else if (!S.hasSong && !(D.on && D.usePartner) && !ytActive()) toast("No song loaded: recording a cappella.");
     try { clearTimeout(D.timer); pv.pause(); pv.currentTime = 0; } catch (e) {}
