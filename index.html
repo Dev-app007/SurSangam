@@ -272,6 +272,7 @@
             <label class="x-switch"><input type="checkbox" id="hph" /> <span data-i18n="hph">🎧 I'm wearing headphones (studio-quality voice)</span></label>
             <label class="x-switch"><input type="checkbox" id="nsOn" /> <span data-i18n="nsOn">Noise reduction (only for noisy rooms)</span></label>
             <p class="x-muted" data-i18n="hphHint">With headphones your voice is recorded clean and natural, with no phone-call filtering. Noise reduction can make singing sound watery, so leave it off unless the room is loud.</p>
+            <label class="x-switch"><input type="checkbox" id="vqHD" /> <span data-i18n="vqHD">Full HD 1080p video</span></label>
             <div class="x-slider"><span data-i18n="camZoom">Camera zoom</span><input type="range" id="camZoom" min="0" max="100" value="0" /><output>0</output></div>
             <p class="x-muted" data-i18n="camZoomHint">0 shows the whole camera view, from a distance. Slide up to come closer.</p>
             <div class="x-row"><button class="x-btn" id="camBtn" data-i18n="cam">📷 Enable camera</button><button class="x-btn" id="micBtn" data-i18n="mic">🎙️ Enable mic</button></div>
@@ -315,6 +316,14 @@
             <div class="x-slider"><span data-i18n="edSemi">Semitones</span><input type="range" id="edSemi" min="-6" max="6" step="0.5" value="0" /><output>0</output></div>
             <div class="x-slider"><span data-i18n="edFine">Fine (cents)</span><input type="range" id="edCents" min="-50" max="50" value="0" /><output>0</output></div>
             <p class="x-muted" id="edNoPitch" hidden data-i18n="edNoPitch">Pitch change isn't supported in this browser.</p>
+            <h3 data-i18n="edTune">Auto-tune</h3>
+            <div class="x-slider"><span data-i18n="edTuneAmt">Strength</span><input type="range" id="edTuneAmt" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-row"><select class="x-input x-grow" id="edScale" aria-label="Scale"><option value="chr" data-i18n="scChr">Any song (all notes)</option><option value="maj" data-i18n="scMaj">Major key</option><option value="min" data-i18n="scMin">Minor key</option></select><select class="x-input" id="edKey" aria-label="Key"><option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option><option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option><option value="8">G#</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option></select></div>
+            <p class="x-muted" data-i18n="edTuneHint">Gently pulls off-key notes onto the right note. 20–40 sounds natural, 100 gives the robotic pop effect.</p>
+            <h3 data-i18n="edVoice">Voice character</h3>
+            <div class="x-slider"><span data-i18n="edDbl">Doubler (fuller voice)</span><input type="range" id="edDbl" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="edEss">De-esser (soften S sounds)</span><input type="range" id="edEss" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-chips" id="edHarm"><button class="x-btn is-on" type="button" data-h="0" data-i18n="hOff">No harmony</button><button class="x-btn" type="button" data-h="3" data-i18n="h3">+ 3rd</button><button class="x-btn" type="button" data-h="5" data-i18n="h5">+ 5th</button><button class="x-btn" type="button" data-h="35" data-i18n="h35">3rd + 5th</button><button class="x-btn" type="button" data-h="8" data-i18n="h8">Octave below</button></div>
             <h3 data-i18n="edTone">Tone</h3>
             <div class="x-chips" id="edPresets"><button class="x-btn is-on" type="button" data-ed="natural" data-i18n="pNatural">Natural</button><button class="x-btn" type="button" data-ed="warm" data-i18n="pWarm">Warm</button><button class="x-btn" type="button" data-ed="bright" data-i18n="pBright">Bright</button><button class="x-btn" type="button" data-ed="studio" data-i18n="pStudio">Studio</button><button class="x-btn" type="button" data-ed="radio" data-i18n="pRadio">Radio</button><button class="x-btn" type="button" data-ed="film" data-i18n="pOldFilm">Old Film</button></div>
             <div class="x-slider"><span data-i18n="edBass">Bass</span><input type="range" id="edBass" min="-12" max="12" value="0" /><output>0</output></div>
@@ -329,6 +338,8 @@
             <div class="x-slider"><span data-i18n="echo">Echo</span><input type="range" id="edEcho" min="0" max="100" value="0" /><output>0</output></div>
             <div class="x-slider"><span data-i18n="reverb">Reverb</span><input type="range" id="edRev" min="0" max="100" value="0" /><output>0</output></div>
             <h3 data-i18n="edMix">Mix</h3>
+            <button class="x-btn" type="button" id="edAuto" data-i18n="edAuto">✨ Auto mix (balance voice &amp; music)</button>
+            <label class="x-switch"><input type="checkbox" id="edLoud" checked /> <span data-i18n="edLoud">Streaming loudness (−14 LUFS, like YouTube/Spotify)</span></label>
             <div class="x-slider"><span data-i18n="edVoxVol">Voice volume</span><input type="range" id="edVox" min="0" max="200" value="100" /><output>100</output></div>
             <div class="x-slider"><span data-i18n="musicVol">Music volume</span><input type="range" id="edMus" min="0" max="150" value="100" /><output>100</output></div>
             <div class="x-slider"><span data-i18n="vsync">Voice timing (ms)</span><input type="range" id="edTime" min="-300" max="300" step="10" value="0" /><output>0</output></div>
@@ -623,6 +634,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     edTone: { en: "Tone", kn: "ಧ್ವನಿಗುಣ" }, edBass: { en: "Bass", kn: "ಬಾಸ್" }, edMid: { en: "Mid", kn: "ಮಧ್ಯ" }, edTreble: { en: "Treble", kn: "ಟ್ರೆಬಲ್" }, edTex: { en: "Smooth ↔ Rough", kn: "ಮೃದು ↔ ಒರಟು" }, edTexHint: { en: "Left makes your voice smooth and silky. Right adds grit and rasp.", kn: "ಎಡಕ್ಕೆ ಸರಿಸಿದರೆ ಧ್ವನಿ ಮೃದು, ನಯ. ಬಲಕ್ಕೆ ಸರಿಸಿದರೆ ಒರಟು, ಗಡಸು." },
     pWarm: { en: "Warm", kn: "ಬೆಚ್ಚಗೆ" }, pBright: { en: "Bright", kn: "ಪ್ರಖರ" }, pOldFilm: { en: "Old Film", kn: "ಹಳೆಯ ಸಿನಿಮಾ" },
     edClean: { en: "Clean up", kn: "ಸ್ವಚ್ಛಗೊಳಿಸಿ" }, edHiss: { en: "Remove hiss/hum", kn: "ಸೀಳು/ಗುಂಯ್ ಶಬ್ದ ತೆಗೆದುಹಾಕಿ" }, edPolish: { en: "Polish", kn: "ಹೊಳಪು" },
+    edTune: { en: "Auto-tune", kn: "ಆಟೋ-ಟ್ಯೂನ್" }, edTuneAmt: { en: "Strength", kn: "ತೀವ್ರತೆ" }, scChr: { en: "Any song (all notes)", kn: "ಯಾವುದೇ ಹಾಡು (ಎಲ್ಲಾ ಸ್ವರ)" }, scMaj: { en: "Major key", kn: "ಮೇಜರ್ ಕೀ" }, scMin: { en: "Minor key", kn: "ಮೈನರ್ ಕೀ" }, edTuneHint: { en: "Gently pulls off-key notes onto the right note. 20–40 sounds natural, 100 gives the robotic pop effect.", kn: "ತಪ್ಪಿದ ಸ್ವರಗಳನ್ನು ಸರಿಯಾದ ಸ್ವರಕ್ಕೆ ನಿಧಾನವಾಗಿ ಎಳೆಯುತ್ತದೆ. 20–40 ಸಹಜ, 100 ರೋಬೋಟಿಕ್ ಪಾಪ್ ಪರಿಣಾಮ." }, edVoice: { en: "Voice character", kn: "ಧ್ವನಿಯ ಸ್ವಭಾವ" }, edDbl: { en: "Doubler (fuller voice)", kn: "ಡಬ್ಲರ್ (ಪೂರ್ಣ ಧ್ವನಿ)" }, edEss: { en: "De-esser (soften S sounds)", kn: "ಡಿ-ಎಸ್ಸರ್ (ಸ್ ಶಬ್ದ ಮೃದು)" }, hOff: { en: "No harmony", kn: "ಹಾರ್ಮನಿ ಇಲ್ಲ" }, h3: { en: "+ 3rd", kn: "+ 3ನೇ" }, h5: { en: "+ 5th", kn: "+ 5ನೇ" }, h35: { en: "3rd + 5th", kn: "3ನೇ + 5ನೇ" }, h8: { en: "Octave below", kn: "ಕೆಳ ಅಷ್ಟಕ" }, edAuto: { en: "✨ Auto mix (balance voice & music)", kn: "✨ ಆಟೋ ಮಿಕ್ಸ್ (ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತ ಸಮತೋಲನ)" }, edLoud: { en: "Streaming loudness (−14 LUFS, like YouTube/Spotify)", kn: "ಸ್ಟ್ರೀಮಿಂಗ್ ಧ್ವನಿಮಟ್ಟ (−14 LUFS, YouTube/Spotify ಹಾಗೆ)" }, vqHD: { en: "Full HD 1080p video", kn: "ಫುಲ್ HD 1080p ವಿಡಿಯೋ" }, autoMixed: { en: "Auto mix set: voice sits clearly above the music.", kn: "ಆಟೋ ಮಿಕ್ಸ್: ಧ್ವನಿ ಸಂಗೀತದ ಮೇಲೆ ಸ್ಪಷ್ಟವಾಗಿದೆ." },
     edSpace: { en: "Echo & reverb", kn: "ಪ್ರತಿಧ್ವನಿ ಮತ್ತು ರಿವರ್ಬ್" }, edMix: { en: "Mix", kn: "ಮಿಶ್ರಣ" }, edVoxVol: { en: "Voice volume", kn: "ಧ್ವನಿಯ ವಾಲ್ಯೂಮ್" },
     edApply: { en: "✓ Apply & save new take", kn: "✓ ಅನ್ವಯಿಸಿ, ಹೊಸ ಟೇಕ್ ಉಳಿಸಿ" }, edApplying: { en: "Applying… keep this tab open", kn: "ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ… ಈ ಟ್ಯಾಬ್ ತೆರೆದಿಡಿ" },
     m42: { en: "Edited take saved. Tap Save to download.", kn: "ತಿದ್ದಿದ ಟೇಕ್ ಉಳಿಯಿತು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಉಳಿಸಿ ಒತ್ತಿ." },
@@ -1077,7 +1089,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     if (S.camStream) return true;
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
-      try { S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } }, audio: false }); }
+      try { S.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } }, audio: false }); }
       catch (e1) { if (e1 && e1.name === "NotAllowedError") throw e1; S.camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); }
       S.camStream.getVideoTracks().forEach(function (t) { t.addEventListener("ended", function () { S.camStream = null; camSync(); toast("Camera stopped. Tap Camera to turn it back on."); }); });
       if (S.autoAudio) { $("audioOnly").checked = false; S.autoAudio = false; }
@@ -1138,6 +1150,10 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   async function camOn() { S.autoAudio = false; $("audioOnly").checked = false; var ok = await getCamera(); camSync(); if (ok) toast(L("Camera on")); }
   function camToggle() { if (S.camStream && !$("audioOnly").checked) camOff(); else camOn(); }
   $("camTog").addEventListener("click", camToggle);
+  function setHD(on) { var cv1 = $("stage"), w = on ? 1080 : 720, h = on ? 1920 : 1280; if (cv1.width !== w) { cv1.width = w; cv1.height = h; } }
+  try { var hd0 = localStorage.getItem("ss-hd"); $("vqHD").checked = hd0 === null ? (navigator.hardwareConcurrency || 4) >= 8 : hd0 === "1"; } catch (e) {}
+  setHD($("vqHD").checked);
+  $("vqHD").addEventListener("change", function () { if (S.recording) { this.checked = !this.checked; return toast("Stop the recording first."); } try { localStorage.setItem("ss-hd", this.checked ? "1" : "0"); } catch (e) {} setHD(this.checked); });
   try { $("hph").checked = localStorage.getItem("ss-hph") === "1"; $("nsOn").checked = localStorage.getItem("ss-ns") === "1"; } catch (e) {}
   ["hph", "nsOn"].forEach(function (id) { $(id).addEventListener("change", function () { try { localStorage.setItem(id === "hph" ? "ss-hph" : "ss-ns", this.checked ? "1" : "0"); } catch (e) {} if (S.micStream) resetMic(); }); });
   try { $("laneOn").checked = localStorage.getItem("ss-lane") === "1"; } catch (e) {}
@@ -1725,6 +1741,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
 
   function drawFrame(now) {
     try {
+      var sc = cv.width / W; g.setTransform(sc, 0, 0, sc, 0, 0);
       var time = (D.on && D.usePartner ? pv.currentTime : ytActive() ? ytTime() : song.currentTime) || 0;
       var useCam = !$("audioOnly").checked && S.camStream;
       if (D.on) drawDuet(now, useCam);
@@ -1789,7 +1806,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       var stream = new MediaStream();
       cv.captureStream(30).getVideoTracks().forEach(function (t) { stream.addTrack(t); });
       A.dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
-      var mime = pickMime(), opts = { videoBitsPerSecond: 6000000, audioBitsPerSecond: 256000 };
+      var mime = pickMime(), opts = { videoBitsPerSecond: cv.width > 720 ? 12000000 : 6000000, audioBitsPerSecond: 256000 };
       if (mime) opts.mimeType = mime;
       S.recorder = new MediaRecorder(stream, opts);
       S.chunks = [];
@@ -1894,7 +1911,18 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     "process(I,O,p){var x=I[0]&&I[0][0],o=O[0][0],r=p.ratio[0],N=this.N,b=this.b;if(!o)return true;" +
     "for(var n=0;n<o.length;n++){b[this.w]=x?x[n]:0;var s=0;for(var k=0;k<2;k++){var dk=(this.d+k*N/2)%N,win=0.5-0.5*Math.cos(2*Math.PI*dk/N),rp=this.w-dk;if(rp<0)rp+=N;" +
     "var i=Math.floor(rp),f=rp-i,a=b[i],c=b[(i+1)%N];s+=(a+(c-a)*f)*win}o[n]=s;this.d+=1-r;if(this.d<0)this.d+=N;if(this.d>=N)this.d-=N;this.w=(this.w+1)%N}" +
-    "for(var c2=1;c2<O[0].length;c2++)O[0][c2].set(o);return true}}registerProcessor('ss-shift',P);";
+    "for(var c2=1;c2<O[0].length;c2++)O[0][c2].set(o);return true}}registerProcessor('ss-shift',P);" +
+    // auto-tune: YIN-lite pitch detection at half rate + the same granular shifter, retuning toward the nearest allowed note
+    "class T extends AudioWorkletProcessor{static get parameterDescriptors(){return[{name:'amt',defaultValue:0,minValue:0,maxValue:1,automationRate:'k-rate'}]}" +
+    "constructor(){super();this.N=Math.round(sampleRate*0.05);this.b=new Float32Array(this.N);this.w=0;this.d=0;this.r=1;this.rt=1;this.A=1024;this.ab=new Float32Array(this.A);this.ai=0;this.ph=0;this.c=0;this.m=[1,1,1,1,1,1,1,1,1,1,1,1];var me=this;this.port.onmessage=function(e){me.m=e.data}}" +
+    "det(){var A=this.A,H=A/2,x=this.ab,j=this.ai,y=new Float32Array(A),e=0,t,i;for(i=0;i<A;i++){y[i]=x[(j+i)%A];e+=y[i]*y[i]}if(e/A<4e-5)return 0;var sr=sampleRate/2,mn=Math.floor(sr/1000),mx=Math.min(H-1,Math.floor(sr/75)),run=0,best=0,bv=1;" +
+    "for(t=1;t<=mx;t++){var d=0;for(i=0;i<H;i++){var q=y[i]-y[i+t];d+=q*q}run+=d;var cm=run?d*t/run:1;if(t>=mn){if(cm<bv){bv=cm;best=t}if(bv<0.15&&cm>bv)break}}return bv<0.3&&best?sr/best:0}" +
+    "process(I,O,p){var x=I[0]&&I[0][0],o=O[0][0],a=p.amt[0],N=this.N,b=this.b;if(!o)return true;" +
+    "for(var n=0;n<o.length;n++){var v=x?x[n]:0;if((this.ph^=1)){this.ab[this.ai]=v;this.ai=(this.ai+1)%this.A;if(++this.c>=256){this.c=0;var f=this.det();" +
+    "if(f>0&&a>0){var mi=69+12*Math.log2(f/440),best=null;for(var k=-6;k<=6;k++){var nn=Math.round(mi)+k;if(this.m[((nn%12)+12)%12]&&(best===null||Math.abs(nn-mi)<Math.abs(best-mi)))best=nn}this.rt=best===null?1:Math.pow(2,(best-mi)/12)}else this.rt=1}}" +
+    "var sp=a>0?0.0004+0.02*a*a*a:0.002;this.r+=(this.rt-this.r)*sp;var r=a>0?1+(this.r-1)*Math.min(1,a*1.6):1;" +
+    "b[this.w]=v;var s=0;for(var kk=0;kk<2;kk++){var dk=(this.d+kk*N/2)%N,win=0.5-0.5*Math.cos(2*Math.PI*dk/N),rp=this.w-dk;if(rp<0)rp+=N;var ii=Math.floor(rp),ff=rp-ii,aa=b[ii],cc=b[(ii+1)%N];s+=(aa+(cc-aa)*ff)*win}" +
+    "o[n]=s;this.d+=1-r;if(this.d<0)this.d+=N;if(this.d>=N)this.d-=N;this.w=(this.w+1)%N}for(var c2=1;c2<O[0].length;c2++)O[0][c2].set(o);return true}}registerProcessor('ss-tune',T);";
   function edAttach(take) {
     var chunks = S.stemChunks, done = S.stemDone || Promise.resolve();
     done.then(function () {
@@ -1913,6 +1941,9 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       await c.audioWorklet.addModule(URL.createObjectURL(new Blob([ED_SHIFT], { type: "application/javascript" })));
       n.shift = new AudioWorkletNode(c, "ss-shift", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
       n.vin.connect(n.shift); n.shift.connect(n.pWet); n.pWet.connect(n.pre); E.pitchOk = true;
+      n.tune = new AudioWorkletNode(c, "ss-tune", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
+      n.h1 = new AudioWorkletNode(c, "ss-shift", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
+      n.h2 = new AudioWorkletNode(c, "ss-shift", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
     } catch (e) { E.pitchOk = false; }
     function bq(type, f) { var b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; return b; }
     n.hp = bq("highpass", 10); n.notch = bq("peaking", 50); n.notch.Q.value = 4; n.notch.gain.value = 0;
@@ -1921,7 +1952,10 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     n.soft = bq("highshelf", 4500); n.pres = bq("peaking", 1800); n.pres.Q.value = 0.9; // texture: smooth cuts these, rough lifts and saturates
     n.tIn = c.createGain(); n.tDry = c.createGain(); n.tWet = c.createGain(); n.tWet.gain.value = 0; n.tSum = c.createGain();
     n.shape = c.createWaveShaper(); n.shape.oversample = "4x";
-    [n.pre, n.hp, n.notch, n.lp, n.bass, n.mid, n.treb, n.soft, n.pres, n.tIn].reduce(function (a, b) { a.connect(b); return b; });
+    n.tuned = c.createGain(); n.tDryP = c.createGain(); n.pre.connect(n.tDryP); n.tDryP.connect(n.tuned);
+    if (n.tune) { n.tWetP = c.createGain(); n.tWetP.gain.value = 0; n.pre.connect(n.tune); n.tune.connect(n.tWetP); n.tWetP.connect(n.tuned); }
+    n.ess = bq("peaking", 6500); n.ess.Q.value = 2;
+    [n.tuned, n.hp, n.notch, n.lp, n.bass, n.mid, n.treb, n.ess, n.soft, n.pres, n.tIn].reduce(function (a, b) { a.connect(b); return b; });
     n.tIn.connect(n.tDry); n.tDry.connect(n.tSum); n.tIn.connect(n.shape); n.shape.connect(n.tWet); n.tWet.connect(n.tSum);
     [n.tSum, n.comp, n.make, n.out].reduce(function (a, b) { a.connect(b); return b; });
     n.delay = c.createDelay(1); n.delay.delayTime.value = 0.28; n.fb = c.createGain(); n.fb.gain.value = 0.35; n.echo = c.createGain();
@@ -1930,8 +1964,17 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     var len = Math.floor(c.sampleRate * 2.2), ir = c.createBuffer(2, len, c.sampleRate);
     for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
     n.conv.buffer = ir;
+    n.dbl = c.createGain(); n.dbl.gain.value = 0; n.make.connect(n.dbl);
+    [[0.013, -0.7, 0.23], [0.021, 0.7, 0.31]].forEach(function (q) {
+      var d = c.createDelay(0.1), lfo = c.createOscillator(), lg = c.createGain(), pan = c.createStereoPanner();
+      d.delayTime.value = q[0]; lfo.frequency.value = q[2]; lg.gain.value = 0.0025; lfo.connect(lg); lg.connect(d.delayTime); lfo.start();
+      pan.pan.value = q[1]; n.dbl.connect(d); d.connect(pan); pan.connect(n.out);
+    });
+    n.harm = c.createGain(); n.harm.gain.value = 0.42;
+    if (n.h1) { n.make.connect(n.h1); n.make.connect(n.h2); n.h1g = c.createGain(); n.h2g = c.createGain(); n.h1g.gain.value = n.h2g.gain.value = 0; n.h1.connect(n.h1g); n.h2.connect(n.h2g); n.h1g.connect(n.harm); n.h2g.connect(n.harm); n.harm.connect(n.out); }
     n.mus = c.createGain(); n.mix = c.createGain(); n.out.connect(n.mix); n.mus.connect(n.mix);
-    n.mix.connect(c.destination); n.dest = c.createMediaStreamDestination(); n.mix.connect(n.dest);
+    n.lim = c.createDynamicsCompressor(); n.lim.threshold.value = -1.5; n.lim.knee.value = 0; n.lim.ratio.value = 20; n.lim.attack.value = 0.002; n.lim.release.value = 0.1;
+    n.mix.connect(n.lim); n.lim.connect(c.destination); n.dest = c.createMediaStreamDestination(); n.lim.connect(n.dest);
     E.n = n;
     $("edNoPitch").hidden = E.pitchOk; $("edSemi").disabled = $("edCents").disabled = !E.pitchOk;
   }
@@ -1953,6 +1996,32 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     n.comp.threshold.value = cth; n.comp.ratio.value = crt; n.comp.attack.value = sm ? 0.01 : 0.003; n.make.gain.value = pol ? 1.4 : sm ? 1 + 0.35 * sm : 1;
     n.echo.gain.value = v("edEcho") / 100; n.rev.gain.value = v("edRev") / 100;
     n.out.gain.value = v("edVox") / 100; n.mus.gain.value = v("edMus") / 100;
+    var ta = v("edTuneAmt") / 100; if (n.tune) { n.tune.parameters.get("amt").value = ta; n.tDryP.gain.value = ta ? 0 : 1; n.tWetP.gain.value = ta ? 1 : 0; n.tune.port.postMessage(edScaleMask()); }
+    n.dbl.gain.value = v("edDbl") / 100 * 0.55; n.ess.gain.value = -v("edEss") / 10;
+    if (n.h1) { var h = E.harm || "0", up = function (st) { return Math.pow(2, st / 12); };
+      n.h1.parameters.get("ratio").value = h === "8" ? 0.5 : up(h === "5" ? 7 : 4); n.h2.parameters.get("ratio").value = up(7);
+      n.h1g.gain.value = h === "0" ? 0 : 1; n.h2g.gain.value = h === "35" ? 1 : 0; }
+    n.mix.gain.value = $("edLoud").checked ? edLoudGain() : 1;
+  }
+  function edScaleMask() {
+    var sc = $("edScale").value, k = +$("edKey").value, iv = sc === "maj" ? [0, 2, 4, 5, 7, 9, 11] : sc === "min" ? [0, 2, 3, 5, 7, 8, 10] : null, m = [];
+    for (var i = 0; i < 12; i++) m.push(iv ? (iv.indexOf((i - k + 12) % 12) >= 0 ? 1 : 0) : 1);
+    return m;
+  }
+  function edRms(buf) {
+    if (!buf) return 0; var d = buf.getChannelData(0), blk = 4410, sum = 0, cnt = 0;
+    for (var i = 0; i + blk < d.length; i += blk) { var e = 0; for (var j = i; j < i + blk; j += 4) e += d[j] * d[j]; e /= blk / 4; if (e > 1e-5) { sum += e; cnt++; } }
+    return cnt ? Math.sqrt(sum / cnt) : 0;
+  }
+  function edLoudGain() { // aim the mix at about -14 LUFS (approximated as -16 dBFS RMS), capped
+    var v = (E.vr || 0) * (+$("edVox").value / 100), m = (E.mr || 0) * (+$("edMus").value / 100), r = Math.sqrt(v * v + m * m);
+    return r ? Math.max(0.5, Math.min(4, 0.158 / r)) : 1;
+  }
+  function edAutoMix() {
+    if (!E.vr || !E.mr) return;
+    var vox = Math.round(Math.max(40, Math.min(200, 100 * (E.mr * 1.5) / E.vr)));
+    $("edVox").value = vox; $("edMus").value = 100; bindOut($("edVox")); bindOut($("edMus"));
+    $("edPolish").checked = true; $("edLoud").checked = true; edApply(); toast(L("Auto mix set: voice sits clearly above the music."));
   }
   function edStop() { E.src.forEach(function (s) { try { s.stop(); s.disconnect(); } catch (e) {} }); E.src = []; E.playing = false; }
   function edStart(t) { // start both stems at video time t; voice timing offsets the voice start
@@ -1970,7 +2039,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     try {
       if (!E.ctx) await edGraph();
       if (E.ctx.state === "suspended") await E.ctx.resume();
-      if (E.take !== t) { toast("Preparing your voice…"); E.vbuf = await decode(t.vox); E.mbuf = await decode(t.mus); E.take = t; edReset(); }
+      if (E.take !== t) { toast("Preparing your voice…"); E.vbuf = await decode(t.vox); E.mbuf = await decode(t.mus); E.take = t; E.vr = edRms(E.vbuf); E.mr = edRms(E.mbuf); edReset(); }
     } catch (e) { E.take = null; E.vbuf = null; return toast("Couldn't open the voice editor for this take."); }
     var vid = $("resultVid"); E.open = true; vid.muted = true; vid.pause();
     $("edCard").hidden = false; $("edCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1983,8 +2052,8 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     if (E.ctx) E.ctx.suspend().catch(function () {});
   }
   function edReset() {
-    [["edSemi", 0], ["edCents", 0], ["edBass", 0], ["edMid", 0], ["edTreble", 0], ["edEcho", 0], ["edRev", 0], ["edVox", 100], ["edMus", 100], ["edTime", 0], ["edTex", 0]].forEach(function (p) { $(p[0]).value = p[1]; bindOut($(p[0])); });
-    $("edHiss").checked = $("edPolish").checked = false; edPreset("natural");
+    [["edSemi", 0], ["edCents", 0], ["edBass", 0], ["edMid", 0], ["edTreble", 0], ["edEcho", 0], ["edRev", 0], ["edVox", 100], ["edMus", 100], ["edTime", 0], ["edTex", 0], ["edTuneAmt", 0], ["edDbl", 0], ["edEss", 0]].forEach(function (p) { $(p[0]).value = p[1]; bindOut($(p[0])); });
+    $("edHiss").checked = $("edPolish").checked = false; $("edLoud").checked = true; $("edScale").value = "chr"; edHarm("0"); edPreset("natural");
   }
   function edPreset(k) {
     var p = ED_PRE[k]; E.pre = { hp: p[3], lp: p[4] };
@@ -1994,7 +2063,11 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     edApply();
   }
   document.querySelectorAll("#edPresets .x-btn").forEach(function (b) { b.addEventListener("click", function () { edPreset(b.dataset.ed); }); });
-  ["edSemi", "edCents", "edBass", "edMid", "edTreble", "edTex", "edEcho", "edRev", "edVox", "edMus", "edTime", "edHiss", "edPolish"].forEach(function (id) {
+  function edHarm(h) { E.harm = h; document.querySelectorAll("#edHarm .x-btn").forEach(function (b) { b.classList.toggle("is-on", b.dataset.h === h); }); edApply(); }
+  document.querySelectorAll("#edHarm .x-btn").forEach(function (b) { b.addEventListener("click", function () { edHarm(b.dataset.h); }); });
+  $("edAuto").addEventListener("click", edAutoMix);
+  ["edScale", "edKey", "edLoud"].forEach(function (id) { $(id).addEventListener("change", edApply); });
+  ["edSemi", "edCents", "edTuneAmt", "edDbl", "edEss", "edBass", "edMid", "edTreble", "edTex", "edEcho", "edRev", "edVox", "edMus", "edTime", "edHiss", "edPolish"].forEach(function (id) {
     $(id).addEventListener(id === "edHiss" || id === "edPolish" ? "change" : "input", function () {
       bindOut(this); edApply(); if (id === "edTime" && E.playing) edStart($("resultVid").currentTime);
     });
@@ -2019,14 +2092,14 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   $("edApply").addEventListener("click", async function () {
     if (!E.open || E.rec) return;
     var vid = $("resultVid"), src = E.take, cvs = document.createElement("canvas"), cx = cvs.getContext("2d"), chunks = [];
-    cvs.width = 720; cvs.height = 1280;
+    cvs.width = $("resultVid").videoWidth || 720; cvs.height = $("resultVid").videoHeight || 1280;
     try {
       vid.pause(); edStop(); vid.currentTime = 0;
       await new Promise(function (r) { var to = setTimeout(r, 1500); vid.addEventListener("seeked", function () { clearTimeout(to); r(); }, { once: true }); });
       var stream = new MediaStream();
       cvs.captureStream(30).getVideoTracks().forEach(function (t) { stream.addTrack(t); });
       E.n.dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
-      var mime = pickMime(), opts = { videoBitsPerSecond: 6000000, audioBitsPerSecond: 256000 }; if (mime) opts.mimeType = mime;
+      var mime = pickMime(), opts = { videoBitsPerSecond: cvs.width > 720 ? 12000000 : 6000000, audioBitsPerSecond: 256000 }; if (mime) opts.mimeType = mime;
       var rec = E.rec = new MediaRecorder(stream, opts); E.abort = false;
       rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = function () {
