@@ -82,6 +82,8 @@
       .x-recbar { position: absolute; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.55); border-radius: var(--r-pill); padding: 6px 12px; font-family: "Geist Mono", monospace; font-size: 13px; }
       .x-recbar.is-on { display: flex; }
       .x-camtog { position: absolute; top: 10px; right: 10px; z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.55); color: #fff; font-size: 21px; cursor: pointer; display: grid; place-items: center; }
+      .x-ai { margin-top: 12px; display: grid; gap: 8px; }
+      .x-ai #aiBar { height: 100%; background: linear-gradient(90deg, #F7A21B, #E0287A); transition: width .3s; }
       .x-camtog.is-off { background: rgba(224,40,122,.75); }
       .x-camtog.is-off::after { content: ""; position: absolute; width: 30px; height: 2.5px; background: #fff; transform: rotate(-45deg); border-radius: 2px; }
       .x-recbar i { width: 10px; height: 10px; border-radius: 50%; background: #ff3b5c; animation: x-blink 1s infinite; }
@@ -357,6 +359,12 @@
             <div class="x-row"><input type="range" id="seek" class="x-grow" min="0" max="1000" value="0" aria-label="Seek" /><span class="x-time" id="songTime">0:00 / 0:00</span></div>
             <label class="x-switch"><input type="checkbox" id="karaoke" /> <span data-i18n="karaoke">Karaoke mode (reduce vocals)</span></label>
             <p class="x-muted" data-i18n="karaHint">Works best on stereo tracks with centred vocals; bass under 150 Hz is kept.</p>
+            <div class="x-ai" id="aiBox" hidden>
+              <button class="x-big" type="button" id="aiBtn" data-i18n="aiBtn">✨ AI vocal remover (studio quality)</button>
+              <p class="x-muted" data-i18n="aiHint">Meta's Demucs AI removes the singer and keeps every instrument. Runs on your device. First use downloads the AI once (166 MB, Wi-Fi recommended); a song takes a few minutes.</p>
+              <div id="aiProg" hidden><div class="x-meter"><div id="aiBar" style="width:0%"></div></div><p class="x-muted" id="aiMsg"></p><button class="x-btn" type="button" id="aiStop" data-i18n="aiStop">Cancel</button></div>
+              <a class="x-btn" id="aiDl" hidden download data-i18n="aiDl">⬇ Save karaoke track</a>
+            </div>
             <div class="x-slider"><span data-i18n="musicVol">Music volume</span><input type="range" id="musicVol" min="0" max="150" value="90" /><output>90</output></div>
             <div class="x-row"><span class="x-grow" data-i18n="key">Key</span><button class="x-btn" type="button" id="keyDown" aria-label="Key down">−</button><output class="x-keyout" id="keyOut">0</output><button class="x-btn" type="button" id="keyUp" aria-label="Key up">+</button></div>
             <p class="x-muted" data-i18n="keyNote">Key change also shifts tempo slightly</p>
@@ -479,6 +487,8 @@
     song: { en: "Song", kn: "ಹಾಡು" }, load: { en: "🎵 Load song", kn: "🎵 ಹಾಡು ಆಯ್ಕೆಮಾಡಿ" },
     play: { en: "▶ Play", kn: "▶ ಪ್ಲೇ" }, pause: { en: "❚❚ Pause", kn: "❚❚ ವಿರಾಮ" }, noSong: { en: "No song loaded", kn: "ಯಾವುದೇ ಹಾಡು ಆಯ್ಕೆಯಾಗಿಲ್ಲ" },
     karaoke: { en: "Karaoke mode (reduce vocals)", kn: "ಕರೋಕೆ ಮೋಡ್ (ಹಾಡಿನ ಧ್ವನಿ ಕಡಿಮೆ)" },
+    aiBtn: { en: "✨ AI vocal remover (studio quality)", kn: "✨ AI ಗಾಯನ ತೆಗೆಯುವಿಕೆ (ಸ್ಟುಡಿಯೋ ಗುಣಮಟ್ಟ)" }, aiHint: { en: "Meta's Demucs AI removes the singer and keeps every instrument. Runs on your device. First use downloads the AI once (166 MB, Wi-Fi recommended); a song takes a few minutes.", kn: "Meta ಡೆಮುಕ್ಸ್ AI ಗಾಯಕರ ಧ್ವನಿ ತೆಗೆದು ಎಲ್ಲಾ ವಾದ್ಯಗಳನ್ನು ಉಳಿಸುತ್ತದೆ. ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ನಡೆಯುತ್ತದೆ. ಮೊದಲ ಬಾರಿ AI ಒಮ್ಮೆ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ (166 MB, Wi-Fi ಉತ್ತಮ); ಒಂದು ಹಾಡಿಗೆ ಕೆಲವು ನಿಮಿಷ." }, aiStop: { en: "Cancel", kn: "ರದ್ದು" }, aiDl: { en: "⬇ Save karaoke track", kn: "⬇ ಕರಾಒಕೆ ಟ್ರ್ಯಾಕ್ ಉಳಿಸಿ" },
+aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… {n} MB" }, aiPrep: { en: "Preparing…", kn: "ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…" }, aiStart: { en: "Starting the AI…", kn: "AI ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ…" }, aiRun: { en: "Removing vocals… {k}/{n} · about {m} min left", kn: "ಗಾಯನ ತೆಗೆಯಲಾಗುತ್ತಿದೆ… {k}/{n} · ಸುಮಾರು {m} ನಿಮಿಷ ಬಾಕಿ" }, aiDone: { en: "Vocals removed! Your karaoke track is ready.", kn: "ಗಾಯನ ತೆಗೆಯಲಾಗಿದೆ! ನಿಮ್ಮ ಕರಾಒಕೆ ಟ್ರ್ಯಾಕ್ ಸಿದ್ಧ." }, aiFail: { en: "The AI couldn't finish on this device. Karaoke mode still works.", kn: "ಈ ಸಾಧನದಲ್ಲಿ AI ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ. ಕರಾಒಕೆ ಮೋಡ್ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ." },
     karaHint: { en: "Works best on stereo tracks with centred vocals; bass under 150 Hz is kept.", kn: "ಮಧ್ಯದಲ್ಲಿ ಗಾಯನವಿರುವ ಸ್ಟೀರಿಯೋ ಹಾಡುಗಳಲ್ಲಿ ಉತ್ತಮ; 150 Hz ಕೆಳಗಿನ ಬಾಸ್ ಉಳಿಯುತ್ತದೆ." },
     musicVol: { en: "Music volume", kn: "ಸಂಗೀತದ ಧ್ವನಿಮಟ್ಟ" }, singerPh: { en: "Singer name (shown on video)", kn: "ಗಾಯಕರ ಹೆಸರು (ವೀಡಿಯೋದಲ್ಲಿ ಕಾಣುತ್ತದೆ)" },
     lyrics: { en: "Lyrics", kn: "ಸಾಹಿತ್ಯ" }, lyricsPh: { en: "Paste lyrics: one line each, or LRC like [00:12.50] ನನ್ನ ಹಾಡು", kn: "ಸಾಹಿತ್ಯ ಅಂಟಿಸಿ: ಸಾಲಿಗೊಂದು, ಅಥವಾ LRC ರೀತಿ [00:12.50] ನನ್ನ ಹಾಡು" },
@@ -799,6 +809,7 @@
     // In karaoke mode the melody comes from the original, pre-vocal-cancel song when there is one.
     var orig = on && A.songSrc && !(D.on && D.usePartner);
     A.melBus.gain.setTargetAtTime(orig ? 0 : 1, t, 0.05); A.melOrig.gain.setTargetAtTime(orig ? 1 : 0, t, 0.05);
+    if (A.aiVox) { var ai = !!AI.vox && !(D.on && D.usePartner); A.aiVox.gain.setTargetAtTime(ai ? 1 : 0, t, 0.05); if (ai) { A.melBus.gain.setTargetAtTime(0, t, 0.05); A.melOrig.gain.setTargetAtTime(0, t, 0.05); } }
   }
   ["musicVol", "micVol", "echo", "reverb"].forEach(function (id) {
     $(id).addEventListener("input", function () { bindOut(this); applyVolumes(); });
@@ -808,6 +819,91 @@
 
   // ---------- Song loading & playback ----------
   var song = $("songEl");
+  // ---------- AI vocal remover (HT-Demucs FT vocals, onnxruntime-web, in a worker) ----------
+  var AI = { file: null, vox: null, src: null, worker: null, url: null };
+  var AI_MODEL = "https://huggingface.co/StemSplitio/htdemucs-ft-vocals-onnx/resolve/main/htdemucs_ft_vocals_fp16weights.onnx";
+  var AI_ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+  var AI_WORKER = "importScripts(ORT+'ort.min.js');ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=1;" +
+    "onmessage=async function(e){try{var d=e.data,N=343980,O=Math.floor(N/4),S=N-O,L=d.L,R=d.R,T=L.length;" +
+    "var ses=await ort.InferenceSession.create(new Uint8Array(d.model),{executionProviders:['wasm'],graphOptimizationLevel:'disabled'});postMessage({ready:1});" +
+    "var n=Math.max(1,Math.ceil(T/S)),oL=new Float32Array(T),oR=new Float32Array(T),w=new Float32Array(T),win=new Float32Array(N).fill(1),buf=new Float32Array(2*N);" +
+    "for(var i=0;i<O;i++){win[i]=win[N-1-i]=i/O}" +
+    "for(var k=0;k<n;k++){var a=k*S,b=Math.min(a+N,T),m=b-a;buf.fill(0);buf.set(L.subarray(a,b),0);buf.set(R.subarray(a,b),N);" +
+    "var r=await ses.run({mix:new ort.Tensor('float32',buf,[1,2,N])}),st=r.stems.data,v=6*N;" +
+    "for(var s=0;s<m;s++){oL[a+s]+=st[v+s]*win[s];oR[a+s]+=st[v+N+s]*win[s];w[a+s]+=win[s]}postMessage({p:(k+1)/n,k:k+1,n:n})}" +
+    "for(var s2=0;s2<T;s2++){var q=Math.max(w[s2],1e-8);oL[s2]/=q;oR[s2]/=q}postMessage({L:oL,R:oR},[oL.buffer,oR.buffer])}catch(err){postMessage({err:String(err&&err.message||err)})}}";
+  function aiMsg(t, p) { $("aiMsg").textContent = t; if (p != null) $("aiBar").style.width = Math.round(p * 100) + "%"; }
+  function aiStopSrc() { if (AI.src) { try { AI.src.stop(); AI.src.disconnect(); } catch (e) {} AI.src = null; } }
+  function aiSync() { // the separated vocals feed the pitch lane, kept in step with the song
+    aiStopSrc(); if (!AI.vox || !A.aiVox || song.paused) return;
+    var src = S.ctx.createBufferSource(), r = song.playbackRate || 1; src.buffer = AI.vox; src.playbackRate.value = r;
+    if (song.preservesPitch !== false && r !== 1) src.detune.value = -1200 * Math.log2(r);
+    src.connect(A.aiVox); src.start(0, Math.min(song.currentTime, AI.vox.duration)); AI.src = src;
+  }
+  ["play", "playing", "pause", "seeked", "ratechange", "ended"].forEach(function (ev) { song.addEventListener(ev, aiSync); });
+  function aiReset(f) {
+    if (AI.worker) { AI.worker.terminate(); AI.worker = null; }
+    aiStopSrc(); AI.vox = null; AI.file = f || null; $("aiBox").hidden = !f; $("aiProg").hidden = true; $("aiBtn").disabled = false;
+    if (AI.url) { URL.revokeObjectURL(AI.url); AI.url = null; } $("aiDl").hidden = true; applyKaraoke();
+  }
+  async function aiModel() {
+    var cache = null; try { cache = await caches.open("ss-ai-v1"); var hit = await cache.match(AI_MODEL); if (hit) return hit.arrayBuffer(); } catch (e) {}
+    var res = await fetch(AI_MODEL); if (!res.ok) throw new Error("download " + res.status);
+    var tot = +res.headers.get("content-length") || 165612636, got = 0, parts = [], rd = res.body.getReader();
+    for (;;) { var c = await rd.read(); if (c.done) break; parts.push(c.value); got += c.value.length; aiMsg(L("Downloading the AI… {n} MB", { n: Math.round(got / 1048576) }), 0.5 * got / tot); }
+    var blob = new Blob(parts); try { if (cache) await cache.put(AI_MODEL, new Response(blob)); } catch (e) {}
+    return blob.arrayBuffer();
+  }
+  function wav(Lc, Rc, sr) {
+    var n = Lc.length, b = new ArrayBuffer(44 + n * 4), v = new DataView(b), o = 44;
+    function ws(off, t) { for (var i = 0; i < t.length; i++) v.setUint8(off + i, t.charCodeAt(i)); }
+    ws(0, "RIFF"); v.setUint32(4, 36 + n * 4, true); ws(8, "WAVE"); ws(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); ws(36, "data"); v.setUint32(40, n * 4, true);
+    for (var i = 0; i < n; i++) { var a = Math.max(-1, Math.min(1, Lc[i])), c = Math.max(-1, Math.min(1, Rc[i])); v.setInt16(o, a < 0 ? a * 32768 : a * 32767, true); v.setInt16(o + 2, c < 0 ? c * 32768 : c * 32767, true); o += 4; }
+    return new Blob([b], { type: "audio/wav" });
+  }
+  async function aiRun() {
+    var f = AI.file; if (!f || AI.worker) return;
+    if (!window.Worker || !window.WebAssembly) return toast("This browser can't run the AI. Try Chrome on a computer.");
+    $("aiBtn").disabled = true; $("aiProg").hidden = false; aiMsg(L("Preparing…"), 0);
+    try {
+      if (!ensureCtx()) throw new Error("audio");
+      if (!A.aiVox) { A.aiVox = S.ctx.createGain(); A.aiVox.gain.value = 0; A.aiVox.connect(A.melIn); }
+      var mix = await new OfflineAudioContext(2, 1, 44100).decodeAudioData(await f.arrayBuffer());
+      var Lc = mix.getChannelData(0), Rc = mix.numberOfChannels > 1 ? mix.getChannelData(1) : Lc;
+      var model = await aiModel(); if (AI.file !== f) return;
+      aiMsg(L("Starting the AI…"), 0.5);
+      var w = AI.worker = new Worker(URL.createObjectURL(new Blob(["var ORT='" + AI_ORT + "';" + AI_WORKER], { type: "application/javascript" })));
+      var t0 = 0, out = await new Promise(function (res, rej) {
+        w.onerror = function (e) { rej(new Error(e.message || "worker")); };
+        w.onmessage = function (e) {
+          var d = e.data; if (d.err) return rej(new Error(d.err)); if (d.ready) { t0 = performance.now(); return; }
+          if (d.p != null) { var left = (performance.now() - t0) / d.k * (d.n - d.k) / 1000; aiMsg(L("Removing vocals… {k}/{n} · about {m} min left", { k: d.k, n: d.n, m: Math.max(1, Math.ceil(left / 60)) }), 0.5 + 0.5 * d.p); return; }
+          res(d);
+        };
+        w.postMessage({ model: model, L: new Float32Array(Lc), R: new Float32Array(Rc) }, [model]);
+      });
+      w.terminate(); AI.worker = null; if (AI.file !== f) return;
+      var n = Lc.length, iL = new Float32Array(n), iR = new Float32Array(n);
+      for (var i = 0; i < n; i++) { iL[i] = Lc[i] - out.L[i]; iR[i] = Rc[i] - out.R[i]; }
+      var vb = S.ctx.createBuffer(1, n, 44100), vd = vb.getChannelData(0);
+      for (var j = 0; j < n; j++) vd[j] = 0.5 * (out.L[j] + out.R[j]);
+      AI.vox = vb;
+      var blob = wav(iL, iR, 44100); if (AI.url) URL.revokeObjectURL(AI.url); AI.url = URL.createObjectURL(blob);
+      song.pause(); song.src = AI.url; song.load();
+      $("karaoke").checked = false; applyKaraoke();
+      $("aiDl").href = AI.url; $("aiDl").download = "SurSangam_" + (S.songTitle || "song").replace(/\s+/g, "_") + "_karaoke.wav"; $("aiDl").hidden = false;
+      tx($("songName"), "♪ {t}", { t: S.songTitle + " · AI karaoke" });
+      $("aiProg").hidden = true; toast(L("Vocals removed! Your karaoke track is ready."));
+    } catch (e) {
+      if (AI.worker) { AI.worker.terminate(); AI.worker = null; }
+      $("aiProg").hidden = true; $("aiBtn").disabled = false;
+      if (AI.file === f) toast(L("The AI couldn't finish on this device. Karaoke mode still works.") + " (" + String(e && e.message || e).slice(0, 60) + ")");
+    }
+  }
+  $("aiBtn").addEventListener("click", aiRun);
+  $("aiStop").addEventListener("click", function () { var f = AI.file; aiReset(f); });
+
   $("songFile").addEventListener("change", function () {
     var f = this.files && this.files[0];
     if (!f) return;
@@ -816,7 +912,7 @@
       if (!A.songSrc) { A.songSrc = S.ctx.createMediaElementSource(song); A.songSrc.connect(A.normal); A.songSrc.connect(A.split); A.songSrc.connect(A.melOrig); applyKaraoke(); }
       if (S.songUrl) URL.revokeObjectURL(S.songUrl);
       S.songUrl = URL.createObjectURL(f);
-      song.src = S.songUrl; song.load();
+      song.src = S.songUrl; song.load(); aiReset(f);
       S.songTitle = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
       S.hasSong = true;
       tx($("songName"), "♪ {t}", { t: S.songTitle });
