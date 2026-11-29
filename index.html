@@ -291,9 +291,36 @@
             <video class="x-vid" id="resultVid" controls playsinline></video>
             <div class="x-row">
               <button class="x-btn is-on" id="saveBtn" data-i18n="save">⬇ Save</button>
+              <button class="x-btn" id="editBtn" type="button" hidden data-i18n="edBtn">🎚️ Edit voice</button>
               <button class="x-btn" id="shareBtn" data-i18n="share">↗ Share</button>
               <button class="x-btn" id="againBtn" data-i18n="again">↺ Re-record</button>
             </div>
+          </div>
+          <div class="x-card" id="edCard" hidden>
+            <h2 data-i18n="edTitle">Voice editor</h2>
+            <p class="x-muted" data-i18n="edHint">Plays your take with the changes. Every control is live.</p>
+            <div class="x-row"><button class="x-btn is-on x-grow" type="button" id="edPlay" data-i18n="play">▶ Play</button><button class="x-btn" type="button" id="edReset" data-i18n="edReset">↺ Reset</button><button class="x-btn" type="button" id="edClose" data-i18n="edClose">✕ Close</button></div>
+            <h3 data-i18n="edPitch">Note / Pitch</h3>
+            <div class="x-slider"><span data-i18n="edSemi">Semitones</span><input type="range" id="edSemi" min="-6" max="6" step="0.5" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="edFine">Fine (cents)</span><input type="range" id="edCents" min="-50" max="50" value="0" /><output>0</output></div>
+            <p class="x-muted" id="edNoPitch" hidden data-i18n="edNoPitch">Pitch change isn't supported in this browser.</p>
+            <h3 data-i18n="edTone">Tone</h3>
+            <div class="x-chips" id="edPresets"><button class="x-btn is-on" type="button" data-ed="natural" data-i18n="pNatural">Natural</button><button class="x-btn" type="button" data-ed="warm" data-i18n="pWarm">Warm</button><button class="x-btn" type="button" data-ed="bright" data-i18n="pBright">Bright</button><button class="x-btn" type="button" data-ed="studio" data-i18n="pStudio">Studio</button><button class="x-btn" type="button" data-ed="radio" data-i18n="pRadio">Radio</button><button class="x-btn" type="button" data-ed="film" data-i18n="pOldFilm">Old Film</button></div>
+            <div class="x-slider"><span data-i18n="edBass">Bass</span><input type="range" id="edBass" min="-12" max="12" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="edMid">Mid</span><input type="range" id="edMid" min="-12" max="12" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="edTreble">Treble</span><input type="range" id="edTreble" min="-12" max="12" value="0" /><output>0</output></div>
+            <h3 data-i18n="edClean">Clean up</h3>
+            <label class="x-switch"><input type="checkbox" id="edHiss" /> <span data-i18n="edHiss">Remove hiss/hum</span></label>
+            <label class="x-switch"><input type="checkbox" id="edPolish" /> <span data-i18n="edPolish">Polish</span></label>
+            <h3 data-i18n="edSpace">Echo &amp; reverb</h3>
+            <div class="x-slider"><span data-i18n="echo">Echo</span><input type="range" id="edEcho" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="reverb">Reverb</span><input type="range" id="edRev" min="0" max="100" value="0" /><output>0</output></div>
+            <h3 data-i18n="edMix">Mix</h3>
+            <div class="x-slider"><span data-i18n="edVoxVol">Voice volume</span><input type="range" id="edVox" min="0" max="200" value="100" /><output>100</output></div>
+            <div class="x-slider"><span data-i18n="musicVol">Music volume</span><input type="range" id="edMus" min="0" max="150" value="100" /><output>100</output></div>
+            <div class="x-slider"><span data-i18n="vsync">Voice timing (ms)</span><input type="range" id="edTime" min="-300" max="300" step="10" value="0" /><output>0</output></div>
+            <div id="edProg" hidden><p class="x-muted" data-i18n="edApplying">Applying… keep this tab open</p><div class="x-meter"><div id="edBar"></div></div></div>
+            <button class="x-big" type="button" id="edApply" data-i18n="edApply">✓ Apply &amp; save new take</button>
           </div>
 
           <div class="x-card">
@@ -566,7 +593,20 @@
     akFirst: { en: "Spin for the first letter", kn: "ಮೊದಲ ಅಕ್ಷರಕ್ಕಾಗಿ ತಿರುಗಿಸಿ" }, akNextL: { en: "Pick the next team's letter", kn: "ಮುಂದಿನ ತಂಡದ ಅಕ್ಷರ ಆರಿಸಿ" },
     akUp: { en: "Time's up! Sang it or missed?", kn: "ಸಮಯ ಮುಗಿಯಿತು! ಹಾಡಿದರೇ ಅಥವಾ ತಪ್ಪಿತೇ?" },
     akR1: { en: "Duet round: two members sing together", kn: "ಜೋಡಿ ಸುತ್ತು: ಇಬ್ಬರು ಸದಸ್ಯರು ಒಟ್ಟಿಗೆ ಹಾಡಿ" }, akR2: { en: "Kannada only", kn: "ಕನ್ನಡ ಹಾಡುಗಳು ಮಾತ್ರ" },
-    akR3: { en: "Old classics (before 1990)", kn: "ಹಳೆಯ ಕ್ಲಾಸಿಕ್ ಹಾಡುಗಳು (1990ಕ್ಕಿಂತ ಮೊದಲು)" }, akR4: { en: "Sing only the tune, hum, no words", kn: "ರಾಗ ಮಾತ್ರ ಗುನುಗಿ, ಪದಗಳಿಲ್ಲ" }
+    akR3: { en: "Old classics (before 1990)", kn: "ಹಳೆಯ ಕ್ಲಾಸಿಕ್ ಹಾಡುಗಳು (1990ಕ್ಕಿಂತ ಮೊದಲು)" }, akR4: { en: "Sing only the tune, hum, no words", kn: "ರಾಗ ಮಾತ್ರ ಗುನುಗಿ, ಪದಗಳಿಲ್ಲ" },
+    edBtn: { en: "🎚️ Edit voice", kn: "🎚️ ಧ್ವನಿ ತಿದ್ದಿ" }, edTitle: { en: "Voice editor", kn: "ಧ್ವನಿ ಸಂಪಾದಕ" },
+    edHint: { en: "Plays your take with the changes. Every control is live.", kn: "ಬದಲಾವಣೆಗಳೊಂದಿಗೆ ನಿಮ್ಮ ಟೇಕ್ ಪ್ಲೇ ಆಗುತ್ತದೆ. ಎಲ್ಲ ನಿಯಂತ್ರಣಗಳು ತಕ್ಷಣ ಕೆಲಸ ಮಾಡುತ್ತವೆ." },
+    edReset: { en: "↺ Reset", kn: "↺ ಮರುಹೊಂದಿಸಿ" }, edClose: { en: "✕ Close", kn: "✕ ಮುಚ್ಚಿ" },
+    edPitch: { en: "Note / Pitch", kn: "ಸ್ವರ / ಶ್ರುತಿ" }, edSemi: { en: "Semitones", kn: "ಅರ್ಧಸ್ವರಗಳು" }, edFine: { en: "Fine (cents)", kn: "ಸೂಕ್ಷ್ಮ (ಸೆಂಟ್)" },
+    edNoPitch: { en: "Pitch change isn't supported in this browser.", kn: "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಶ್ರುತಿ ಬದಲಾವಣೆ ಬೆಂಬಲಿತವಿಲ್ಲ." },
+    edTone: { en: "Tone", kn: "ಧ್ವನಿಗುಣ" }, edBass: { en: "Bass", kn: "ಬಾಸ್" }, edMid: { en: "Mid", kn: "ಮಧ್ಯ" }, edTreble: { en: "Treble", kn: "ಟ್ರೆಬಲ್" },
+    pWarm: { en: "Warm", kn: "ಬೆಚ್ಚಗೆ" }, pBright: { en: "Bright", kn: "ಪ್ರಖರ" }, pOldFilm: { en: "Old Film", kn: "ಹಳೆಯ ಸಿನಿಮಾ" },
+    edClean: { en: "Clean up", kn: "ಸ್ವಚ್ಛಗೊಳಿಸಿ" }, edHiss: { en: "Remove hiss/hum", kn: "ಸೀಳು/ಗುಂಯ್ ಶಬ್ದ ತೆಗೆದುಹಾಕಿ" }, edPolish: { en: "Polish", kn: "ಹೊಳಪು" },
+    edSpace: { en: "Echo & reverb", kn: "ಪ್ರತಿಧ್ವನಿ ಮತ್ತು ರಿವರ್ಬ್" }, edMix: { en: "Mix", kn: "ಮಿಶ್ರಣ" }, edVoxVol: { en: "Voice volume", kn: "ಧ್ವನಿಯ ವಾಲ್ಯೂಮ್" },
+    edApply: { en: "✓ Apply & save new take", kn: "✓ ಅನ್ವಯಿಸಿ, ಹೊಸ ಟೇಕ್ ಉಳಿಸಿ" }, edApplying: { en: "Applying… keep this tab open", kn: "ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ… ಈ ಟ್ಯಾಬ್ ತೆರೆದಿಡಿ" },
+    m42: { en: "Edited take saved. Tap Save to download.", kn: "ತಿದ್ದಿದ ಟೇಕ್ ಉಳಿಯಿತು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಉಳಿಸಿ ಒತ್ತಿ." },
+    m43: { en: "Couldn't open the voice editor for this take.", kn: "ಈ ಟೇಕ್‌ಗೆ ಧ್ವನಿ ಸಂಪಾದಕ ತೆರೆಯಲಾಗಲಿಲ್ಲ." },
+    m44: { en: "Preparing your voice…", kn: "ನಿಮ್ಮ ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…" }, m45: { en: "Applying the edit failed.", kn: "ತಿದ್ದುಪಡಿ ಅನ್ವಯಿಸಲು ವಿಫಲವಾಯಿತು." }
   };
   var BY_EN = {}; Object.keys(I18N).forEach(function (k) { BY_EN[I18N[k].en] = k; });
   var LANG = "";
@@ -684,6 +724,8 @@
         A.melIn.connect(bpH); bpH.connect(bpL); bpL.connect(A.musPitch);
         A.melBus = c.createGain(); A.melOrig = c.createGain(); A.melOrig.gain.value = 0;
         A.musicGain.connect(A.melBus); A.melBus.connect(A.melIn); A.melOrig.connect(A.melIn);
+        // Stems for the voice editor: dry voice and the music as mixed.
+        A.voxStemDest = c.createMediaStreamDestination(); A.musStemDest = c.createMediaStreamDestination(); A.musRec.connect(A.musStemDest);
         applyPreset(S.preset); applyVolumes(); applyKaraoke();
       }
       if (S.ctx.state === "suspended") S.ctx.resume().catch(function () {});
@@ -967,6 +1009,7 @@
       S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: S.micAEC, noiseSuppression: S.micAEC, autoGainControl: false } });
       autoSync();
       A.micSrc = S.ctx.createMediaStreamSource(S.micStream); A.micSrc.connect(A.hp); A.micSrc.connect(A.micPitch);
+      if (A.voxStemDest) A.micSrc.connect(A.voxStemDest);
       tx($("micBtn"), "🎙️ Mic on"); $("micBtn").classList.add("is-on");
       return true;
     } catch (e) {
@@ -1615,6 +1658,14 @@
       S.recorder.onstop = finishRecording;
       S.recorder.onerror = function () { toast("Recording hit a problem and stopped."); };
       S.recorder.start(1000);
+      S.stemRecs = []; S.stemChunks = [[], []]; S.stemDone = null;
+      if (STEM_MIME !== null && A.voxStemDest) [A.voxStemDest, A.musStemDest].forEach(function (d, i) {
+        try {
+          var r = new MediaRecorder(d.stream, STEM_MIME ? { mimeType: STEM_MIME } : undefined);
+          r.ondataavailable = function (e) { if (e.data && e.data.size) S.stemChunks[i].push(e.data); };
+          r.start(1000); S.stemRecs.push(r);
+        } catch (e) {}
+      });
       S.recording = true; S.recStart = performance.now();
       $("recbar").classList.add("is-on"); $("stopBtn").disabled = false; $("stopBtn").classList.add("x-rec");
       if (D.on && D.usePartner) startPartner();
@@ -1637,6 +1688,9 @@
     S.ending = 0;
     S.recording = false;
     try { S.lastScore = summarize(); } catch (e) { S.lastScore = null; }
+    S.stemDone = Promise.all((S.stemRecs || []).map(function (r) {
+      return new Promise(function (res) { r.onstop = res; try { if (r.state !== "inactive") r.stop(); else res(); } catch (e) { res(); } });
+    }));
     try { S.recorder.stop(); } catch (e) { toast("Couldn't stop cleanly; saving what we have."); finishRecording(); }
     try { song.pause(); clearTimeout(D.timer); pv.pause(); } catch (e) {}
     if (ytActive()) ytPause();
@@ -1654,8 +1708,9 @@
         title: (D.usePartner ? S.songTitle || D.title : S.songTitle) || "A cappella",
         secs: (performance.now() - S.recStart) / 1000, at: new Date(), score: S.lastScore
       };
+      take.dur = take.secs; edAttach(take);
       S.takes.unshift(take); S.lastTake = take;
-      $("resultVid").src = take.url; $("resultCard").hidden = false; showScore(take.score);
+      $("resultVid").src = take.url; $("resultCard").hidden = false; showScore(take.score); edBtnSync();
       $("resultCard").scrollIntoView({ behavior: "smooth", block: "center" });
       renderRecs();
       toast("Recorded! Save or share your take.");
@@ -1686,6 +1741,166 @@
   $("saveBtn").addEventListener("click", function () { if (S.lastTake) saveTake(S.lastTake); else toast("Record a take first, then save it."); });
   $("shareBtn").addEventListener("click", function () { if (S.lastTake) shareTake(S.lastTake); else toast("Record a take first, then share it."); });
   $("againBtn").addEventListener("click", function () { $("resultCard").hidden = true; try { $("resultVid").pause(); } catch (e) {} startRecording(); });
+
+  // ---------- Voice editor (own AudioContext; plays the dry voice + music stems in sync with resultVid) ----------
+  var STEM_MIME = (function () {
+    try { if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return null;
+      var l = ["audio/webm;codecs=opus", "audio/mp4"]; for (var i = 0; i < l.length; i++) if (MediaRecorder.isTypeSupported(l[i])) return l[i]; return "";
+    } catch (e) { return null; }
+  })();
+  var E = { ctx: null, open: false, take: null, src: [], playing: false, pitchOk: false, pre: { hp: 0, lp: 0 }, rec: null };
+  var ED_PRE = { natural: [0, 0, 0, 0, 0], warm: [4, -1, -3, 0, 0], bright: [-2, 2, 5, 0, 0], studio: [2, 2, 3, 0, 0], radio: [-6, 6, -6, 300, 3400], film: [-4, 3, -6, 400, 5000] };
+  var ED_SHIFT = "class P extends AudioWorkletProcessor{static get parameterDescriptors(){return[{name:'ratio',defaultValue:1,minValue:0.5,maxValue:2,automationRate:'k-rate'}]}" +
+    "constructor(){super();this.N=Math.round(sampleRate*0.06);this.b=new Float32Array(this.N);this.w=0;this.d=0}" +
+    "process(I,O,p){var x=I[0]&&I[0][0],o=O[0][0],r=p.ratio[0],N=this.N,b=this.b;if(!o)return true;" +
+    "for(var n=0;n<o.length;n++){b[this.w]=x?x[n]:0;var s=0;for(var k=0;k<2;k++){var dk=(this.d+k*N/2)%N,win=0.5-0.5*Math.cos(2*Math.PI*dk/N),rp=this.w-dk;if(rp<0)rp+=N;" +
+    "var i=Math.floor(rp),f=rp-i,a=b[i],c=b[(i+1)%N];s+=(a+(c-a)*f)*win}o[n]=s;this.d+=1-r;if(this.d<0)this.d+=N;if(this.d>=N)this.d-=N;this.w=(this.w+1)%N}" +
+    "for(var c2=1;c2<O[0].length;c2++)O[0][c2].set(o);return true}}registerProcessor('ss-shift',P);";
+  function edAttach(take) {
+    var chunks = S.stemChunks, done = S.stemDone || Promise.resolve();
+    done.then(function () {
+      if (!chunks || !chunks[0].length || !chunks[1].length) return;
+      var type = (STEM_MIME || chunks[0][0].type || "audio/webm").split(";")[0];
+      take.vox = new Blob(chunks[0], { type: type }); take.mus = new Blob(chunks[1], { type: type });
+      edBtnSync();
+    });
+  }
+  function edBtnSync() { $("editBtn").hidden = !(S.lastTake && S.lastTake.vox && S.lastTake.mus && STEM_MIME !== null && window.AudioContext); }
+  async function edGraph() {
+    var c = E.ctx = new AudioContext(), n = {};
+    n.vin = c.createGain(); n.pDry = c.createGain(); n.pWet = c.createGain(); n.pWet.gain.value = 0; n.pre = c.createGain();
+    n.vin.connect(n.pDry); n.pDry.connect(n.pre);
+    try {
+      await c.audioWorklet.addModule(URL.createObjectURL(new Blob([ED_SHIFT], { type: "application/javascript" })));
+      n.shift = new AudioWorkletNode(c, "ss-shift", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
+      n.vin.connect(n.shift); n.shift.connect(n.pWet); n.pWet.connect(n.pre); E.pitchOk = true;
+    } catch (e) { E.pitchOk = false; }
+    function bq(type, f) { var b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; return b; }
+    n.hp = bq("highpass", 10); n.notch = bq("peaking", 50); n.notch.Q.value = 4; n.notch.gain.value = 0;
+    n.lp = bq("lowpass", Math.min(20000, c.sampleRate / 2 - 100)); n.bass = bq("lowshelf", 200); n.mid = bq("peaking", 2500); n.mid.Q.value = 1; n.treb = bq("highshelf", 7000);
+    n.comp = c.createDynamicsCompressor(); n.make = c.createGain(); n.out = c.createGain();
+    [n.pre, n.hp, n.notch, n.lp, n.bass, n.mid, n.treb, n.comp, n.make, n.out].reduce(function (a, b) { a.connect(b); return b; });
+    n.delay = c.createDelay(1); n.delay.delayTime.value = 0.28; n.fb = c.createGain(); n.fb.gain.value = 0.35; n.echo = c.createGain();
+    n.make.connect(n.delay); n.delay.connect(n.fb); n.fb.connect(n.delay); n.delay.connect(n.echo); n.echo.connect(n.out);
+    n.conv = c.createConvolver(); n.rev = c.createGain(); n.make.connect(n.conv); n.conv.connect(n.rev); n.rev.connect(n.out);
+    var len = Math.floor(c.sampleRate * 2.2), ir = c.createBuffer(2, len, c.sampleRate);
+    for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    n.conv.buffer = ir;
+    n.mus = c.createGain(); n.mix = c.createGain(); n.out.connect(n.mix); n.mus.connect(n.mix);
+    n.mix.connect(c.destination); n.dest = c.createMediaStreamDestination(); n.mix.connect(n.dest);
+    E.n = n;
+    $("edNoPitch").hidden = E.pitchOk; $("edSemi").disabled = $("edCents").disabled = !E.pitchOk;
+  }
+  function edApply() {
+    if (!E.n) return;
+    var n = E.n, v = function (id) { return +$(id).value; }, sr = E.ctx.sampleRate;
+    var ratio = Math.pow(2, v("edSemi") / 12 + v("edCents") / 1200), on = E.pitchOk && ratio !== 1;
+    if (n.shift) n.shift.parameters.get("ratio").value = ratio;
+    n.pDry.gain.value = on ? 0 : 1; n.pWet.gain.value = on ? 1 : 0;
+    n.bass.gain.value = v("edBass"); n.mid.gain.value = v("edMid"); n.treb.gain.value = v("edTreble");
+    var hiss = $("edHiss").checked, pol = $("edPolish").checked;
+    n.hp.frequency.value = Math.max(hiss ? 90 : 10, E.pre.hp || 0); n.notch.gain.value = hiss ? -9 : 0;
+    n.lp.frequency.value = E.pre.lp || Math.min(20000, sr / 2 - 100);
+    n.comp.threshold.value = pol ? -24 : 0; n.comp.ratio.value = pol ? 4 : 1; n.make.gain.value = pol ? 1.4 : 1;
+    n.echo.gain.value = v("edEcho") / 100; n.rev.gain.value = v("edRev") / 100;
+    n.out.gain.value = v("edVox") / 100; n.mus.gain.value = v("edMus") / 100;
+  }
+  function edStop() { E.src.forEach(function (s) { try { s.stop(); s.disconnect(); } catch (e) {} }); E.src = []; E.playing = false; }
+  function edStart(t) { // start both stems at video time t; voice timing offsets the voice start
+    edStop(); if (!E.vbuf) return;
+    var c = E.ctx, now = c.currentTime + 0.02, off = +$("edTime").value / 1000;
+    var m = c.createBufferSource(); m.buffer = E.mbuf; m.connect(E.n.mus); if (t < E.mbuf.duration) m.start(now, t);
+    var vs = c.createBufferSource(); vs.buffer = E.vbuf; vs.connect(E.n.vin); var p = t - off;
+    if (p >= 0) { if (p < E.vbuf.duration) vs.start(now, p); } else vs.start(now - p, 0);
+    E.src = [m, vs]; E.t0 = t; E.c0 = now; E.playing = true;
+  }
+  function edTime() { return E.t0 + (E.ctx.currentTime - E.c0); }
+  function decode(blob) { return blob.arrayBuffer().then(function (ab) { return new Promise(function (res, rej) { E.ctx.decodeAudioData(ab, res, rej); }); }); }
+  async function edOpen() {
+    var t = S.lastTake; if (!t || !t.vox) return;
+    try {
+      if (!E.ctx) await edGraph();
+      if (E.ctx.state === "suspended") await E.ctx.resume();
+      if (E.take !== t) { toast("Preparing your voice…"); E.vbuf = await decode(t.vox); E.mbuf = await decode(t.mus); E.take = t; edReset(); }
+    } catch (e) { E.take = null; E.vbuf = null; return toast("Couldn't open the voice editor for this take."); }
+    var vid = $("resultVid"); E.open = true; vid.muted = true; vid.pause();
+    $("edCard").hidden = false; $("edCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function edClose() {
+    if (E.rec) { E.abort = true; try { E.rec.stop(); } catch (e) {} }
+    if (!E.open) return;
+    E.open = false; edStop(); $("edCard").hidden = true; $("edProg").hidden = true;
+    var vid = $("resultVid"); try { vid.pause(); } catch (e) {} vid.muted = false;
+    if (E.ctx) E.ctx.suspend().catch(function () {});
+  }
+  function edReset() {
+    [["edSemi", 0], ["edCents", 0], ["edBass", 0], ["edMid", 0], ["edTreble", 0], ["edEcho", 0], ["edRev", 0], ["edVox", 100], ["edMus", 100], ["edTime", 0]].forEach(function (p) { $(p[0]).value = p[1]; bindOut($(p[0])); });
+    $("edHiss").checked = $("edPolish").checked = false; edPreset("natural");
+  }
+  function edPreset(k) {
+    var p = ED_PRE[k]; E.pre = { hp: p[3], lp: p[4] };
+    $("edBass").value = p[0]; $("edMid").value = p[1]; $("edTreble").value = p[2];
+    ["edBass", "edMid", "edTreble"].forEach(function (id) { bindOut($(id)); });
+    document.querySelectorAll("#edPresets .x-btn").forEach(function (b) { b.classList.toggle("is-on", b.dataset.ed === k); });
+    edApply();
+  }
+  document.querySelectorAll("#edPresets .x-btn").forEach(function (b) { b.addEventListener("click", function () { edPreset(b.dataset.ed); }); });
+  ["edSemi", "edCents", "edBass", "edMid", "edTreble", "edEcho", "edRev", "edVox", "edMus", "edTime", "edHiss", "edPolish"].forEach(function (id) {
+    $(id).addEventListener(id === "edHiss" || id === "edPolish" ? "change" : "input", function () {
+      bindOut(this); edApply(); if (id === "edTime" && E.playing) edStart($("resultVid").currentTime);
+    });
+  });
+  (function () {
+    var vid = $("resultVid");
+    vid.addEventListener("playing", function () { if (E.open) { tx($("edPlay"), "❚❚ Pause"); E.ctx.resume().catch(function () {}); edStart(vid.currentTime); } });
+    vid.addEventListener("seeked", function () { if (E.open && !vid.paused) edStart(vid.currentTime); });
+    ["pause", "waiting", "ended"].forEach(function (ev) { vid.addEventListener(ev, function () { if (E.open) { edStop(); if (ev !== "waiting") tx($("edPlay"), "▶ Play"); } if (ev === "ended" && E.rec) E.rec.stop(); }); });
+    setInterval(function () {
+      if (!E.open || !E.playing || vid.paused) return;
+      if (Math.abs(edTime() - vid.currentTime) > 0.08) edStart(vid.currentTime);
+      if (E.rec) $("edBar").style.width = Math.min(100, vid.currentTime / (E.take.dur || vid.duration || 1) * 100) + "%";
+    }, 200);
+  })();
+  $("editBtn").addEventListener("click", edOpen);
+  $("edClose").addEventListener("click", edClose);
+  $("edReset").addEventListener("click", edReset);
+  $("againBtn").addEventListener("click", edClose); $("recBtn").addEventListener("click", edClose);
+  document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", edClose); });
+  $("edPlay").addEventListener("click", function () { var vid = $("resultVid"); if (E.rec) return; if (vid.paused || vid.ended) vid.play().catch(function () {}); else vid.pause(); });
+  $("edApply").addEventListener("click", async function () {
+    if (!E.open || E.rec) return;
+    var vid = $("resultVid"), src = E.take, cvs = document.createElement("canvas"), cx = cvs.getContext("2d"), chunks = [];
+    cvs.width = 720; cvs.height = 1280;
+    try {
+      vid.pause(); edStop(); vid.currentTime = 0;
+      await new Promise(function (r) { var to = setTimeout(r, 1500); vid.addEventListener("seeked", function () { clearTimeout(to); r(); }, { once: true }); });
+      var stream = new MediaStream();
+      cvs.captureStream(30).getVideoTracks().forEach(function (t) { stream.addTrack(t); });
+      E.n.dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
+      var mime = pickMime(), opts = { videoBitsPerSecond: 4000000, audioBitsPerSecond: 160000 }; if (mime) opts.mimeType = mime;
+      var rec = E.rec = new MediaRecorder(stream, opts); E.abort = false;
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        E.rec = null; $("edProg").hidden = true; $("edApply").disabled = false; stream.getTracks().forEach(function (t) { t.stop(); });
+        if (E.abort) return;
+        var type = (rec.mimeType || "video/webm").split(";")[0], ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm", blob = new Blob(chunks, { type: type });
+        if (!blob.size) return toast("Applying the edit failed.");
+        var nt = { id: Date.now(), blob: blob, url: URL.createObjectURL(blob), ext: ext, type: type, duet: src.duet,
+          name: src.name.replace(/\.\w+$/, "") + "_edited." + ext, title: src.title, secs: src.secs, dur: src.dur, at: new Date(), score: src.score, vox: src.vox, mus: src.mus };
+        edClose(); S.takes.unshift(nt); S.lastTake = nt; vid.src = nt.url; edBtnSync(); renderRecs();
+        toast("Edited take saved. Tap Save to download.");
+      };
+      (function draw() {
+        if (!E.rec) return;
+        var w = vid.videoWidth || 720, h = vid.videoHeight || 1280, s = Math.max(720 / w, 1280 / h);
+        cx.fillStyle = "#000"; cx.fillRect(0, 0, 720, 1280);
+        try { cx.drawImage(vid, (720 - w * s) / 2, (1280 - h * s) / 2, w * s, h * s); } catch (e) {}
+        requestAnimationFrame(draw);
+      })();
+      $("edBar").style.width = "0%"; $("edProg").hidden = false; $("edApply").disabled = true;
+      rec.start(1000); await vid.play();
+    } catch (e) { if (E.rec) { E.abort = true; try { E.rec.stop(); } catch (x) {} } E.rec = null; $("edProg").hidden = true; $("edApply").disabled = false; toast("Applying the edit failed."); }
+  });
 
   // ---------- Recordings list ----------
   function renderRecs() {
