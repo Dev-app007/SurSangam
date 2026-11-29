@@ -267,6 +267,8 @@
             <label class="x-switch"><input type="checkbox" id="laneOn" checked /> <span data-i18n="lane">Show pitch lane</span></label>
             <label class="x-switch"><input type="checkbox" id="titleCard" checked /> <span data-i18n="titleCard">Title card</span></label>
             <p class="x-muted" data-i18n="titleHint">Opens your video with a 3 s title and closes it with a 2 s outro.</p>
+            <div class="x-slider"><span data-i18n="camZoom">Camera zoom</span><input type="range" id="camZoom" min="0" max="100" value="0" /><output>0</output></div>
+            <p class="x-muted" data-i18n="camZoomHint">0 shows the whole camera view, from a distance. Slide up to come closer.</p>
             <div class="x-row"><button class="x-btn" id="camBtn" data-i18n="cam">📷 Enable camera</button><button class="x-btn" id="micBtn" data-i18n="mic">🎙️ Enable mic</button></div>
           </div>
           <div class="x-card">
@@ -313,6 +315,8 @@
             <div class="x-slider"><span data-i18n="edBass">Bass</span><input type="range" id="edBass" min="-12" max="12" value="0" /><output>0</output></div>
             <div class="x-slider"><span data-i18n="edMid">Mid</span><input type="range" id="edMid" min="-12" max="12" value="0" /><output>0</output></div>
             <div class="x-slider"><span data-i18n="edTreble">Treble</span><input type="range" id="edTreble" min="-12" max="12" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="edTex">Smooth ↔ Rough</span><input type="range" id="edTex" min="-100" max="100" value="0" /><output>0</output></div>
+            <p class="x-muted" data-i18n="edTexHint">Left makes your voice smooth and silky. Right adds grit and rasp.</p>
             <h3 data-i18n="edClean">Clean up</h3>
             <label class="x-switch"><input type="checkbox" id="edHiss" /> <span data-i18n="edHiss">Remove hiss/hum</span></label>
             <label class="x-switch"><input type="checkbox" id="edPolish" /> <span data-i18n="edPolish">Polish</span></label>
@@ -466,7 +470,7 @@
     rec: { en: "● Record", kn: "● ರೆಕಾರ್ಡ್" }, stop: { en: "■ Stop", kn: "■ ನಿಲ್ಲಿಸಿ" },
     audioOnly: { en: "Audio only (visualiser, no camera)", kn: "ಆಡಿಯೋ ಮಾತ್ರ (ದೃಶ್ಯ ಪರಿಣಾಮ, ಕ್ಯಾಮೆರಾ ಇಲ್ಲ)" },
     lane: { en: "Show pitch lane", kn: "ಶ್ರುತಿ ರೇಖೆ ತೋರಿಸಿ" },
-    cam: { en: "📷 Enable camera", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOn: { en: "📷 Camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ" }, camTurnOff: { en: "📷 Turn camera off", kn: "📷 ಕ್ಯಾಮೆರಾ ಆಫ್ ಮಾಡಿ" }, camTurnOn: { en: "📷 Turn camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOffT: { en: "Camera off", kn: "ಕ್ಯಾಮೆರಾ ಆಫ್" }, camOnT: { en: "Camera on", kn: "ಕ್ಯಾಮೆರಾ ಆನ್" },
+    cam: { en: "📷 Enable camera", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camZoom: { en: "Camera zoom", kn: "ಕ್ಯಾಮೆರಾ ಜೂಮ್" }, camZoomHint: { en: "0 shows the whole camera view, from a distance. Slide up to come closer.", kn: "0 ಇಟ್ಟರೆ ಕ್ಯಾಮೆರಾದ ಪೂರ್ಣ ದೃಶ್ಯ, ದೂರದಿಂದ. ಹತ್ತಿರ ಬರಲು ಮೇಲೆ ಸರಿಸಿ." }, camOn: { en: "📷 Camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ" }, camTurnOff: { en: "📷 Turn camera off", kn: "📷 ಕ್ಯಾಮೆರಾ ಆಫ್ ಮಾಡಿ" }, camTurnOn: { en: "📷 Turn camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOffT: { en: "Camera off", kn: "ಕ್ಯಾಮೆರಾ ಆಫ್" }, camOnT: { en: "Camera on", kn: "ಕ್ಯಾಮೆರಾ ಆನ್" },
     mic: { en: "🎙️ Enable mic", kn: "🎙️ ಮೈಕ್ ಆನ್ ಮಾಡಿ" }, micOn: { en: "🎙️ Mic on", kn: "🎙️ ಮೈಕ್ ಆನ್ ಆಗಿದೆ" },
     stageBg: { en: "Stage background", kn: "ವೇದಿಕೆ ಹಿನ್ನೆಲೆ" }, beat: { en: "Beat react", kn: "ತಾಳಕ್ಕೆ ಸ್ಪಂದನೆ" },
     bgHint: { en: "Cuts you out of the camera and puts you on stage. In a duet it applies to your camera half.", kn: "ಕ್ಯಾಮೆರಾದಿಂದ ನಿಮ್ಮನ್ನು ಬೇರ್ಪಡಿಸಿ ವೇದಿಕೆಯ ಮೇಲೆ ಇರಿಸುತ್ತದೆ. ಜೋಡಿ ಗಾಯನದಲ್ಲಿ ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ಭಾಗಕ್ಕೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ." },
@@ -603,7 +607,7 @@
     edReset: { en: "↺ Reset", kn: "↺ ಮರುಹೊಂದಿಸಿ" }, edClose: { en: "✕ Close", kn: "✕ ಮುಚ್ಚಿ" },
     edPitch: { en: "Note / Pitch", kn: "ಸ್ವರ / ಶ್ರುತಿ" }, edSemi: { en: "Semitones", kn: "ಅರ್ಧಸ್ವರಗಳು" }, edFine: { en: "Fine (cents)", kn: "ಸೂಕ್ಷ್ಮ (ಸೆಂಟ್)" },
     edNoPitch: { en: "Pitch change isn't supported in this browser.", kn: "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಶ್ರುತಿ ಬದಲಾವಣೆ ಬೆಂಬಲಿತವಿಲ್ಲ." },
-    edTone: { en: "Tone", kn: "ಧ್ವನಿಗುಣ" }, edBass: { en: "Bass", kn: "ಬಾಸ್" }, edMid: { en: "Mid", kn: "ಮಧ್ಯ" }, edTreble: { en: "Treble", kn: "ಟ್ರೆಬಲ್" },
+    edTone: { en: "Tone", kn: "ಧ್ವನಿಗುಣ" }, edBass: { en: "Bass", kn: "ಬಾಸ್" }, edMid: { en: "Mid", kn: "ಮಧ್ಯ" }, edTreble: { en: "Treble", kn: "ಟ್ರೆಬಲ್" }, edTex: { en: "Smooth ↔ Rough", kn: "ಮೃದು ↔ ಒರಟು" }, edTexHint: { en: "Left makes your voice smooth and silky. Right adds grit and rasp.", kn: "ಎಡಕ್ಕೆ ಸರಿಸಿದರೆ ಧ್ವನಿ ಮೃದು, ನಯ. ಬಲಕ್ಕೆ ಸರಿಸಿದರೆ ಒರಟು, ಗಡಸು." },
     pWarm: { en: "Warm", kn: "ಬೆಚ್ಚಗೆ" }, pBright: { en: "Bright", kn: "ಪ್ರಖರ" }, pOldFilm: { en: "Old Film", kn: "ಹಳೆಯ ಸಿನಿಮಾ" },
     edClean: { en: "Clean up", kn: "ಸ್ವಚ್ಛಗೊಳಿಸಿ" }, edHiss: { en: "Remove hiss/hum", kn: "ಸೀಳು/ಗುಂಯ್ ಶಬ್ದ ತೆಗೆದುಹಾಕಿ" }, edPolish: { en: "Polish", kn: "ಹೊಳಪು" },
     edSpace: { en: "Echo & reverb", kn: "ಪ್ರತಿಧ್ವನಿ ಮತ್ತು ರಿವರ್ಬ್" }, edMix: { en: "Mix", kn: "ಮಿಶ್ರಣ" }, edVoxVol: { en: "Voice volume", kn: "ಧ್ವನಿಯ ವಾಲ್ಯೂಮ್" },
@@ -978,6 +982,7 @@
       catch (e1) { if (e1 && e1.name === "NotAllowedError") throw e1; S.camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); }
       S.camStream.getVideoTracks().forEach(function (t) { t.addEventListener("ended", function () { S.camStream = null; camSync(); toast("Camera stopped. Tap Camera to turn it back on."); }); });
       if (S.autoAudio) { $("audioOnly").checked = false; S.autoAudio = false; }
+      try { var ct = S.camStream.getVideoTracks()[0], cap = ct.getCapabilities ? ct.getCapabilities() : {}; if (cap.zoom && cap.zoom.min != null) await ct.applyConstraints({ advanced: [{ zoom: cap.zoom.min }] }); } catch (e) {}
       var v = $("camEl"); v.srcObject = S.camStream; await v.play().catch(function () {});
       camSync();
       return true;
@@ -1150,7 +1155,7 @@
     }
     if (!BG.hasMask) return cover(cam, x, y, w, h, true);
     var b = beatLevel(), t = now / 1000, dt = Math.min(0.1, Math.max(0, t - BG.last)); BG.last = t; BG.sp += dt * (1 + 2 * b);
-    var s = Math.max(w / vw, h / vh), dw = vw * s, dh = vh * s, ox = (w - dw) / 2, oy = (h - dh) / 2;
+    var s = camScale(w, h, vw, vh), dw = vw * s, dh = vh * s, ox = (w - dw) / 2, oy = (h - dh) / 2;
     if (pl.width !== w || pl.height !== h) { pl.width = w; pl.height = h; }
     pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = "source-over"; pg.clearRect(0, 0, w, h);
     pg.setTransform(-1, 0, 0, 1, w, 0); camDraw(pg, ox, oy, dw, dh);
@@ -1159,6 +1164,7 @@
     pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = "source-over";
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y);
     if (BG.kind === "blur") {
+      if (dw < w - 1 || dh < h - 1) camBackdrop(g, 0, 0, w, h);
       g.save(); g.filter = "blur(14px)"; g.translate(w, 0); g.scale(-1, 1); g.drawImage(cam, ox - 20, oy - 20, dw + 40, dh + 40); g.restore(); g.filter = "none";
     } else bgDraw(g, BG.kind, w, h, t, b, BG.sp);
     if (BG.kind === "concert" || BG.kind === "neon") { g.shadowColor = BG.kind === "neon" ? "rgba(32,227,255,0.9)" : "rgba(247,162,27,0.85)"; g.shadowBlur = 24 + 36 * b; }
@@ -1190,7 +1196,8 @@
   function drawCamera() {
     var vw = cam.videoWidth, vh = cam.videoHeight;
     if (!vw || !vh) { g.fillStyle = "#140A16"; g.fillRect(0, 0, W, H); return false; }
-    var s = Math.max(W / vw, H / vh), dw = vw * s, dh = vh * s;
+    var s = camScale(W, H, vw, vh), dw = vw * s, dh = vh * s;
+    if (dw < W - 1 || dh < H - 1) camBackdrop(g, 0, 0, W, H);
     g.save(); g.translate(W, 0); g.scale(-1, 1); camDraw(g, (W - dw) / 2, (H - dh) / 2, dw, dh); g.restore();
     return true;
   }
@@ -1296,11 +1303,21 @@
   }
   // ---------- Duet ----------
   var pv = $("partnerEl"), D = { on: false, usePartner: false, layout: "side", src: null, url: null, title: "", timer: 0 };
+  // Camera zoom: 0 = whole camera view (fit, blurred fill around it), 100 = fill the frame (old close-up crop)
+  var CZ = { v: 0 }, czTiny = document.createElement("canvas"); czTiny.width = 24; czTiny.height = 42;
+  try { var czs = localStorage.getItem("ss-camzoom"); if (czs !== null) CZ.v = +czs; } catch (e) {}
+  $("camZoom").value = CZ.v; bindOut($("camZoom"));
+  $("camZoom").addEventListener("input", function () { bindOut(this); CZ.v = +this.value; try { localStorage.setItem("ss-camzoom", CZ.v); } catch (e) {} });
+  function camScale(w, h, vw, vh) { var fit = Math.min(w / vw, h / vh), fill = Math.max(w / vw, h / vh); return fit + (fill - fit) * CZ.v / 100; }
+  function camBackdrop(c, x, y, w, h) { // cheap blur: shrink the frame, stretch it back up, darken
+    try { czTiny.getContext("2d").drawImage(cam, 0, 0, 24, 42); c.save(); c.imageSmoothingEnabled = true; c.drawImage(czTiny, x, y, w, h); c.fillStyle = "rgba(20,10,22,0.45)"; c.fillRect(x, y, w, h); c.restore(); } catch (e) {}
+  }
   function cover(src, x, y, w, h, mirror) {
     var vw = src.videoWidth, vh = src.videoHeight;
     if (!vw || !vh) return false;
-    var s = Math.max(w / vw, h / vh), dw = vw * s, dh = vh * s;
+    var s = src === cam ? camScale(w, h, vw, vh) : Math.max(w / vw, h / vh), dw = vw * s, dh = vh * s;
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+    if (src === cam && (dw < w - 1 || dh < h - 1)) camBackdrop(g, x, y, w, h);
     if (mirror) { g.translate(2 * x + w, 0); g.scale(-1, 1); }
     if (src === cam) camDraw(g, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
     else g.drawImage(src, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
@@ -1795,7 +1812,12 @@
     n.hp = bq("highpass", 10); n.notch = bq("peaking", 50); n.notch.Q.value = 4; n.notch.gain.value = 0;
     n.lp = bq("lowpass", Math.min(20000, c.sampleRate / 2 - 100)); n.bass = bq("lowshelf", 200); n.mid = bq("peaking", 2500); n.mid.Q.value = 1; n.treb = bq("highshelf", 7000);
     n.comp = c.createDynamicsCompressor(); n.make = c.createGain(); n.out = c.createGain();
-    [n.pre, n.hp, n.notch, n.lp, n.bass, n.mid, n.treb, n.comp, n.make, n.out].reduce(function (a, b) { a.connect(b); return b; });
+    n.soft = bq("highshelf", 4500); n.pres = bq("peaking", 1800); n.pres.Q.value = 0.9; // texture: smooth cuts these, rough lifts and saturates
+    n.tIn = c.createGain(); n.tDry = c.createGain(); n.tWet = c.createGain(); n.tWet.gain.value = 0; n.tSum = c.createGain();
+    n.shape = c.createWaveShaper(); n.shape.oversample = "4x";
+    [n.pre, n.hp, n.notch, n.lp, n.bass, n.mid, n.treb, n.soft, n.pres, n.tIn].reduce(function (a, b) { a.connect(b); return b; });
+    n.tIn.connect(n.tDry); n.tDry.connect(n.tSum); n.tIn.connect(n.shape); n.shape.connect(n.tWet); n.tWet.connect(n.tSum);
+    [n.tSum, n.comp, n.make, n.out].reduce(function (a, b) { a.connect(b); return b; });
     n.delay = c.createDelay(1); n.delay.delayTime.value = 0.28; n.fb = c.createGain(); n.fb.gain.value = 0.35; n.echo = c.createGain();
     n.make.connect(n.delay); n.delay.connect(n.fb); n.fb.connect(n.delay); n.delay.connect(n.echo); n.echo.connect(n.out);
     n.conv = c.createConvolver(); n.rev = c.createGain(); n.make.connect(n.conv); n.conv.connect(n.rev); n.rev.connect(n.out);
@@ -1817,7 +1839,12 @@
     var hiss = $("edHiss").checked, pol = $("edPolish").checked;
     n.hp.frequency.value = Math.max(hiss ? 90 : 10, E.pre.hp || 0); n.notch.gain.value = hiss ? -9 : 0;
     n.lp.frequency.value = E.pre.lp || Math.min(20000, sr / 2 - 100);
-    n.comp.threshold.value = pol ? -24 : 0; n.comp.ratio.value = pol ? 4 : 1; n.make.gain.value = pol ? 1.4 : 1;
+    var tx_ = v("edTex") / 100, sm = Math.max(0, -tx_), rg = Math.max(0, tx_);
+    n.soft.gain.value = -11 * sm + 2 * rg; n.pres.gain.value = -3 * sm + 5 * rg;
+    if (rg !== E.rg) { E.rg = rg; var k = 1 + 24 * rg, cv = new Float32Array(1024), th = Math.tanh(k); for (var i = 0; i < 1024; i++) { var x = i / 511.5 - 1; cv[i] = Math.tanh(k * x) / th; } n.shape.curve = cv; }
+    n.tDry.gain.value = 1 - 0.55 * rg; n.tWet.gain.value = rg ? 0.35 + 0.35 * rg : 0;
+    var cth = pol ? -24 : sm ? -12 - 14 * sm : 0, crt = pol ? 4 : sm ? 1 + 3 * sm : 1;
+    n.comp.threshold.value = cth; n.comp.ratio.value = crt; n.comp.attack.value = sm ? 0.01 : 0.003; n.make.gain.value = pol ? 1.4 : sm ? 1 + 0.35 * sm : 1;
     n.echo.gain.value = v("edEcho") / 100; n.rev.gain.value = v("edRev") / 100;
     n.out.gain.value = v("edVox") / 100; n.mus.gain.value = v("edMus") / 100;
   }
@@ -1850,7 +1877,7 @@
     if (E.ctx) E.ctx.suspend().catch(function () {});
   }
   function edReset() {
-    [["edSemi", 0], ["edCents", 0], ["edBass", 0], ["edMid", 0], ["edTreble", 0], ["edEcho", 0], ["edRev", 0], ["edVox", 100], ["edMus", 100], ["edTime", 0]].forEach(function (p) { $(p[0]).value = p[1]; bindOut($(p[0])); });
+    [["edSemi", 0], ["edCents", 0], ["edBass", 0], ["edMid", 0], ["edTreble", 0], ["edEcho", 0], ["edRev", 0], ["edVox", 100], ["edMus", 100], ["edTime", 0], ["edTex", 0]].forEach(function (p) { $(p[0]).value = p[1]; bindOut($(p[0])); });
     $("edHiss").checked = $("edPolish").checked = false; edPreset("natural");
   }
   function edPreset(k) {
@@ -1861,7 +1888,7 @@
     edApply();
   }
   document.querySelectorAll("#edPresets .x-btn").forEach(function (b) { b.addEventListener("click", function () { edPreset(b.dataset.ed); }); });
-  ["edSemi", "edCents", "edBass", "edMid", "edTreble", "edEcho", "edRev", "edVox", "edMus", "edTime", "edHiss", "edPolish"].forEach(function (id) {
+  ["edSemi", "edCents", "edBass", "edMid", "edTreble", "edTex", "edEcho", "edRev", "edVox", "edMus", "edTime", "edHiss", "edPolish"].forEach(function (id) {
     $(id).addEventListener(id === "edHiss" || id === "edPolish" ? "change" : "input", function () {
       bindOut(this); edApply(); if (id === "edTime" && E.playing) edStart($("resultVid").currentTime);
     });
