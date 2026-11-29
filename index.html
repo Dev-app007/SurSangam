@@ -266,7 +266,7 @@
             </div>
             <div class="x-meter" aria-label="Loudness"><div id="meter"></div></div>
             <label class="x-switch"><input type="checkbox" id="audioOnly" /> <span data-i18n="audioOnly">Audio only (visualiser, no camera)</span></label>
-            <label class="x-switch"><input type="checkbox" id="laneOn" checked /> <span data-i18n="lane">Show pitch lane</span></label>
+            <label class="x-switch"><input type="checkbox" id="laneOn" /> <span data-i18n="lane">Show pitch lane</span></label>
             <label class="x-switch"><input type="checkbox" id="titleCard" checked /> <span data-i18n="titleCard">Title card</span></label>
             <p class="x-muted" data-i18n="titleHint">Opens your video with a 3 s title and closes it with a 2 s outro.</p>
             <div class="x-slider"><span data-i18n="camZoom">Camera zoom</span><input type="range" id="camZoom" min="0" max="100" value="0" /><output>0</output></div>
@@ -1132,6 +1132,8 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   async function camOn() { S.autoAudio = false; $("audioOnly").checked = false; var ok = await getCamera(); camSync(); if (ok) toast(L("Camera on")); }
   function camToggle() { if (S.camStream && !$("audioOnly").checked) camOff(); else camOn(); }
   $("camTog").addEventListener("click", camToggle);
+  try { $("laneOn").checked = localStorage.getItem("ss-lane") === "1"; } catch (e) {}
+  $("laneOn").addEventListener("change", function () { try { localStorage.setItem("ss-lane", this.checked ? "1" : "0"); } catch (e) {} });
   $("camBtn").addEventListener("click", camToggle);
   $("micBtn").addEventListener("click", function () { getMic(); });
   $("audioOnly").addEventListener("change", function () { if (this.checked) camOff(); else camOn(); });
