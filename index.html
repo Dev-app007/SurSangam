@@ -126,6 +126,8 @@
       /* Language switch */
       .x-lang { display: flex; align-items: center; gap: 2px; }
       .x-pbtn { margin-left: auto; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #F7A21B; background: linear-gradient(135deg,#E0287A,#F7A21B); padding: 0; overflow: hidden; display: grid; place-items: center; font-size: 20px; cursor: pointer; flex: none; }
+      .x-wa { background: #25D366 !important; color: #06210f !important; font-weight: 700; border-color: #25D366 !important; }
+      .x-wa::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2306210f' d='M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z'/%3E%3C/svg%3E"); }
       .x-pbtn img { width: 100%; height: 100%; object-fit: cover; }
       .x-sheet { position: fixed; inset: 0; z-index: 60; background: rgba(10,4,12,.72); display: grid; place-items: end center; }
       .x-sheet[hidden] { display: none; }
@@ -211,6 +213,7 @@
             <h2 data-i18n="akTab">Antakshari</h2>
             <p class="x-muted" data-i18n="akHomeP">Teams take turns singing songs that start with the last letter of the one before. Made for family nights.</p>
             <button class="x-big" data-go="anta" data-i18n="akHome">🎲 Play Antakshari with family</button>
+            <button class="x-btn x-wa" type="button" data-wa data-i18n="waInv">Invite friends on WhatsApp</button>
           </div>
         </section>
 
@@ -493,6 +496,7 @@
           <div class="x-row"><button class="x-big x-grow" type="button" id="pfSave" data-i18n="pfSave">✓ Save profile</button><button class="x-btn" type="button" id="pfDel" hidden data-i18n="pfDel">🗑 Delete</button></div>
         </div>
         <div class="x-row" id="pfActs"><button class="x-btn x-grow" type="button" id="pfAdd" data-i18n="pfAdd">＋ New profile</button><button class="x-btn x-grow" type="button" id="pfEdit" hidden data-i18n="pfEdit">✎ Edit my profile</button><button class="x-btn" type="button" id="pfOut" hidden data-i18n="pfOut">Log out</button></div>
+        <button class="x-btn x-wa" type="button" data-wa data-i18n="waInv">Invite friends on WhatsApp</button>
         <button class="x-btn" type="button" id="pfShare" data-i18n="pfShare">↗ Invite family &amp; friends to SurSangam</button>
         <p class="x-muted" data-i18n="pfNote">Profiles are saved on this device only, so the whole family can share one phone.</p>
       </div>
@@ -674,6 +678,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     edTune: { en: "Auto-tune", kn: "ಆಟೋ-ಟ್ಯೂನ್" }, edTuneAmt: { en: "Strength", kn: "ತೀವ್ರತೆ" }, scChr: { en: "Any song (all notes)", kn: "ಯಾವುದೇ ಹಾಡು (ಎಲ್ಲಾ ಸ್ವರ)" }, scMaj: { en: "Major key", kn: "ಮೇಜರ್ ಕೀ" }, scMin: { en: "Minor key", kn: "ಮೈನರ್ ಕೀ" }, edTuneHint: { en: "Gently pulls off-key notes onto the right note. 20–40 sounds natural, 100 gives the robotic pop effect.", kn: "ತಪ್ಪಿದ ಸ್ವರಗಳನ್ನು ಸರಿಯಾದ ಸ್ವರಕ್ಕೆ ನಿಧಾನವಾಗಿ ಎಳೆಯುತ್ತದೆ. 20–40 ಸಹಜ, 100 ರೋಬೋಟಿಕ್ ಪಾಪ್ ಪರಿಣಾಮ." }, edVoice: { en: "Voice character", kn: "ಧ್ವನಿಯ ಸ್ವಭಾವ" }, edDbl: { en: "Doubler (fuller voice)", kn: "ಡಬ್ಲರ್ (ಪೂರ್ಣ ಧ್ವನಿ)" }, edEss: { en: "De-esser (soften S sounds)", kn: "ಡಿ-ಎಸ್ಸರ್ (ಸ್ ಶಬ್ದ ಮೃದು)" }, hOff: { en: "No harmony", kn: "ಹಾರ್ಮನಿ ಇಲ್ಲ" }, h3: { en: "+ 3rd", kn: "+ 3ನೇ" }, h5: { en: "+ 5th", kn: "+ 5ನೇ" }, h35: { en: "3rd + 5th", kn: "3ನೇ + 5ನೇ" }, h8: { en: "Octave below", kn: "ಕೆಳ ಅಷ್ಟಕ" }, edAuto: { en: "✨ Auto mix (balance voice & music)", kn: "✨ ಆಟೋ ಮಿಕ್ಸ್ (ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತ ಸಮತೋಲನ)" }, edLoud: { en: "Streaming loudness (−14 LUFS, like YouTube/Spotify)", kn: "ಸ್ಟ್ರೀಮಿಂಗ್ ಧ್ವನಿಮಟ್ಟ (−14 LUFS, YouTube/Spotify ಹಾಗೆ)" }, vqHD: { en: "Full HD 1080p video", kn: "ಫುಲ್ HD 1080p ವಿಡಿಯೋ" }, autoMixed: { en: "Auto mix set: voice sits clearly above the music.", kn: "ಆಟೋ ಮಿಕ್ಸ್: ಧ್ವನಿ ಸಂಗೀತದ ಮೇಲೆ ಸ್ಪಷ್ಟವಾಗಿದೆ." },
     pfWho: { en: "Who's singing?", kn: "ಯಾರು ಹಾಡುತ್ತಿದ್ದಾರೆ?" }, pfPinAsk: { en: "Enter your 4-digit PIN", kn: "ನಿಮ್ಮ 4-ಅಂಕಿ PIN ನಮೂದಿಸಿ" }, pfLogin: { en: "Log in", kn: "ಲಾಗಿನ್" }, pfNew: { en: "Create your profile", kn: "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ರಚಿಸಿ" }, pfNamePh: { en: "Your name", kn: "ನಿಮ್ಮ ಹೆಸರು" }, pfPhoto: { en: "📷 Add my photo", kn: "📷 ನನ್ನ ಫೋಟೋ ಸೇರಿಸಿ" }, pfToon: { en: "Or pick a toon avatar", kn: "ಅಥವಾ ಕಾರ್ಟೂನ್ ಅವತಾರ ಆರಿಸಿ" }, pfPinPh: { en: "PIN (optional, 4 digits)", kn: "PIN (ಐಚ್ಛಿಕ, 4 ಅಂಕಿ)" }, pfSave: { en: "✓ Save profile", kn: "✓ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ" }, pfDel: { en: "🗑 Delete", kn: "🗑 ಅಳಿಸಿ" }, pfAdd: { en: "＋ New profile", kn: "＋ ಹೊಸ ಪ್ರೊಫೈಲ್" }, pfEdit: { en: "✎ Edit my profile", kn: "✎ ನನ್ನ ಪ್ರೊಫೈಲ್ ಬದಲಿಸಿ" }, pfOut: { en: "Log out", kn: "ಲಾಗ್ ಔಟ್" }, pfShare: { en: "↗ Invite family & friends to SurSangam", kn: "↗ ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರನ್ನು SurSangam ಗೆ ಆಹ್ವಾನಿಸಿ" }, pfNote: { en: "Profiles are saved on this device only, so the whole family can share one phone.", kn: "ಪ್ರೊಫೈಲ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ, ಇಡೀ ಕುಟುಂಬ ಒಂದೇ ಫೋನ್ ಬಳಸಬಹುದು." }, pfHi: { en: "Welcome, {n}! 🎤", kn: "ಸ್ವಾಗತ, {n}! 🎤" }, pfBye: { en: "Logged out.", kn: "ಲಾಗ್ ಔಟ್ ಆಗಿದೆ." }, pfWrong: { en: "Wrong PIN. Try again.", kn: "ತಪ್ಪು PIN. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ." }, pfNeedName: { en: "Add your name first.", kn: "ಮೊದಲು ನಿಮ್ಮ ಹೆಸರು ಸೇರಿಸಿ." }, pfPin4: { en: "The PIN must be 4 digits.", kn: "PIN 4 ಅಂಕಿಗಳಾಗಿರಬೇಕು." }, pfDelQ: { en: "Delete this profile?", kn: "ಈ ಪ್ರೊಫೈಲ್ ಅಳಿಸಬೇಕೇ?" }, pfCopied: { en: "Link copied. Paste it in WhatsApp to invite.", kn: "ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ. ಆಹ್ವಾನಿಸಲು WhatsApp ನಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ." }, pfInvite: { en: "Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in Kannada and more:", kn: "SurSangam ನಲ್ಲಿ ನನ್ನೊಂದಿಗೆ ಹಾಡಿ 🎤 ಕರಾಒಕೆ, ಡ್ಯುಯೆಟ್ ಮತ್ತು ಅಂತ್ಯಾಕ್ಷರಿ:" },
     hdDrop: { en: "This device can't keep Full HD smooth, so this take records in HD 720p.", kn: "ಈ ಸಾಧನದಲ್ಲಿ ಫುಲ್ HD ಸುಗಮವಾಗಿರದು, ಈ ಟೇಕ್ HD 720p ನಲ್ಲಿ ದಾಖಲಾಗುತ್ತದೆ." },
+    waInv: { en: "Invite friends on WhatsApp", kn: "WhatsApp ನಲ್ಲಿ ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ" },
     edSpace: { en: "Echo & reverb", kn: "ಪ್ರತಿಧ್ವನಿ ಮತ್ತು ರಿವರ್ಬ್" }, edMix: { en: "Mix", kn: "ಮಿಶ್ರಣ" }, edVoxVol: { en: "Voice volume", kn: "ಧ್ವನಿಯ ವಾಲ್ಯೂಮ್" },
     edApply: { en: "✓ Apply & save new take", kn: "✓ ಅನ್ವಯಿಸಿ, ಹೊಸ ಟೇಕ್ ಉಳಿಸಿ" }, edApplying: { en: "Applying… keep this tab open", kn: "ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ… ಈ ಟ್ಯಾಬ್ ತೆರೆದಿಡಿ" },
     m42: { en: "Edited take saved. Tap Save to download.", kn: "ತಿದ್ದಿದ ಟೇಕ್ ಉಳಿಯಿತು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಉಳಿಸಿ ಒತ್ತಿ." },
@@ -2244,6 +2249,12 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   $("pfClose").addEventListener("click", pfClose);
   $("profSheet").addEventListener("click", function (e) { if (e.target === this) pfClose(); });
   $("profBtn").addEventListener("click", pfOpen);
+  document.querySelectorAll("[data-wa]").forEach(function (b) { b.addEventListener("click", function () {
+    var url = location.href.split("#")[0].split("?")[0];
+    var who = PF.cur ? PF.cur.name + ": " : "";
+    var text = who + L("Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in Kannada and more:") + " " + url;
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }); });
   $("pfShare").addEventListener("click", async function () {
     var url = location.href.split("#")[0].split("?")[0], text = L("Come sing with me on SurSangam 🎤 Karaoke, duets & Antakshari in Kannada and more:");
     try { if (navigator.share) { await navigator.share({ title: "SurSangam", text: text, url: url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
