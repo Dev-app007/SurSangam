@@ -269,6 +269,9 @@
             <label class="x-switch"><input type="checkbox" id="laneOn" /> <span data-i18n="lane">Show pitch lane</span></label>
             <label class="x-switch"><input type="checkbox" id="titleCard" checked /> <span data-i18n="titleCard">Title card</span></label>
             <p class="x-muted" data-i18n="titleHint">Opens your video with a 3 s title and closes it with a 2 s outro.</p>
+            <label class="x-switch"><input type="checkbox" id="hph" /> <span data-i18n="hph">🎧 I'm wearing headphones (studio-quality voice)</span></label>
+            <label class="x-switch"><input type="checkbox" id="nsOn" /> <span data-i18n="nsOn">Noise reduction (only for noisy rooms)</span></label>
+            <p class="x-muted" data-i18n="hphHint">With headphones your voice is recorded clean and natural, with no phone-call filtering. Noise reduction can make singing sound watery, so leave it off unless the room is loud.</p>
             <div class="x-slider"><span data-i18n="camZoom">Camera zoom</span><input type="range" id="camZoom" min="0" max="100" value="0" /><output>0</output></div>
             <p class="x-muted" data-i18n="camZoomHint">0 shows the whole camera view, from a distance. Slide up to come closer.</p>
             <div class="x-row"><button class="x-btn" id="camBtn" data-i18n="cam">📷 Enable camera</button><button class="x-btn" id="micBtn" data-i18n="mic">🎙️ Enable mic</button></div>
@@ -478,7 +481,7 @@
     rec: { en: "● Record", kn: "● ರೆಕಾರ್ಡ್" }, stop: { en: "■ Stop", kn: "■ ನಿಲ್ಲಿಸಿ" },
     audioOnly: { en: "Audio only (visualiser, no camera)", kn: "ಆಡಿಯೋ ಮಾತ್ರ (ದೃಶ್ಯ ಪರಿಣಾಮ, ಕ್ಯಾಮೆರಾ ಇಲ್ಲ)" },
     lane: { en: "Show pitch lane", kn: "ಶ್ರುತಿ ರೇಖೆ ತೋರಿಸಿ" },
-    cam: { en: "📷 Enable camera", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camZoom: { en: "Camera zoom", kn: "ಕ್ಯಾಮೆರಾ ಜೂಮ್" }, camZoomHint: { en: "0 shows the whole camera view, from a distance. Slide up to come closer.", kn: "0 ಇಟ್ಟರೆ ಕ್ಯಾಮೆರಾದ ಪೂರ್ಣ ದೃಶ್ಯ, ದೂರದಿಂದ. ಹತ್ತಿರ ಬರಲು ಮೇಲೆ ಸರಿಸಿ." }, camOn: { en: "📷 Camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ" }, camTurnOff: { en: "📷 Turn camera off", kn: "📷 ಕ್ಯಾಮೆರಾ ಆಫ್ ಮಾಡಿ" }, camTurnOn: { en: "📷 Turn camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOffT: { en: "Camera off", kn: "ಕ್ಯಾಮೆರಾ ಆಫ್" }, camOnT: { en: "Camera on", kn: "ಕ್ಯಾಮೆರಾ ಆನ್" },
+    cam: { en: "📷 Enable camera", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, hph: { en: "🎧 I'm wearing headphones (studio-quality voice)", kn: "🎧 ನಾನು ಹೆಡ್‌ಫೋನ್ ಧರಿಸಿದ್ದೇನೆ (ಸ್ಟುಡಿಯೋ ಗುಣಮಟ್ಟದ ಧ್ವನಿ)" }, nsOn: { en: "Noise reduction (only for noisy rooms)", kn: "ಶಬ್ದ ಕಡಿತ (ಗದ್ದಲದ ಕೋಣೆಗೆ ಮಾತ್ರ)" }, hphHint: { en: "With headphones your voice is recorded clean and natural, with no phone-call filtering. Noise reduction can make singing sound watery, so leave it off unless the room is loud.", kn: "ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ ನಿಮ್ಮ ಧ್ವನಿ ಸ್ವಚ್ಛ, ಸಹಜವಾಗಿ ದಾಖಲಾಗುತ್ತದೆ. ಶಬ್ದ ಕಡಿತ ಹಾಡನ್ನು ನೀರಿನಂತೆ ಮಾಡಬಹುದು, ಕೋಣೆ ಗದ್ದಲವಿದ್ದರೆ ಮಾತ್ರ ಆನ್ ಮಾಡಿ." }, camZoom: { en: "Camera zoom", kn: "ಕ್ಯಾಮೆರಾ ಜೂಮ್" }, camZoomHint: { en: "0 shows the whole camera view, from a distance. Slide up to come closer.", kn: "0 ಇಟ್ಟರೆ ಕ್ಯಾಮೆರಾದ ಪೂರ್ಣ ದೃಶ್ಯ, ದೂರದಿಂದ. ಹತ್ತಿರ ಬರಲು ಮೇಲೆ ಸರಿಸಿ." }, camOn: { en: "📷 Camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ" }, camTurnOff: { en: "📷 Turn camera off", kn: "📷 ಕ್ಯಾಮೆರಾ ಆಫ್ ಮಾಡಿ" }, camTurnOn: { en: "📷 Turn camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOffT: { en: "Camera off", kn: "ಕ್ಯಾಮೆರಾ ಆಫ್" }, camOnT: { en: "Camera on", kn: "ಕ್ಯಾಮೆರಾ ಆನ್" },
     mic: { en: "🎙️ Enable mic", kn: "🎙️ ಮೈಕ್ ಆನ್ ಮಾಡಿ" }, micOn: { en: "🎙️ Mic on", kn: "🎙️ ಮೈಕ್ ಆನ್ ಆಗಿದೆ" },
     stageBg: { en: "Stage background", kn: "ವೇದಿಕೆ ಹಿನ್ನೆಲೆ" }, beat: { en: "Beat react", kn: "ತಾಳಕ್ಕೆ ಸ್ಪಂದನೆ" },
     bgHint: { en: "Cuts you out of the camera and puts you on stage. In a duet it applies to your camera half.", kn: "ಕ್ಯಾಮೆರಾದಿಂದ ನಿಮ್ಮನ್ನು ಬೇರ್ಪಡಿಸಿ ವೇದಿಕೆಯ ಮೇಲೆ ಇರಿಸುತ್ತದೆ. ಜೋಡಿ ಗಾಯನದಲ್ಲಿ ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ಭಾಗಕ್ಕೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ." },
@@ -701,7 +704,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
         A.analyser = c.createAnalyser(); A.analyser.fftSize = 256; // music, for the visualiser
         A.meter = c.createAnalyser(); A.meter.fftSize = 1024;      // mic + music, for loudness
         A.musicGain = c.createGain();
-        A.bus = c.createGain(); A.lim = c.createDynamicsCompressor(); A.lim.threshold.value = -6; A.lim.knee.value = 4; A.lim.ratio.value = 12; A.lim.attack.value = 0.003; A.lim.release.value = 0.2; A.bus.connect(A.lim); A.lim.connect(A.dest);
+        A.bus = c.createGain(); A.lim = c.createDynamicsCompressor(); A.bus.gain.value = 0.8; A.lim.threshold.value = -2; A.lim.knee.value = 1; A.lim.ratio.value = 20; A.lim.attack.value = 0.002; A.lim.release.value = 0.12; A.bus.connect(A.lim); A.lim.connect(A.dest);
         A.musDelay = c.createDelay(1); A.musDelay.delayTime.value = 0.12; A.musRec = c.createGain(); A.musRec.gain.value = 0.8; A.musDelay.connect(A.musRec); A.musRec.connect(A.bus);
         A.vox = c.createGain(); A.vox.gain.value = 1.6; A.vox.connect(A.bus);
         A.musicGain.connect(c.destination); A.musicGain.connect(A.musDelay); A.musicGain.connect(A.analyser); A.musicGain.connect(A.meter);
@@ -724,7 +727,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
         A.low = c.createBiquadFilter(); A.low.type = "lowshelf"; A.low.frequency.value = 200;
         A.mid = c.createBiquadFilter(); A.mid.type = "peaking"; A.mid.frequency.value = 2000; A.mid.Q.value = 1;
         A.high = c.createBiquadFilter(); A.high.type = "highshelf"; A.high.frequency.value = 6000;
-        A.comp = c.createDynamicsCompressor(); A.comp.threshold.value = -22; A.comp.ratio.value = 3;
+        A.comp = c.createDynamicsCompressor(); A.comp.threshold.value = -20; A.comp.ratio.value = 2.5; A.comp.knee.value = 10; A.comp.attack.value = 0.008; A.comp.release.value = 0.18;
         A.hp.connect(A.lp); A.lp.connect(A.low); A.low.connect(A.mid); A.mid.connect(A.high); A.high.connect(A.comp);
         A.micGain = c.createGain(); A.comp.connect(A.micGain);
         A.delay = c.createDelay(2); A.fb = c.createGain(); A.fb.gain.value = 0.35; A.echoGain = c.createGain();
@@ -1097,10 +1100,11 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     } catch (e) {}
   }
   function setSync() { if (A.musDelay) A.musDelay.delayTime.value = (+$("vsync").value || 0) / 1000; }
+  function micWantAEC() { return !$("hph").checked && !(ytActive() && !Y.tab); } // YouTube through the speaker: keep the music the mic hears
   async function resetMic() { // re-open the mic with echo cancellation matching the current mode
     if (!S.micStream) return getMic();
-    var want = !(ytActive() && !Y.tab);
-    if (want === S.micAEC) return true;
+    var want = micWantAEC();
+    if (want === S.micAEC && $("nsOn").checked === S.micNS) return true;
     try { A.micSrc.disconnect(); } catch (e) {}
     S.micStream.getTracks().forEach(function (t) { t.stop(); }); S.micStream = null; A.micSrc = null;
     return getMic();
@@ -1110,8 +1114,10 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     if (!ensureCtx()) return false;
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
-      S.micAEC = !(ytActive() && !Y.tab); // YouTube through the speaker: keep the music the mic hears
-      S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: S.micAEC, noiseSuppression: S.micAEC, autoGainControl: false } });
+      S.micAEC = micWantAEC(); S.micNS = $("nsOn").checked; // raw voice unless the speaker's music would echo back
+      var hq = { echoCancellation: S.micAEC, noiseSuppression: S.micNS, autoGainControl: false, channelCount: 1, sampleRate: 48000, sampleSize: 16, latency: 0 };
+      try { S.micStream = await navigator.mediaDevices.getUserMedia({ audio: hq }); }
+      catch (e0) { if (e0 && e0.name === "NotAllowedError") throw e0; S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: S.micAEC, noiseSuppression: S.micNS, autoGainControl: false } }); }
       autoSync();
       A.micSrc = S.ctx.createMediaStreamSource(S.micStream); A.micSrc.connect(A.hp); A.micSrc.connect(A.micPitch);
       if (A.voxStemDest) A.micSrc.connect(A.voxStemDest);
@@ -1132,6 +1138,8 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   async function camOn() { S.autoAudio = false; $("audioOnly").checked = false; var ok = await getCamera(); camSync(); if (ok) toast(L("Camera on")); }
   function camToggle() { if (S.camStream && !$("audioOnly").checked) camOff(); else camOn(); }
   $("camTog").addEventListener("click", camToggle);
+  try { $("hph").checked = localStorage.getItem("ss-hph") === "1"; $("nsOn").checked = localStorage.getItem("ss-ns") === "1"; } catch (e) {}
+  ["hph", "nsOn"].forEach(function (id) { $(id).addEventListener("change", function () { try { localStorage.setItem(id === "hph" ? "ss-hph" : "ss-ns", this.checked ? "1" : "0"); } catch (e) {} if (S.micStream) resetMic(); }); });
   try { $("laneOn").checked = localStorage.getItem("ss-lane") === "1"; } catch (e) {}
   $("laneOn").addEventListener("change", function () { try { localStorage.setItem("ss-lane", this.checked ? "1" : "0"); } catch (e) {} });
   $("camBtn").addEventListener("click", camToggle);
@@ -1781,7 +1789,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       var stream = new MediaStream();
       cv.captureStream(30).getVideoTracks().forEach(function (t) { stream.addTrack(t); });
       A.dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
-      var mime = pickMime(), opts = { videoBitsPerSecond: 4000000, audioBitsPerSecond: 160000 };
+      var mime = pickMime(), opts = { videoBitsPerSecond: 6000000, audioBitsPerSecond: 256000 };
       if (mime) opts.mimeType = mime;
       S.recorder = new MediaRecorder(stream, opts);
       S.chunks = [];
@@ -1792,7 +1800,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       S.stemRecs = []; S.stemChunks = [[], []]; S.stemDone = null;
       if (STEM_MIME !== null && A.voxStemDest) [A.voxStemDest, A.musStemDest].forEach(function (d, i) {
         try {
-          var r = new MediaRecorder(d.stream, STEM_MIME ? { mimeType: STEM_MIME } : undefined);
+          var ro = { audioBitsPerSecond: 256000 }; if (STEM_MIME) ro.mimeType = STEM_MIME; var r = new MediaRecorder(d.stream, ro);
           r.ondataavailable = function (e) { if (e.data && e.data.size) S.stemChunks[i].push(e.data); };
           r.start(1000); S.stemRecs.push(r);
         } catch (e) {}
@@ -2018,7 +2026,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       var stream = new MediaStream();
       cvs.captureStream(30).getVideoTracks().forEach(function (t) { stream.addTrack(t); });
       E.n.dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
-      var mime = pickMime(), opts = { videoBitsPerSecond: 4000000, audioBitsPerSecond: 160000 }; if (mime) opts.mimeType = mime;
+      var mime = pickMime(), opts = { videoBitsPerSecond: 6000000, audioBitsPerSecond: 256000 }; if (mime) opts.mimeType = mime;
       var rec = E.rec = new MediaRecorder(stream, opts); E.abort = false;
       rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = function () {
