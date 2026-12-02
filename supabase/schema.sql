@@ -137,3 +137,10 @@ drop policy if exists v_del on storage.objects; create policy v_del on storage.o
 drop policy if exists v_sel on storage.objects; create policy v_sel on storage.objects for select to authenticated using (bucket_id = 'videos' and ((storage.foldername(name))[1] = auth.uid()::text or exists (select 1 from public.posts p where p.video_path = name and public.can_see_post(p.id))));
 
 select 'SurSangam schema ready' as status;
+-- Data API access (this project doesn't auto-grant). anon gets nothing: members only.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on public.profiles, public.friendships, public.posts, public.post_viewers, public.likes, public.comments to authenticated;
+grant all on public.profiles, public.friendships, public.posts, public.post_viewers, public.likes, public.comments to service_role;
+grant execute on function public.is_friend(uuid, uuid), public.can_see_post(uuid), public.can_see_profile(uuid) to authenticated, service_role;
+revoke all on public.profiles, public.friendships, public.posts, public.post_viewers, public.likes, public.comments from anon;
+select 'grants ok' as status;
