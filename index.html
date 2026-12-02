@@ -584,7 +584,7 @@
         </div>
         <div class="x-row" id="pfActs"><button class="x-btn x-grow" type="button" id="pfAdd" data-i18n="pfAdd">＋ New profile</button><button class="x-btn x-grow" type="button" id="pfEdit" hidden data-i18n="pfEdit">✎ Edit my profile</button><button class="x-btn" type="button" id="pfOut" hidden data-i18n="pfOut">Log out</button></div>
         <button class="x-btn x-wa" type="button" data-wa data-i18n="waInv">Invite friends on WhatsApp</button>
-        <button class="x-btn" type="button" id="adOpen" data-i18n="adOpen">🛠 Admin panel</button>
+        <button class="x-btn" type="button" id="adOpen" hidden data-i18n="adOpen">🛠 Admin panel</button>
         <button class="x-btn" type="button" id="pfShare" data-i18n="pfShare">↗ Invite family &amp; friends to SurSangam</button>
         <p class="x-muted" data-i18n="pfNote">Profiles are saved on this device only, so the whole family can share one phone.</p>
       </div>
@@ -2405,6 +2405,13 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   });
   $("adPin").addEventListener("keydown", function (e) { if (e.key === "Enter") $("adGo").click(); });
   $("adOpen").addEventListener("click", adOpenSheet);
+  // Hidden from members. Shown only on a device that already has an admin PIN, or when opened once with ?admin in the link.
+  (function () {
+    var want = /[?&#]admin\b/.test(location.search + location.hash);
+    if (want) { ADM.set.adminDevice = true; adSave(); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+    $("adOpen").hidden = !(ADM.set.pin || ADM.set.adminDevice);
+    if (want) setTimeout(adOpenSheet, 300);
+  })();
   $("adClose").addEventListener("click", function () { $("adSheet").hidden = true; ADM.ok = false; });
   $("adSheet").addEventListener("click", function (e) { if (e.target === this) { this.hidden = true; ADM.ok = false; } });
   document.querySelectorAll("[data-feat]").forEach(function (c) { c.addEventListener("change", function () { ADM.set.feat[c.dataset.feat] = c.checked; adSave(); adApplyFeat(); }); });
