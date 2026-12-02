@@ -99,9 +99,10 @@
       .x-recs .x-card video { width: 100%; max-height: 420px; border-radius: var(--r-m); background: #000; }
       .x-empty { text-align: center; color: var(--x-dim); padding: 28px; }
       /* Tab bar */
-      .x-tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); width: min(calc(100% - 20px), 540px); display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px; background: rgba(31, 16, 34, 0.86); backdrop-filter: blur(var(--hark-blur, 20px)); -webkit-backdrop-filter: blur(var(--hark-blur, 20px)); border: 1px solid var(--x-line); border-radius: var(--r-xl); z-index: 20; }
+      .x-tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); width: min(calc(100% - 20px), 540px); display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; padding: 6px; background: rgba(31, 16, 34, 0.86); backdrop-filter: blur(var(--hark-blur, 20px)); -webkit-backdrop-filter: blur(var(--hark-blur, 20px)); border: 1px solid var(--x-line); border-radius: var(--r-xl); z-index: 20; }
       .x-tabs button { min-height: 56px; border: 0; border-radius: var(--r-l); background: transparent; color: var(--x-dim); font: var(--type-tag); display: grid; place-items: center; gap: 2px; cursor: pointer; padding: 6px 0; }
       .x-tabs button svg { width: 22px; height: 22px; }
+      .x-tabs button span { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; padding: 0 2px; }
       .x-tabs button.is-on { color: var(--x-ink); background: #3d2034; }
       .x-tabs button.is-on svg { color: var(--x-saffron); }
       .x-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); opacity: 0; background: #fff; color: #1a0b18; padding: 10px 16px; border-radius: var(--r-m); font: var(--type-label); max-width: calc(100% - 32px); z-index: 30; transition: all 0.25s var(--ease-out, ease-out); pointer-events: none; text-align: center; }
@@ -130,6 +131,12 @@
       .x-ad-stat { background: rgba(255,255,255,.06); border-radius: 14px; padding: 10px; text-align: center; } .x-ad-stat b { display: block; font-size: 22px; color: #F7A21B; } .x-ad-stat span { font-size: 12px; opacity: .8; }
       .x-ad-list { display: grid; gap: 8px; } .x-ad-u { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.05); border-radius: 14px; padding: 8px; } .x-ad-u img { width: 40px; height: 40px; border-radius: 50%; } .x-ad-u b { flex: 1; font-weight: 600; }
       body.no-yt [data-src="yt"], body.no-ai #aiBox, body.no-duet [data-go="duet"], body.no-anta [data-go="anta"] { display: none !important; }
+      .x-cm-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--x-bg2); flex: none; }
+      .x-post-h { display: flex; align-items: center; gap: 10px; } .x-post-h b { display: block; } .x-post-h small { color: var(--x-dim); }
+      .x-like.is-on { color: #ff5f9e; border-color: #ff5f9e; }
+      .x-cms { display: grid; gap: 8px; } .x-cm1 { display: flex; gap: 8px; align-items: flex-start; } .x-cm1 img { width: 28px; height: 28px; border-radius: 50%; } .x-cm1 p { margin: 0; flex: 1; } .x-cm1 b { margin-right: 6px; }
+      .x-cm-pick { display: grid; gap: 4px; max-height: 180px; overflow: auto; }
+      .x-lab { font: var(--type-label); color: var(--x-dim); }
       .x-wa { background: #25D366 !important; color: #06210f !important; font-weight: 700; border-color: #25D366 !important; }
       .x-wa::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2306210f' d='M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z'/%3E%3C/svg%3E"); }
       .x-pbtn img { width: 100%; height: 100%; object-fit: cover; }
@@ -329,6 +336,7 @@
               <button class="x-btn is-on" id="saveBtn" data-i18n="save">⬇ Save</button>
               <button class="x-btn" id="editBtn" type="button" hidden data-i18n="edBtn">🎚️ Edit voice</button>
               <button class="x-btn x-wa" id="waBtn" type="button" data-i18n="waShare">WhatsApp</button>
+              <button class="x-btn is-on" id="postBtn" type="button" data-i18n="cmPost">🌐 Post to SurSangam</button>
               <button class="x-btn" id="shareBtn" data-i18n="share">↗ Share</button>
               <button class="x-btn" id="againBtn" data-i18n="again">↺ Re-record</button>
             </div>
@@ -469,6 +477,25 @@
           <button class="x-btn" type="button" data-solo hidden data-i18n="solo">Back to solo</button>
         </section>
 
+        <!-- FEED (members only) -->
+        <section class="x-view" id="v-feed" aria-label="Feed">
+          <div class="x-card" id="cmGate">
+            <h2 data-i18n="cmJoin">Join SurSangam</h2>
+            <p class="x-muted" data-i18n="cmJoinTx">Songs here are for members only. Sign in to post your singing, follow friends, like and comment.</p>
+            <button class="x-big" type="button" id="cmGoogle" data-i18n="cmGoogle">Continue with Google</button>
+            <div class="x-row"><input class="x-input x-grow" id="cmEmail" type="email" autocomplete="email" aria-label="Email" data-i18n-ph="cmEmailPh" placeholder="Your email" /><button class="x-btn" type="button" id="cmMagic" data-i18n="cmMagic">Email me a link</button></div>
+            <p class="x-muted" id="cmMsg" hidden></p>
+          </div>
+          <div id="cmIn" hidden>
+            <div class="x-card x-cm-me">
+              <div class="x-row"><img id="cmMeAv" class="x-cm-av" alt="" /><b class="x-grow" id="cmMeName"></b><button class="x-btn" type="button" id="cmRefresh" aria-label="Refresh">↻</button></div>
+              <div class="x-row"><button class="x-btn x-grow" type="button" id="cmFriends" data-i18n="cmFriends">👥 Friends</button><button class="x-btn x-grow" type="button" id="cmMe" data-i18n="cmMe">⚙ My profile</button><button class="x-btn" type="button" id="cmOut" data-i18n="cmOut">Sign out</button></div>
+            </div>
+            <div class="x-recs" id="cmFeed"></div>
+            <button class="x-btn" type="button" id="cmMore" hidden data-i18n="cmMore">Load more</button>
+          </div>
+        </section>
+
         <!-- RECORDINGS -->
         <section class="x-view" id="v-recs" aria-label="Recordings">
           <div class="x-card"><h2 data-i18n="recsHead">This session's recordings</h2><p class="x-muted" data-i18n="recsHint">They're kept in memory only, so save the ones you love before you close this tab.</p></div>
@@ -479,12 +506,44 @@
 
     <nav class="x-tabs" aria-label="Tabs">
       <button data-go="home" class="is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="home">Home</span></button>
+      <button data-go="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span data-i18n="cmTab">Feed</span></button>
       <button data-go="sing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="sing">Sing</span></button>
       <button data-go="duet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15.5c3 0 8 1 8 4.5"/></svg><span data-i18n="duet">Duet</span></button>
       <button data-go="recs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span data-i18n="recs">Recordings</span></button>
       <button data-go="anta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/></svg><span data-i18n="akTab">Antakshari</span></button>
     </nav>
     <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="x-sheet" id="postSheet" hidden role="dialog" aria-modal="true" aria-labelledby="poTitle">
+      <div class="x-sheet-in">
+        <div class="x-row"><h2 class="x-grow" id="poTitle" data-i18n="cmPost">🌐 Post to SurSangam</h2><button class="x-btn" type="button" data-close aria-label="Close">✕</button></div>
+        <label class="x-lab" for="poName" data-i18n="cmSong">Song title</label><input class="x-input" id="poName" maxlength="120" />
+        <label class="x-lab" for="poAud" data-i18n="cmWho">Who can see it?</label>
+        <select class="x-input" id="poAud"><option value="everyone" data-i18n="audAll">Everyone on SurSangam</option><option value="friends" data-i18n="audFr">Friends only</option><option value="selected" data-i18n="audSel">Selected people</option><option value="private" data-i18n="audMe">Only me</option></select>
+        <div id="poPick" class="x-cm-pick" hidden></div>
+        <label class="x-switch"><input type="checkbox" id="poCm" checked /> <span data-i18n="cmAllowCm">Allow comments</span></label>
+        <div class="x-meter" id="poBar" hidden><div id="poFill" style="width:0%"></div></div><p class="x-muted" id="poMsg" hidden></p>
+        <button class="x-big" type="button" id="poGo" data-i18n="cmPostGo">Post</button>
+      </div>
+    </div>
+    <div class="x-sheet" id="frSheet" hidden role="dialog" aria-modal="true" aria-labelledby="frTitle">
+      <div class="x-sheet-in">
+        <div class="x-row"><h2 class="x-grow" id="frTitle" data-i18n="cmFriends">👥 Friends</h2><button class="x-btn" type="button" data-close aria-label="Close">✕</button></div>
+        <div class="x-row"><input class="x-input x-grow" id="frQ" aria-label="Search singers" data-i18n-ph="cmFind" placeholder="Search singers by name" /><button class="x-btn" type="button" id="frGo">🔍</button></div>
+        <div id="frRes" class="x-ad-list"></div>
+        <h3 data-i18n="cmReqs">Friend requests</h3><div id="frReq" class="x-ad-list"></div>
+        <h3 data-i18n="cmMyFr">My friends</h3><div id="frList" class="x-ad-list"></div>
+      </div>
+    </div>
+    <div class="x-sheet" id="meSheet" hidden role="dialog" aria-modal="true" aria-labelledby="meTitle">
+      <div class="x-sheet-in">
+        <div class="x-row"><h2 class="x-grow" id="meTitle" data-i18n="cmMe">⚙ My profile</h2><button class="x-btn" type="button" data-close aria-label="Close">✕</button></div>
+        <label class="x-lab" for="meName" data-i18n="cmName">Name</label><input class="x-input" id="meName" maxlength="40" />
+        <label class="x-lab" for="meBio" data-i18n="cmBio">About you</label><input class="x-input" id="meBio" maxlength="200" />
+        <label class="x-lab" for="meVis" data-i18n="cmVis">Who can see my profile?</label>
+        <select class="x-input" id="meVis"><option value="public" data-i18n="visPub">Public (all members)</option><option value="friends" data-i18n="audFr">Friends only</option><option value="private" data-i18n="visPri">Private (only me)</option></select>
+        <button class="x-big" type="button" id="meSave" data-i18n="cmSave">Save</button>
+      </div>
+    </div>
     <div class="x-sheet" id="adSheet" hidden role="dialog" aria-modal="true" aria-labelledby="adTitle">
       <div class="x-sheet-in">
         <div class="x-row"><h2 class="x-grow" id="adTitle" data-i18n="adTitle">🛠 Admin panel</h2><button class="x-btn" type="button" id="adClose" aria-label="Close">✕</button></div>
@@ -710,6 +769,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     waInv: { en: "Invite friends on WhatsApp", kn: "WhatsApp ನಲ್ಲಿ ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ" },
     waShare: { en: "WhatsApp", kn: "WhatsApp" }, waISang: { en: "I sang {t} on SurSangam 🎤", kn: "ನಾನು SurSangam ನಲ್ಲಿ {t} ಹಾಡಿದ್ದೇನೆ 🎤" }, waSang: { en: "sang {t} on SurSangam 🎤", kn: "SurSangam ನಲ್ಲಿ {t} ಹಾಡಿದ್ದಾರೆ 🎤" }, waSaved: { en: "Video saved. In WhatsApp, tap 📎 and attach it.", kn: "ವಿಡಿಯೋ ಉಳಿಸಲಾಗಿದೆ. WhatsApp ನಲ್ಲಿ 📎 ಒತ್ತಿ ಲಗತ್ತಿಸಿ." },
     adOpen: { en: "🛠 Admin panel", kn: "🛠 ನಿರ್ವಾಹಕ ಫಲಕ" }, adTitle: { en: "🛠 Admin panel", kn: "🛠 ನಿರ್ವಾಹಕ ಫಲಕ" }, adUnlock: { en: "Unlock", kn: "ತೆರೆಯಿರಿ" }, adDash: { en: "Dashboard", kn: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್" }, adUsers: { en: "Profiles", kn: "ಪ್ರೊಫೈಲ್‌ಗಳು" }, adFeat: { en: "Features", kn: "ವೈಶಿಷ್ಟ್ಯಗಳು" }, adAi: { en: "AI vocal remover", kn: "AI ಗಾಯನ ತೆಗೆಯುವಿಕೆ" }, adMax: { en: "Max recording length", kn: "ಗರಿಷ್ಠ ರೆಕಾರ್ಡಿಂಗ್ ಅವಧಿ" }, adLang: { en: "Default language", kn: "ಡೀಫಾಲ್ಟ್ ಭಾಷೆ" }, adData: { en: "Data", kn: "ಡೇಟಾ" }, adExport: { en: "⬇ Export backup", kn: "⬇ ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್" }, adImport: { en: "⬆ Import backup", kn: "⬆ ಬ್ಯಾಕಪ್ ಆಮದು" }, adNewPin: { en: "Change admin PIN", kn: "ನಿರ್ವಾಹಕ PIN ಬದಲಿಸಿ" }, adReset: { en: "⚠ Reset app on this device", kn: "⚠ ಈ ಸಾಧನದಲ್ಲಿ ಆ್ಯಪ್ ಮರುಹೊಂದಿಸಿ" }, adNote: { en: "This admin panel manages this device. Managing members, live shows and reports across all phones comes with the SurSangam server.", kn: "ಈ ಫಲಕ ಈ ಸಾಧನವನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ. ಎಲ್ಲಾ ಫೋನ್‌ಗಳ ಸದಸ್ಯರು, ಲೈವ್ ಮತ್ತು ವರದಿಗಳ ನಿರ್ವಹಣೆ SurSangam ಸರ್ವರ್ ಜೊತೆ ಬರುತ್ತದೆ." }, adSetPin: { en: "Create a 6-digit admin PIN to protect these settings.", kn: "ಈ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ರಕ್ಷಿಸಲು 6-ಅಂಕಿ ನಿರ್ವಾಹಕ PIN ರಚಿಸಿ." }, adEnterPin: { en: "Enter the admin PIN.", kn: "ನಿರ್ವಾಹಕ PIN ನಮೂದಿಸಿ." }, adPin6: { en: "The admin PIN must be 6 digits.", kn: "ನಿರ್ವಾಹಕ PIN 6 ಅಂಕಿಗಳಾಗಿರಬೇಕು." }, stProfiles: { en: "Profiles", kn: "ಪ್ರೊಫೈಲ್" }, stRecs: { en: "Recordings", kn: "ರೆಕಾರ್ಡಿಂಗ್" }, stMins: { en: "Minutes sung", kn: "ಹಾಡಿದ ನಿಮಿಷ" }, stAi: { en: "AI tracks", kn: "AI ಟ್ರ್ಯಾಕ್" }, stAk: { en: "Antakshari games", kn: "ಅಂತ್ಯಾಕ್ಷರಿ ಆಟ" }, stTop: { en: "Top singer", kn: "ಅಗ್ರ ಗಾಯಕ" }, adRecsBy: { en: "🎤 {n}", kn: "🎤 {n}" }, adPinReset: { en: "PIN removed for {n}.", kn: "{n} ಅವರ PIN ತೆಗೆದುಹಾಕಲಾಗಿದೆ." }, adResetQ: { en: "Erase all profiles, settings and stats on this device?", kn: "ಈ ಸಾಧನದ ಎಲ್ಲಾ ಪ್ರೊಫೈಲ್, ಸೆಟ್ಟಿಂಗ್ ಮತ್ತು ಅಂಕಿಅಂಶ ಅಳಿಸಬೇಕೇ?" }, adImported: { en: "Backup restored.", kn: "ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ." }, adBadFile: { en: "That isn't a SurSangam backup.", kn: "ಇದು SurSangam ಬ್ಯಾಕಪ್ ಅಲ್ಲ." }, adMaxHit: { en: "Reached the {n}-minute limit set by the admin.", kn: "ನಿರ್ವಾಹಕರು ನಿಗದಿಪಡಿಸಿದ {n} ನಿಮಿಷ ಮಿತಿ ತಲುಪಿದೆ." }, adNoPin: { en: "Remove PIN", kn: "PIN ತೆಗೆಯಿರಿ" }, adDelete: { en: "Delete", kn: "ಅಳಿಸಿ" }, adNone: { en: "No profiles yet.", kn: "ಇನ್ನೂ ಪ್ರೊಫೈಲ್ ಇಲ್ಲ." },
+    cmTab: { en: "Feed", kn: "ಫೀಡ್" }, cmJoin: { en: "Join SurSangam", kn: "SurSangam ಸೇರಿ" }, cmJoinTx: { en: "Songs here are for members only. Sign in to post your singing, follow friends, like and comment.", kn: "ಇಲ್ಲಿನ ಹಾಡುಗಳು ಸದಸ್ಯರಿಗೆ ಮಾತ್ರ. ನಿಮ್ಮ ಹಾಡು ಹಂಚಲು, ಸ್ನೇಹಿತರನ್ನು ಸೇರಿಸಲು, ಲೈಕ್ ಮತ್ತು ಕಾಮೆಂಟ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ." }, cmGoogle: { en: "Continue with Google", kn: "Google ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ" }, cmEmailPh: { en: "Your email", kn: "ನಿಮ್ಮ ಇಮೇಲ್" }, cmMagic: { en: "Email me a link", kn: "ಲಿಂಕ್ ಇಮೇಲ್ ಮಾಡಿ" }, cmFriends: { en: "👥 Friends", kn: "👥 ಸ್ನೇಹಿತರು" }, cmMe: { en: "⚙ My profile", kn: "⚙ ನನ್ನ ಪ್ರೊಫೈಲ್" }, cmOut: { en: "Sign out", kn: "ಸೈನ್ ಔಟ್" }, cmMore: { en: "Load more", kn: "ಇನ್ನಷ್ಟು ತೋರಿಸಿ" }, cmPost: { en: "🌐 Post to SurSangam", kn: "🌐 SurSangam ಗೆ ಪೋಸ್ಟ್ ಮಾಡಿ" }, cmSong: { en: "Song title", kn: "ಹಾಡಿನ ಹೆಸರು" }, cmWho: { en: "Who can see it?", kn: "ಯಾರು ನೋಡಬಹುದು?" }, audAll: { en: "Everyone on SurSangam", kn: "SurSangam ನ ಎಲ್ಲರೂ" }, audFr: { en: "Friends only", kn: "ಸ್ನೇಹಿತರು ಮಾತ್ರ" }, audSel: { en: "Selected people", kn: "ಆಯ್ದ ಜನರು" }, audMe: { en: "Only me", kn: "ನಾನು ಮಾತ್ರ" }, cmAllowCm: { en: "Allow comments", kn: "ಕಾಮೆಂಟ್‌ಗಳಿಗೆ ಅನುಮತಿ" }, cmPostGo: { en: "Post", kn: "ಪೋಸ್ಟ್ ಮಾಡಿ" }, cmFind: { en: "Search singers by name", kn: "ಹೆಸರಿನಿಂದ ಗಾಯಕರನ್ನು ಹುಡುಕಿ" }, cmReqs: { en: "Friend requests", kn: "ಸ್ನೇಹ ವಿನಂತಿಗಳು" }, cmMyFr: { en: "My friends", kn: "ನನ್ನ ಸ್ನೇಹಿತರು" }, cmName: { en: "Name", kn: "ಹೆಸರು" }, cmBio: { en: "About you", kn: "ನಿಮ್ಮ ಬಗ್ಗೆ" }, cmVis: { en: "Who can see my profile?", kn: "ನನ್ನ ಪ್ರೊಫೈಲ್ ಯಾರು ನೋಡಬಹುದು?" }, visPub: { en: "Public (all members)", kn: "ಸಾರ್ವಜನಿಕ (ಎಲ್ಲಾ ಸದಸ್ಯರು)" }, visPri: { en: "Private (only me)", kn: "ಖಾಸಗಿ (ನಾನು ಮಾತ್ರ)" }, cmSave: { en: "Save", kn: "ಉಳಿಸಿ" }, cmLinkSent: { en: "Check your inbox for the sign-in link.", kn: "ಸೈನ್ ಇನ್ ಲಿಂಕ್‌ಗಾಗಿ ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್ ನೋಡಿ." }, cmBadEmail: { en: "Enter a valid email.", kn: "ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ." }, cmOffline: { en: "Can't reach SurSangam right now. Check your internet.", kn: "ಈಗ SurSangam ತಲುಪಲು ಆಗುತ್ತಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ." }, cmEmpty: { en: "No songs yet. Be the first to post!", kn: "ಇನ್ನೂ ಹಾಡುಗಳಿಲ್ಲ. ಮೊದಲು ಪೋಸ್ಟ್ ಮಾಡಿ!" }, cmMember: { en: "Member", kn: "ಸದಸ್ಯ" }, cmComments: { en: "💬 {n}", kn: "💬 {n}" }, cmAdd: { en: "Add a comment", kn: "ಕಾಮೆಂಟ್ ಸೇರಿಸಿ" }, cmSend: { en: "Send", kn: "ಕಳುಹಿಸಿ" }, cmCmOff: { en: "Comments are off.", kn: "ಕಾಮೆಂಟ್‌ಗಳು ಆಫ್ ಆಗಿವೆ." }, cmDelPost: { en: "Delete this post?", kn: "ಈ ಪೋಸ್ಟ್ ಅಳಿಸಬೇಕೇ?" }, cmShrink: { en: "Preparing video… {p}%", kn: "ವಿಡಿಯೋ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ… {p}%" }, cmUp: { en: "Uploading…", kn: "ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…" }, cmPosted: { en: "Posted! 🎉", kn: "ಪೋಸ್ಟ್ ಆಯಿತು! 🎉" }, cmTooBig: { en: "This video is too long to post (50 MB limit). Try a shorter take.", kn: "ಈ ವಿಡಿಯೋ ಪೋಸ್ಟ್ ಮಾಡಲು ತುಂಬಾ ದೊಡ್ಡದು (50 MB ಮಿತಿ). ಚಿಕ್ಕ ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಯತ್ನಿಸಿ." }, cmFail: { en: "Something went wrong: {e}", kn: "ಏನೋ ತಪ್ಪಾಗಿದೆ: {e}" }, cmSignFirst: { en: "Sign in to post your song.", kn: "ಹಾಡು ಪೋಸ್ಟ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ." }, cmPickFr: { en: "Pick at least one friend.", kn: "ಕನಿಷ್ಠ ಒಬ್ಬ ಸ್ನೇಹಿತರನ್ನು ಆರಿಸಿ." }, cmNoFr: { en: "Add friends first in 👥 Friends.", kn: "ಮೊದಲು 👥 ಸ್ನೇಹಿತರು ವಿಭಾಗದಲ್ಲಿ ಸ್ನೇಹಿತರನ್ನು ಸೇರಿಸಿ." }, cmAddFr: { en: "➕ Add", kn: "➕ ಸೇರಿಸಿ" }, cmSentReq: { en: "Request sent", kn: "ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ" }, cmAccept: { en: "Accept", kn: "ಸ್ವೀಕರಿಸಿ" }, cmDecline: { en: "Decline", kn: "ನಿರಾಕರಿಸಿ" }, cmFrNone: { en: "No friends yet.", kn: "ಇನ್ನೂ ಸ್ನೇಹಿತರಿಲ್ಲ." }, cmReqNone: { en: "No requests.", kn: "ವಿನಂತಿಗಳಿಲ್ಲ." }, cmNoRes: { en: "No singers found.", kn: "ಯಾವ ಗಾಯಕರೂ ಸಿಗಲಿಲ್ಲ." }, cmIsFr: { en: "✓ Friends", kn: "✓ ಸ್ನೇಹಿತರು" }, cmSaved: { en: "Profile saved.", kn: "ಪ್ರೊಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ." }, cmRemoveFr: { en: "Remove", kn: "ತೆಗೆದುಹಾಕಿ" }, aud_everyone: { en: "🌐 Everyone", kn: "🌐 ಎಲ್ಲರೂ" }, aud_friends: { en: "👥 Friends", kn: "👥 ಸ್ನೇಹಿತರು" }, aud_selected: { en: "🔐 Selected", kn: "🔐 ಆಯ್ದವರು" }, aud_private: { en: "🔒 Only me", kn: "🔒 ನಾನು ಮಾತ್ರ" }, cmKeepOpen: { en: "Keep this screen open while it prepares.", kn: "ಸಿದ್ಧವಾಗುವವರೆಗೆ ಈ ಪರದೆ ತೆರೆದಿಡಿ." },
     edSpace: { en: "Echo & reverb", kn: "ಪ್ರತಿಧ್ವನಿ ಮತ್ತು ರಿವರ್ಬ್" }, edMix: { en: "Mix", kn: "ಮಿಶ್ರಣ" }, edVoxVol: { en: "Voice volume", kn: "ಧ್ವನಿಯ ವಾಲ್ಯೂಮ್" },
     edApply: { en: "✓ Apply & save new take", kn: "✓ ಅನ್ವಯಿಸಿ, ಹೊಸ ಟೇಕ್ ಉಳಿಸಿ" }, edApplying: { en: "Applying… keep this tab open", kn: "ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ… ಈ ಟ್ಯಾಬ್ ತೆರೆದಿಡಿ" },
     m42: { en: "Edited take saved. Tap Save to download.", kn: "ತಿದ್ದಿದ ಟೇಕ್ ಉಳಿಯಿತು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಉಳಿಸಿ ಒತ್ತಿ." },
@@ -2367,6 +2427,274 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     try { Object.keys(localStorage).filter(function (k) { return k.indexOf("ss-") === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
     location.reload();
   });
+  // ---------- Community (Supabase; members only, enforced by row level security on the server) ----------
+  var CM = { url: "https://owcishqgzlakomzominl.supabase.co", key: "sb_publishable_mYK3HSoGnnBuEtGi5t7ryg_fH--Cnto", sb: null, user: null, me: null, page: 0, take: null, friends: [] };
+  function cmClient() {
+    if (CM.sb) return Promise.resolve(CM.sb);
+    if (CM.loading) return CM.loading;
+    CM.loading = new Promise(function (ok, no) {
+      if (window.supabase) return ok(window.supabase);
+      var sc = document.createElement("script"); sc.src = "supabase.js"; sc.onload = function () { window.supabase ? ok(window.supabase) : no(new Error("supabase")); }; sc.onerror = no; document.head.appendChild(sc);
+    }).then(function (m) {
+      CM.sb = m.createClient(CM.url, CM.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" } });
+      CM.sb.auth.onAuthStateChange(function (ev, sess) { setTimeout(function () { cmSession(sess); }, 0); });
+      return CM.sb;
+    }).catch(function (e) { CM.loading = null; throw e; });
+    return CM.loading;
+  }
+  function cmBack() { return location.origin + location.pathname; }
+  function cmErr(e) { toast(L("Something went wrong: {e}", { e: (e && (e.message || e.error_description)) || String(e) })); }
+  function cmAv(url) { return url || "icon-192.png"; }
+  async function cmSession(sess) {
+    var u = sess && sess.user || null;
+    if ((u && u.id) === (CM.user && CM.user.id) && CM.me) return;
+    CM.user = u; CM.me = null;
+    $("cmGate").hidden = !!u; $("cmIn").hidden = !u;
+    if (!u) return;
+    try {
+      var r = await CM.sb.from("profiles").select("*").eq("id", u.id).maybeSingle();
+      if (r.error) throw r.error;
+      CM.me = r.data || { id: u.id, name: (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || (u.email || "").split("@")[0], avatar_url: u.user_metadata && u.user_metadata.avatar_url, visibility: "public" };
+      if (!r.data) await CM.sb.from("profiles").upsert({ id: u.id, name: CM.me.name.slice(0, 40), avatar_url: CM.me.avatar_url || null });
+    } catch (e) { cmErr(e); }
+    if (CM.me) { $("cmMeAv").src = cmAv(CM.me.avatar_url); $("cmMeName").textContent = CM.me.name; }
+    if (/[?&]code=/.test(location.search)) try { history.replaceState(null, "", cmBack()); go("feed"); } catch (e) {}
+    cmLoad(true);
+    if (CM.take) { var t = CM.take; CM.take = null; cmOpenPost(t); }
+  }
+  // Start the client right away when returning from a sign-in, or when a session was saved earlier.
+  var cmHasSess = false; try { cmHasSess = Object.keys(localStorage).some(function (k) { return /^sb-.*-auth-token$/.test(k); }); } catch (e) {}
+  if (cmHasSess || /[?&]code=/.test(location.search)) cmClient().then(function (sb) { return sb.auth.getSession(); }).then(function (r) { cmSession(r.data.session); }).catch(function () {});
+  document.querySelector('.x-tabs [data-go="feed"]').addEventListener("click", function () { cmClient().then(function (sb) { return sb.auth.getSession(); }).then(function (r) { cmSession(r.data.session); }).catch(function () { toast(L("Can't reach SurSangam right now. Check your internet.")); }); });
+
+  $("cmGoogle").addEventListener("click", async function () {
+    try { var sb = await cmClient(); var r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: cmBack() } }); if (r.error) throw r.error; } catch (e) { cmErr(e); }
+  });
+  $("cmMagic").addEventListener("click", async function () {
+    var em = $("cmEmail").value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast(L("Enter a valid email."));
+    this.disabled = true;
+    try { var sb = await cmClient(); var r = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: cmBack() } }); if (r.error) throw r.error; tx($("cmMsg"), "Check your inbox for the sign-in link."); $("cmMsg").hidden = false; } catch (e) { cmErr(e); }
+    this.disabled = false;
+  });
+  $("cmOut").addEventListener("click", async function () { try { await CM.sb.auth.signOut(); } catch (e) {} cmSession(null); });
+  $("cmRefresh").addEventListener("click", function () { cmLoad(true); });
+  $("cmMore").addEventListener("click", function () { cmLoad(false); });
+
+  function cmEl(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function cmWhen(d) { try { return new Date(d).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+  async function cmLoad(reset) {
+    if (!CM.user) return;
+    var box = $("cmFeed"), N = 10;
+    if (reset) { CM.page = 0; box.innerHTML = ""; }
+    try {
+      var r = await CM.sb.from("posts").select("id,title,video_path,secs,score,audience,comments_on,created_at,user_id,profiles!posts_user_id_fkey(name,avatar_url),likes(count),comments(count)").order("created_at", { ascending: false }).range(CM.page * N, CM.page * N + N - 1);
+      if (r.error) throw r.error;
+      var rows = r.data || []; CM.page++;
+      $("cmMore").hidden = rows.length < N;
+      if (reset && !rows.length) { box.appendChild(cmEl("p", "x-empty", L("No songs yet. Be the first to post!"))); return; }
+      var ids = rows.map(function (p) { return p.id; }), mine = {}, urls = {};
+      if (ids.length) {
+        var lk = await CM.sb.from("likes").select("post_id").eq("user_id", CM.user.id).in("post_id", ids);
+        (lk.data || []).forEach(function (x) { mine[x.post_id] = true; });
+        var su = await CM.sb.storage.from("videos").createSignedUrls(rows.map(function (p) { return p.video_path; }), 3600);
+        (su.data || []).forEach(function (x) { if (x.signedUrl) urls[x.path] = x.signedUrl; });
+      }
+      rows.forEach(function (p) { box.appendChild(cmPostCard(p, mine[p.id], urls[p.video_path])); });
+    } catch (e) { cmErr(e); }
+  }
+  function cmPostCard(p, liked, url) {
+    var c = cmEl("article", "x-card x-post"); c.dataset.id = p.id;
+    var pr = p.profiles || {};
+    var h = cmEl("div", "x-post-h"), im = cmEl("img", "x-cm-av"); im.src = cmAv(pr.avatar_url); im.alt = "";
+    var who = cmEl("div", "x-grow"); who.appendChild(cmEl("b", "", pr.name || L("Member"))); who.appendChild(cmEl("small", "", cmWhen(p.created_at) + " · " + L(I18N["aud_" + p.audience].en)));
+    h.append(im, who);
+    var t = cmEl("h3", "", p.title);
+    if (p.score) t.appendChild(cmEl("span", "x-badge", "♪ " + p.score));
+    var v = document.createElement("video"); v.className = "x-vid"; v.controls = true; v.playsInline = true; v.preload = "metadata"; if (url) v.src = url;
+    var nl = (p.likes && p.likes[0] && p.likes[0].count) || 0, nc = (p.comments && p.comments[0] && p.comments[0].count) || 0;
+    var row = cmEl("div", "x-row");
+    var lb = cmEl("button", "x-btn x-like" + (liked ? " is-on" : ""), (liked ? "❤️ " : "🤍 ") + nl); lb.type = "button"; lb.setAttribute("aria-pressed", String(!!liked));
+    lb.addEventListener("click", async function () {
+      lb.disabled = true;
+      try {
+        var on = lb.classList.contains("is-on");
+        var r = on ? await CM.sb.from("likes").delete().eq("post_id", p.id).eq("user_id", CM.user.id) : await CM.sb.from("likes").insert({ post_id: p.id });
+        if (r.error) throw r.error;
+        nl += on ? -1 : 1; lb.classList.toggle("is-on", !on); lb.setAttribute("aria-pressed", String(!on)); lb.textContent = (!on ? "❤️ " : "🤍 ") + nl;
+      } catch (e) { cmErr(e); }
+      lb.disabled = false;
+    });
+    var cb = cmEl("button", "x-btn", L("💬 {n}", { n: nc })); cb.type = "button";
+    var cms = cmEl("div", "x-cms"); cms.hidden = true;
+    cb.addEventListener("click", function () { cms.hidden = !cms.hidden; if (!cms.hidden) cmComments(p, cms, cb); });
+    var wa = cmEl("button", "x-btn x-wa", "WhatsApp"); wa.type = "button";
+    wa.addEventListener("click", function () { window.open("https://wa.me/?text=" + encodeURIComponent(L("I sang {t} on SurSangam 🎤", { t: p.title }) + " " + cmBack()), "_blank", "noopener"); });
+    row.append(lb, cb, wa);
+    if (p.user_id === CM.user.id) {
+      var del = cmEl("button", "x-btn", "🗑"); del.type = "button"; del.setAttribute("aria-label", L("Delete"));
+      del.addEventListener("click", async function () {
+        if (!confirm(L("Delete this post?"))) return;
+        try { var r = await CM.sb.from("posts").delete().eq("id", p.id); if (r.error) throw r.error; await CM.sb.storage.from("videos").remove([p.video_path]); c.remove(); } catch (e) { cmErr(e); }
+      });
+      row.appendChild(del);
+    }
+    c.append(h, t, v, row, cms);
+    return c;
+  }
+  async function cmComments(p, box, btn) {
+    box.innerHTML = "";
+    try {
+      var r = await CM.sb.from("comments").select("id,body,created_at,user_id,profiles(name,avatar_url)").eq("post_id", p.id).order("created_at");
+      if (r.error) throw r.error;
+      (r.data || []).forEach(function (x) {
+        var d = cmEl("div", "x-cm1"), im = cmEl("img"); im.src = cmAv(x.profiles && x.profiles.avatar_url); im.alt = "";
+        var tp = cmEl("p"); tp.appendChild(cmEl("b", "", (x.profiles && x.profiles.name) || L("Member"))); tp.appendChild(document.createTextNode(x.body));
+        d.append(im, tp);
+        if (x.user_id === CM.user.id || p.user_id === CM.user.id) {
+          var del = cmEl("button", "x-btn", "✕"); del.type = "button"; del.setAttribute("aria-label", L("Delete"));
+          del.addEventListener("click", async function () { var q = await CM.sb.from("comments").delete().eq("id", x.id); if (q.error) return cmErr(q.error); cmComments(p, box, btn); });
+          d.appendChild(del);
+        }
+        box.appendChild(d);
+      });
+      btn.textContent = L("💬 {n}", { n: (r.data || []).length });
+      if (!p.comments_on) { box.appendChild(cmEl("p", "x-muted", L("Comments are off."))); return; }
+      var row = cmEl("div", "x-row"), inp = cmEl("input", "x-input x-grow"); inp.maxLength = 500; inp.placeholder = L("Add a comment"); inp.setAttribute("aria-label", L("Add a comment"));
+      var go2 = cmEl("button", "x-btn is-on", L("Send")); go2.type = "button";
+      var send = async function () { var b = inp.value.trim(); if (!b) return; go2.disabled = true; var q = await CM.sb.from("comments").insert({ post_id: p.id, body: b }); go2.disabled = false; if (q.error) return cmErr(q.error); cmComments(p, box, btn); };
+      go2.addEventListener("click", send); inp.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
+      row.append(inp, go2); box.appendChild(row);
+    } catch (e) { cmErr(e); }
+  }
+
+  // ---------- Posting a take ----------
+  document.querySelectorAll("#postSheet [data-close], #frSheet [data-close], #meSheet [data-close]").forEach(function (b) { b.addEventListener("click", function () { b.closest(".x-sheet").hidden = true; }); });
+  ["postSheet", "frSheet", "meSheet"].forEach(function (id) { $(id).addEventListener("click", function (e) { if (e.target === this && !CM.busy) this.hidden = true; }); });
+  $("postBtn").addEventListener("click", function () { if (S.lastTake) cmPostTake(S.lastTake); else toast("Record a take first, then share it."); });
+  function cmPostTake(t) {
+    cmClient().then(function (sb) { return sb.auth.getSession(); }).then(function (r) {
+      if (r.data.session) { cmSession(r.data.session); cmOpenPost(t); }
+      else { CM.take = t; go("feed"); toast(L("Sign in to post your song.")); }
+    }).catch(function () { toast(L("Can't reach SurSangam right now. Check your internet.")); });
+  }
+  async function cmFriendsList() {
+    var r = await CM.sb.from("friendships").select("requester,addressee,status").eq("status", "accepted");
+    var ids = (r.data || []).map(function (f) { return f.requester === CM.user.id ? f.addressee : f.requester; });
+    if (!ids.length) return [];
+    var q = await CM.sb.from("profiles").select("id,name,avatar_url").in("id", ids);
+    return q.data || [];
+  }
+  async function cmOpenPost(t) {
+    CM.postTake = t; $("poName").value = (t.title || "").slice(0, 120); $("poAud").value = "everyone"; $("poCm").checked = true;
+    $("poPick").hidden = true; $("poBar").hidden = true; $("poMsg").hidden = true; $("poGo").disabled = false; $("postSheet").hidden = false;
+    try { CM.friends = await cmFriendsList(); } catch (e) { CM.friends = []; }
+  }
+  $("poAud").addEventListener("change", function () {
+    var box = $("poPick"); box.innerHTML = ""; box.hidden = this.value !== "selected"; if (box.hidden) return;
+    if (!CM.friends.length) { box.appendChild(cmEl("p", "x-muted", L("Add friends first in 👥 Friends."))); return; }
+    CM.friends.forEach(function (f) { var l = cmEl("label", "x-switch"), c = cmEl("input"); c.type = "checkbox"; c.value = f.id; l.append(c, document.createTextNode(" " + f.name)); box.appendChild(l); });
+  });
+  function cmProg(p, en, v) { $("poBar").hidden = false; $("poFill").style.width = Math.round(p * 100) + "%"; $("poMsg").hidden = false; tx($("poMsg"), en, v); }
+  // Re-encode to 540x960 at ~1 Mbps so a song fits the 50 MB upload limit. Plays the take silently in real time.
+  function cmShrink(t) {
+    return new Promise(function (res, rej) {
+      var v = document.createElement("video"); v.src = t.url; v.playsInline = true; v.preload = "auto";
+      var W = 540, H = 960, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var g = cv.getContext("2d");
+      var ac = new (window.AudioContext || window.webkitAudioContext)(), src, dst = ac.createMediaStreamDestination();
+      var types = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+      var mime = types.filter(function (x) { return window.MediaRecorder && MediaRecorder.isTypeSupported(x); })[0] || "";
+      var chunks = [], rec, timer, total = t.secs || 1;
+      function draw() { if (v.videoWidth) { var s = Math.min(W / v.videoWidth, H / v.videoHeight), w = v.videoWidth * s, h = v.videoHeight * s; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.drawImage(v, (W - w) / 2, (H - h) / 2, w, h); } cmProg(Math.min(0.95, v.currentTime / total * 0.9), "Preparing video… {p}%", { p: Math.min(99, Math.round(v.currentTime / total * 100)) }); }
+      v.addEventListener("loadedmetadata", function () {
+        try {
+          src = ac.createMediaElementSource(v); src.connect(dst);
+          var st = new MediaStream(cv.captureStream(30).getVideoTracks().concat(dst.stream.getAudioTracks()));
+          rec = new MediaRecorder(st, mime ? { mimeType: mime, videoBitsPerSecond: 1000000, audioBitsPerSecond: 128000 } : { videoBitsPerSecond: 1000000, audioBitsPerSecond: 128000 });
+          rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+          rec.onstop = function () { clearInterval(timer); try { ac.close(); } catch (e) {} res(new Blob(chunks, { type: (rec.mimeType || mime || "video/webm").split(";")[0] })); };
+          draw(); rec.start(1000); timer = setInterval(draw, 33);
+          ac.resume().then(function () { return v.play(); }).catch(rej);
+        } catch (e) { rej(e); }
+      });
+      v.addEventListener("ended", function () { setTimeout(function () { if (rec && rec.state !== "inactive") rec.stop(); }, 300); });
+      v.addEventListener("error", function () { rej(new Error("video")); });
+    });
+  }
+  $("poGo").addEventListener("click", async function () {
+    var t = CM.postTake; if (!t || !CM.user) return;
+    var title = $("poName").value.trim() || t.title || "Song", aud = $("poAud").value, picks = [];
+    if (aud === "selected") { picks = [].map.call(document.querySelectorAll("#poPick input:checked"), function (c) { return c.value; }); if (!picks.length) return toast(L("Pick at least one friend.")); }
+    this.disabled = true; CM.busy = true;
+    try {
+      var blob = t.blob;
+      if (blob.size > 24 * 1048576) { toast(L("Keep this screen open while it prepares.")); blob = await cmShrink(t); }
+      if (blob.size > 50 * 1048576) throw new Error(L("This video is too long to post (50 MB limit). Try a shorter take."));
+      cmProg(0.95, "Uploading…");
+      var ext = blob.type.indexOf("mp4") >= 0 ? "mp4" : "webm";
+      var path = CM.user.id + "/" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + "." + ext;
+      var up = await CM.sb.storage.from("videos").upload(path, blob, { contentType: blob.type || "video/webm", upsert: false });
+      if (up.error) throw up.error;
+      var pid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function (c) { return (c ^ Math.random() * 16 >> c / 4).toString(16); });
+      var ins = await CM.sb.from("posts").insert({ id: pid, title: title.slice(0, 120), video_path: path, secs: Math.round(t.secs || 0), score: t.score ? t.score.score : null, audience: aud, comments_on: $("poCm").checked });
+      if (ins.error) { await CM.sb.storage.from("videos").remove([path]); throw ins.error; }
+      if (picks.length) { var pv = await CM.sb.from("post_viewers").insert(picks.map(function (u) { return { post_id: pid, user_id: u }; })); if (pv.error) throw pv.error; }
+      cmProg(1, "Posted! 🎉"); toast(L("Posted! 🎉"));
+      setTimeout(function () { $("postSheet").hidden = true; go("feed"); cmLoad(true); }, 700);
+    } catch (e) { cmErr(e); $("poBar").hidden = true; }
+    this.disabled = false; CM.busy = false;
+  });
+
+  // ---------- Friends ----------
+  $("cmFriends").addEventListener("click", function () { $("frSheet").hidden = false; $("frRes").innerHTML = ""; $("frQ").value = ""; cmFrRender(); });
+  function cmPerson(p, btns) {
+    var r = cmEl("div", "x-ad-u"), im = cmEl("img"); im.src = cmAv(p.avatar_url); im.alt = "";
+    r.append(im, cmEl("b", "", p.name || L("Member")));
+    btns.forEach(function (b) { var e = cmEl("button", "x-btn", L(b[0])); e.type = "button"; e.addEventListener("click", function () { e.disabled = true; b[1](e); }); r.appendChild(e); });
+    return r;
+  }
+  async function cmFrRender() {
+    try {
+      var f = await CM.sb.from("friendships").select("requester,addressee,status");
+      if (f.error) throw f.error;
+      CM.rel = {}; (f.data || []).forEach(function (x) { var o = x.requester === CM.user.id ? x.addressee : x.requester; CM.rel[o] = x; });
+      var ids = Object.keys(CM.rel), prof = {};
+      if (ids.length) { var q = await CM.sb.from("profiles").select("id,name,avatar_url").in("id", ids); (q.data || []).forEach(function (p) { prof[p.id] = p; }); }
+      var req = $("frReq"), lst = $("frList"); req.innerHTML = ""; lst.innerHTML = "";
+      ids.forEach(function (id) {
+        var x = CM.rel[id], p = prof[id] || { id: id };
+        if (x.status === "pending" && x.addressee === CM.user.id) req.appendChild(cmPerson(p, [["Accept", async function () { var u = await CM.sb.from("friendships").update({ status: "accepted" }).eq("requester", id).eq("addressee", CM.user.id); if (u.error) cmErr(u.error); cmFrRender(); }], ["Decline", async function () { await CM.sb.from("friendships").delete().eq("requester", id).eq("addressee", CM.user.id); cmFrRender(); }]]));
+        if (x.status === "accepted") lst.appendChild(cmPerson(p, [["Remove", async function () { await CM.sb.from("friendships").delete().or("and(requester.eq." + id + ",addressee.eq." + CM.user.id + "),and(requester.eq." + CM.user.id + ",addressee.eq." + id + ")"); cmFrRender(); }]]));
+      });
+      if (!req.childNodes.length) req.appendChild(cmEl("p", "x-muted", L("No requests.")));
+      if (!lst.childNodes.length) lst.appendChild(cmEl("p", "x-muted", L("No friends yet.")));
+    } catch (e) { cmErr(e); }
+  }
+  async function cmFind() {
+    var q = $("frQ").value.trim().replace(/[%,()]/g, ""), box = $("frRes"); box.innerHTML = ""; if (!q) return;
+    try {
+      var r = await CM.sb.from("profiles").select("id,name,avatar_url").ilike("name", "%" + q + "%").neq("id", CM.user.id).limit(20);
+      if (r.error) throw r.error;
+      if (!(r.data || []).length) return box.appendChild(cmEl("p", "x-muted", L("No singers found.")));
+      r.data.forEach(function (p) {
+        var x = CM.rel && CM.rel[p.id];
+        if (x) box.appendChild(cmPerson(p, [[x.status === "accepted" ? "✓ Friends" : "Request sent", function () {}]]));
+        else box.appendChild(cmPerson(p, [["➕ Add", async function (b) { var i = await CM.sb.from("friendships").insert({ requester: CM.user.id, addressee: p.id }); if (i.error) { b.disabled = false; return cmErr(i.error); } tx(b, "Request sent"); CM.rel[p.id] = { status: "pending" }; }]]));
+      });
+    } catch (e) { cmErr(e); }
+  }
+  $("frGo").addEventListener("click", cmFind); $("frQ").addEventListener("keydown", function (e) { if (e.key === "Enter") cmFind(); });
+
+  // ---------- My profile ----------
+  $("cmMe").addEventListener("click", function () { if (!CM.me) return; $("meName").value = CM.me.name || ""; $("meBio").value = CM.me.bio || ""; $("meVis").value = CM.me.visibility || "public"; $("meSheet").hidden = false; });
+  $("meSave").addEventListener("click", async function () {
+    var n = $("meName").value.trim(); if (!n) return;
+    this.disabled = true;
+    var u = await CM.sb.from("profiles").update({ name: n.slice(0, 40), bio: $("meBio").value.trim().slice(0, 200) || null, visibility: $("meVis").value }).eq("id", CM.user.id).select().single();
+    this.disabled = false;
+    if (u.error) return cmErr(u.error);
+    CM.me = u.data; $("cmMeName").textContent = CM.me.name; $("meSheet").hidden = true; toast(L("Profile saved."));
+  });
+
   function renderRecs() {
     var box = $("recList"); box.innerHTML = "";
     if (!S.takes.length) { box.innerHTML = '<p class="x-empty"></p>'; box.firstChild.textContent = L("No recordings yet. Tap Start Singing!"); return; }
@@ -2382,6 +2710,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       [["▶ Play", function () { try { v.paused ? v.play() : v.pause(); } catch (e) { toast("Can't play this one here."); } }],
        ["⬇ Save", function () { saveTake(t); }],
        ["WhatsApp", function () { shareWA(t); }],
+       ["🌐 Post to SurSangam", function () { cmPostTake(t); }],
        ["↗ Share", function () { shareTake(t); }],
        ["🗑 Delete", function () {
          if (!confirm(L("Delete this recording?"))) return;
