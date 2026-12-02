@@ -302,6 +302,8 @@
             <p class="x-muted" data-i18n="titleHint">Opens your video with a 3 s title and closes it with a 2 s outro.</p>
             <label class="x-switch"><input type="checkbox" id="hph" /> <span data-i18n="hph">🎧 I'm wearing headphones (studio-quality voice)</span></label>
             <label class="x-switch"><input type="checkbox" id="nsOn" /> <span data-i18n="nsOn">Noise reduction (only for noisy rooms)</span></label>
+            <label class="x-switch"><input type="checkbox" id="autoLvl" checked /> <span data-i18n="autoLvl">Auto voice level (studio standard)</span></label>
+            <p class="x-muted" data-i18n="autoLvlHint">Rides your mic level smoothly so soft and loud singers both reach the studio input level. It holds still between lines, so room noise isn't pumped up.</p>
             <p class="x-muted" data-i18n="hphHint">With headphones your voice is recorded clean and natural, with no phone-call filtering. Noise reduction can make singing sound watery, so leave it off unless the room is loud.</p>
             <label class="x-switch"><input type="checkbox" id="vqHD" /> <span data-i18n="vqHD">Full HD 1080p video</span></label>
             <div class="x-slider"><span data-i18n="camZoom">Camera zoom</span><input type="range" id="camZoom" min="0" max="100" value="0" /><output>0</output></div>
@@ -621,7 +623,7 @@
     rec: { en: "● Record", kn: "● ರೆಕಾರ್ಡ್" }, stop: { en: "■ Stop", kn: "■ ನಿಲ್ಲಿಸಿ" },
     audioOnly: { en: "Audio only (visualiser, no camera)", kn: "ಆಡಿಯೋ ಮಾತ್ರ (ದೃಶ್ಯ ಪರಿಣಾಮ, ಕ್ಯಾಮೆರಾ ಇಲ್ಲ)" },
     lane: { en: "Show pitch lane", kn: "ಶ್ರುತಿ ರೇಖೆ ತೋರಿಸಿ" },
-    cam: { en: "📷 Enable camera", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, hph: { en: "🎧 I'm wearing headphones (studio-quality voice)", kn: "🎧 ನಾನು ಹೆಡ್‌ಫೋನ್ ಧರಿಸಿದ್ದೇನೆ (ಸ್ಟುಡಿಯೋ ಗುಣಮಟ್ಟದ ಧ್ವನಿ)" }, nsOn: { en: "Noise reduction (only for noisy rooms)", kn: "ಶಬ್ದ ಕಡಿತ (ಗದ್ದಲದ ಕೋಣೆಗೆ ಮಾತ್ರ)" }, hphHint: { en: "With headphones your voice is recorded clean and natural, with no phone-call filtering. Noise reduction can make singing sound watery, so leave it off unless the room is loud.", kn: "ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ ನಿಮ್ಮ ಧ್ವನಿ ಸ್ವಚ್ಛ, ಸಹಜವಾಗಿ ದಾಖಲಾಗುತ್ತದೆ. ಶಬ್ದ ಕಡಿತ ಹಾಡನ್ನು ನೀರಿನಂತೆ ಮಾಡಬಹುದು, ಕೋಣೆ ಗದ್ದಲವಿದ್ದರೆ ಮಾತ್ರ ಆನ್ ಮಾಡಿ." }, camZoom: { en: "Camera zoom", kn: "ಕ್ಯಾಮೆರಾ ಜೂಮ್" }, camZoomHint: { en: "0 shows the whole camera view, from a distance. Slide up to come closer.", kn: "0 ಇಟ್ಟರೆ ಕ್ಯಾಮೆರಾದ ಪೂರ್ಣ ದೃಶ್ಯ, ದೂರದಿಂದ. ಹತ್ತಿರ ಬರಲು ಮೇಲೆ ಸರಿಸಿ." }, camOn: { en: "📷 Camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ" }, camTurnOff: { en: "📷 Turn camera off", kn: "📷 ಕ್ಯಾಮೆರಾ ಆಫ್ ಮಾಡಿ" }, camTurnOn: { en: "📷 Turn camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOffT: { en: "Camera off", kn: "ಕ್ಯಾಮೆರಾ ಆಫ್" }, camOnT: { en: "Camera on", kn: "ಕ್ಯಾಮೆರಾ ಆನ್" },
+    cam: { en: "📷 Enable camera", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, hph: { en: "🎧 I'm wearing headphones (studio-quality voice)", kn: "🎧 ನಾನು ಹೆಡ್‌ಫೋನ್ ಧರಿಸಿದ್ದೇನೆ (ಸ್ಟುಡಿಯೋ ಗುಣಮಟ್ಟದ ಧ್ವನಿ)" }, nsOn: { en: "Noise reduction (only for noisy rooms)", kn: "ಶಬ್ದ ಕಡಿತ (ಗದ್ದಲದ ಕೋಣೆಗೆ ಮಾತ್ರ)" }, autoLvl: { en: "Auto voice level (studio standard)", kn: "ಸ್ವಯಂ ಧ್ವನಿ ಮಟ್ಟ (ಸ್ಟುಡಿಯೋ ಗುಣಮಟ್ಟ)" }, autoLvlHint: { en: "Rides your mic level smoothly so soft and loud singers both reach the studio input level. It holds still between lines, so room noise isn't pumped up.", kn: "ನಿಮ್ಮ ಮೈಕ್ ಮಟ್ಟವನ್ನು ನಿಧಾನವಾಗಿ ಹೊಂದಿಸುತ್ತದೆ, ಮೃದು ಮತ್ತು ಜೋರು ಗಾಯಕರಿಬ್ಬರೂ ಸ್ಟುಡಿಯೋ ಮಟ್ಟ ತಲುಪುತ್ತಾರೆ. ಸಾಲುಗಳ ನಡುವೆ ಬದಲಾಗುವುದಿಲ್ಲ, ಕೋಣೆಯ ಶಬ್ದ ಹೆಚ್ಚುವುದಿಲ್ಲ." }, hphHint: { en: "With headphones your voice is recorded clean and natural, with no phone-call filtering. Noise reduction can make singing sound watery, so leave it off unless the room is loud.", kn: "ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ ನಿಮ್ಮ ಧ್ವನಿ ಸ್ವಚ್ಛ, ಸಹಜವಾಗಿ ದಾಖಲಾಗುತ್ತದೆ. ಶಬ್ದ ಕಡಿತ ಹಾಡನ್ನು ನೀರಿನಂತೆ ಮಾಡಬಹುದು, ಕೋಣೆ ಗದ್ದಲವಿದ್ದರೆ ಮಾತ್ರ ಆನ್ ಮಾಡಿ." }, camZoom: { en: "Camera zoom", kn: "ಕ್ಯಾಮೆರಾ ಜೂಮ್" }, camZoomHint: { en: "0 shows the whole camera view, from a distance. Slide up to come closer.", kn: "0 ಇಟ್ಟರೆ ಕ್ಯಾಮೆರಾದ ಪೂರ್ಣ ದೃಶ್ಯ, ದೂರದಿಂದ. ಹತ್ತಿರ ಬರಲು ಮೇಲೆ ಸರಿಸಿ." }, camOn: { en: "📷 Camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ" }, camTurnOff: { en: "📷 Turn camera off", kn: "📷 ಕ್ಯಾಮೆರಾ ಆಫ್ ಮಾಡಿ" }, camTurnOn: { en: "📷 Turn camera on", kn: "📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ" }, camOffT: { en: "Camera off", kn: "ಕ್ಯಾಮೆರಾ ಆಫ್" }, camOnT: { en: "Camera on", kn: "ಕ್ಯಾಮೆರಾ ಆನ್" },
     mic: { en: "🎙️ Enable mic", kn: "🎙️ ಮೈಕ್ ಆನ್ ಮಾಡಿ" }, micOn: { en: "🎙️ Mic on", kn: "🎙️ ಮೈಕ್ ಆನ್ ಆಗಿದೆ" },
     stageBg: { en: "Stage background", kn: "ವೇದಿಕೆ ಹಿನ್ನೆಲೆ" }, beat: { en: "Beat react", kn: "ತಾಳಕ್ಕೆ ಸ್ಪಂದನೆ" },
     bgHint: { en: "Cuts you out of the camera and puts you on stage. In a duet it applies to your camera half.", kn: "ಕ್ಯಾಮೆರಾದಿಂದ ನಿಮ್ಮನ್ನು ಬೇರ್ಪಡಿಸಿ ವೇದಿಕೆಯ ಮೇಲೆ ಇರಿಸುತ್ತದೆ. ಜೋಡಿ ಗಾಯನದಲ್ಲಿ ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ಭಾಗಕ್ಕೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ." },
@@ -774,7 +776,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     edApply: { en: "✓ Apply & save new take", kn: "✓ ಅನ್ವಯಿಸಿ, ಹೊಸ ಟೇಕ್ ಉಳಿಸಿ" }, edApplying: { en: "Applying… keep this tab open", kn: "ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ… ಈ ಟ್ಯಾಬ್ ತೆರೆದಿಡಿ" },
     m42: { en: "Edited take saved. Tap Save to download.", kn: "ತಿದ್ದಿದ ಟೇಕ್ ಉಳಿಯಿತು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಉಳಿಸಿ ಒತ್ತಿ." },
     m43: { en: "Couldn't open the voice editor for this take.", kn: "ಈ ಟೇಕ್‌ಗೆ ಧ್ವನಿ ಸಂಪಾದಕ ತೆರೆಯಲಾಗಲಿಲ್ಲ." },
-    m44: { en: "Preparing your voice…", kn: "ನಿಮ್ಮ ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…" }, m45: { en: "Applying the edit failed.", kn: "ತಿದ್ದುಪಡಿ ಅನ್ವಯಿಸಲು ವಿಫಲವಾಯಿತು." }
+    m44: { en: "Preparing your voice…", kn: "ನಿಮ್ಮ ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…" }, m45: { en: "Applying the edit failed.", kn: "ತಿದ್ದುಪಡಿ ಅನ್ವಯಿಸಲು ವಿಫಲವಾಯಿತು." }, m46: { en: "Voice cleaned and set to studio level.", kn: "ಧ್ವನಿ ಸ್ವಚ್ಛಗೊಳಿಸಿ ಸ್ಟುಡಿಯೋ ಮಟ್ಟಕ್ಕೆ ಹೊಂದಿಸಲಾಗಿದೆ." }
   };
   var BY_EN = {}; Object.keys(I18N).forEach(function (k) { BY_EN[I18N[k].en] = k; });
   var LANG = "";
@@ -875,12 +877,19 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
         A.mid = c.createBiquadFilter(); A.mid.type = "peaking"; A.mid.frequency.value = 2000; A.mid.Q.value = 1;
         A.high = c.createBiquadFilter(); A.high.type = "highshelf"; A.high.frequency.value = 6000;
         A.comp = c.createDynamicsCompressor(); A.comp.threshold.value = -20; A.comp.ratio.value = 2.5; A.comp.knee.value = 10; A.comp.attack.value = 0.008; A.comp.release.value = 0.18;
-        A.hp.connect(A.lp); A.lp.connect(A.low); A.low.connect(A.mid); A.mid.connect(A.high); A.high.connect(A.comp);
-        A.micGain = c.createGain(); A.comp.connect(A.micGain);
+        // Recordist chain: leveler (standard input) -> HP/LP -> EQ -> mud cut -> leveling comp -> peak catcher -> dry + sends
+        A.lev = c.createGain(); A.lev.connect(A.hp);
+        A.mud = c.createBiquadFilter(); A.mud.type = "peaking"; A.mud.frequency.value = 320; A.mud.Q.value = 1.1; A.mud.gain.value = -2;
+        A.peak = c.createDynamicsCompressor(); A.peak.threshold.value = -9; A.peak.knee.value = 3; A.peak.ratio.value = 8; A.peak.attack.value = 0.001; A.peak.release.value = 0.06;
+        A.hp.connect(A.lp); A.lp.connect(A.low); A.low.connect(A.mud); A.mud.connect(A.mid); A.mid.connect(A.high); A.high.connect(A.comp); A.comp.connect(A.peak);
+        A.micGain = c.createGain(); A.peak.connect(A.micGain);
         A.delay = c.createDelay(2); A.fb = c.createGain(); A.fb.gain.value = 0.35; A.echoGain = c.createGain();
-        A.comp.connect(A.delay); A.delay.connect(A.fb); A.fb.connect(A.delay); A.delay.connect(A.echoGain); A.echoGain.connect(A.micGain);
+        A.fbLP = c.createBiquadFilter(); A.fbLP.type = "lowpass"; A.fbLP.frequency.value = 4500; // each repeat a little darker, like tape
+        A.peak.connect(A.delay); A.delay.connect(A.fbLP); A.fbLP.connect(A.fb); A.fb.connect(A.delay); A.delay.connect(A.echoGain); A.echoGain.connect(A.micGain);
         A.conv = c.createConvolver(); A.revGain = c.createGain();
-        A.comp.connect(A.conv); A.conv.connect(A.revGain); A.revGain.connect(A.micGain);
+        A.revHP = c.createBiquadFilter(); A.revHP.type = "highpass"; A.revHP.frequency.value = 250; // keep low mud out of the reverb
+        A.revPre = c.createDelay(0.1); A.revPre.delayTime.value = 0.022; // pre-delay keeps words clear
+        A.peak.connect(A.revHP); A.revHP.connect(A.revPre); A.revPre.connect(A.conv); A.conv.connect(A.revGain); A.revGain.connect(A.micGain);
         A.micGain.connect(A.vox); A.micGain.connect(A.meter);
         A.monitor = c.createGain(); A.monitor.gain.value = 0; A.micGain.connect(A.monitor); A.monitor.connect(c.destination);
         // PITCH: raw mic (pre-effects) and the original song through a 200-1200 Hz band-pass, each on its own analyser.
@@ -902,11 +911,16 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   }
   document.addEventListener("pointerdown", function () { if (S.ctx && S.ctx.state === "suspended") S.ctx.resume().catch(function () {}); });
 
-  function makeImpulse(seconds) {
-    var c = S.ctx, len = Math.floor(c.sampleRate * seconds), buf = c.createBuffer(2, len, c.sampleRate);
+  function makeImpulse(seconds) { return irBuf(S.ctx, seconds); }
+  function irBuf(c, seconds) { // room-like tail: highs decay faster than lows, decorrelated L/R
+    var sr = c.sampleRate, len = Math.floor(sr * seconds), buf = c.createBuffer(2, len, sr), ref = len / 18.6;
     for (var ch = 0; ch < 2; ch++) {
-      var d = buf.getChannelData(ch);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+      var d = buf.getChannelData(ch), y = 0, e = 0, i, t, a;
+      for (i = 0; i < len; i++) {
+        t = i / len; a = 0.85 - 0.75 * Math.sqrt(t); // one-pole low-pass that closes over time
+        y += a * ((Math.random() * 2 - 1) - y); d[i] = y * Math.pow(1 - t, 2.6); e += d[i] * d[i];
+      }
+      var k = Math.sqrt(ref / (e || 1)); for (i = 0; i < len; i++) d[i] *= k;
     }
     return buf;
   }
@@ -1266,7 +1280,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       try { S.micStream = await navigator.mediaDevices.getUserMedia({ audio: hq }); }
       catch (e0) { if (e0 && e0.name === "NotAllowedError") throw e0; S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: S.micAEC, noiseSuppression: S.micNS, autoGainControl: false } }); }
       autoSync();
-      A.micSrc = S.ctx.createMediaStreamSource(S.micStream); A.micSrc.connect(A.hp); A.micSrc.connect(A.micPitch);
+      A.micSrc = S.ctx.createMediaStreamSource(S.micStream); A.micSrc.connect(A.lev); A.micSrc.connect(A.micPitch); LV.v = 0; LV.g = 1;
       if (A.voxStemDest) A.micSrc.connect(A.voxStemDest);
       tx($("micBtn"), "🎙️ Mic on"); $("micBtn").classList.add("is-on");
       return true;
@@ -1753,16 +1767,17 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   }
 
   // ---------- Pitch scoring & coach ----------
-  var pbuf = new Float32Array(2048), pdiff = new Float32Array(1025), P = null, lane = [], flash = null;
+  var pbuf = new Float32Array(2048), phalf = new Float32Array(1024), pdiff = new Float32Array(1025), P = null, lane = [], flash = null;
   function detectPitch(an) { // YIN-style; returns a MIDI note number or null
     an.getFloatTimeDomainData(pbuf);
     var n = pbuf.length, sum = 0, i, tau;
     for (i = 0; i < n; i++) sum += pbuf[i] * pbuf[i];
     if (Math.sqrt(sum / n) < 0.004) return null;
-    var sr = S.ctx.sampleRate, tMin = Math.floor(sr / 1000), tMax = Math.min(Math.ceil(sr / 80), n >> 1), win = n - tMax, run = 0, best = -1;
+    n >>= 1; for (i = 0; i < n; i++) phalf[i] = 0.5 * (pbuf[2 * i] + pbuf[2 * i + 1]); // decimate x2: same pitch range, ~4x faster
+    var sr = S.ctx.sampleRate / 2, tMin = Math.floor(sr / 1000), tMax = Math.min(Math.ceil(sr / 80), n >> 1), win = n - tMax, run = 0, best = -1;
     for (tau = 1; tau <= tMax; tau++) {
       var s = 0;
-      for (i = 0; i < win; i++) { var x = pbuf[i] - pbuf[i + tau]; s += x * x; }
+      for (i = 0; i < win; i++) { var x = phalf[i] - phalf[i + tau]; s += x * x; }
       run += s; pdiff[tau] = run ? s * tau / run : 1;
     }
     for (tau = tMin; tau < tMax; tau++) {
@@ -1811,6 +1826,18 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     }
   }
   setInterval(pitchTick, 50);
+  var LV = { v: 0, g: 1, buf: new Float32Array(2048) };
+  setInterval(function levTick() { // voice leveler: aims the raw voice at -20 dBFS RMS while singing, holds between lines
+    if (!S.ctx || !A.lev) return;
+    var on = A.micSrc && $("autoLvl").checked, t = S.ctx.currentTime;
+    if (!on) { if (LV.g !== 1) { LV.g = 1; A.lev.gain.setTargetAtTime(1, t, 0.2); } return; }
+    A.micPitch.getFloatTimeDomainData(LV.buf); var b = LV.buf, s = 0, i;
+    for (i = 0; i < b.length; i++) s += b[i] * b[i];
+    var r = Math.sqrt(s / b.length); if (r < 0.004) return; // silence or breath: hold
+    LV.v = LV.v ? LV.v + (r > LV.v ? 0.25 : 0.06) * (r - LV.v) : r; // fast to catch loud notes, slow to come back up
+    var g = Math.max(0.5, Math.min(5, 0.1 / LV.v));
+    if (Math.abs(g - LV.g) / LV.g > 0.02) { LV.g = g; A.lev.gain.setTargetAtTime(g, t, g < A.lev.gain.value ? 0.08 : 0.45); }
+  }, 50);
   function drawLane(now) {
     if (!P || !P.live || !$("laneOn").checked) return;
     var x0 = 24, y0 = 132, w = W - 48, h = Math.round(H * 0.18), span = 4000, i, f;
@@ -2116,9 +2143,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     n.delay = c.createDelay(1); n.delay.delayTime.value = 0.28; n.fb = c.createGain(); n.fb.gain.value = 0.35; n.echo = c.createGain();
     n.make.connect(n.delay); n.delay.connect(n.fb); n.fb.connect(n.delay); n.delay.connect(n.echo); n.echo.connect(n.out);
     n.conv = c.createConvolver(); n.rev = c.createGain(); n.make.connect(n.conv); n.conv.connect(n.rev); n.rev.connect(n.out);
-    var len = Math.floor(c.sampleRate * 2.2), ir = c.createBuffer(2, len, c.sampleRate);
-    for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
-    n.conv.buffer = ir;
+    n.conv.buffer = irBuf(c, 2.2);
     n.dbl = c.createGain(); n.dbl.gain.value = 0; n.make.connect(n.dbl);
     [[0.013, -0.7, 0.23], [0.021, 0.7, 0.31]].forEach(function (q) {
       var d = c.createDelay(0.1), lfo = c.createOscillator(), lg = c.createGain(), pan = c.createStereoPanner();
@@ -2168,13 +2193,56 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     for (var i = 0; i + blk < d.length; i += blk) { var e = 0; for (var j = i; j < i + blk; j += 4) e += d[j] * d[j]; e /= blk / 4; if (e > 1e-5) { sum += e; cnt++; } }
     return cnt ? Math.sqrt(sum / cnt) : 0;
   }
-  function edLoudGain() { // aim the mix at about -14 LUFS (approximated as -16 dBFS RMS), capped
-    var v = (E.vr || 0) * (+$("edVox").value / 100), m = (E.mr || 0) * (+$("edMus").value / 100), r = Math.sqrt(v * v + m * m);
-    return r ? Math.max(0.5, Math.min(4, 0.158 / r)) : 1;
+  function lufs(buf) { // ITU-R BS.1770-4 integrated loudness: K-weighting, 400 ms blocks, -70 LUFS and -10 LU gates
+    if (!buf) return -70; var sr = buf.sampleRate, nc = Math.min(2, buf.numberOfChannels), len = buf.length;
+    function biq(b0, b1, b2, a1, a2, x) { var y = new Float32Array(x.length), x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (var i = 0; i < x.length; i++) { var v = b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; } return y; }
+    var K = Math.tan(Math.PI * 1681.974450955533 / sr), Vh = Math.pow(10, 3.999843853973347 / 20), Vb = Math.pow(Vh, 0.4996667741545416), Q = 0.7071752369554196, a0 = 1 + K / Q + K * K;
+    var s1 = [(Vh + Vb * K / Q + K * K) / a0, 2 * (K * K - Vh) / a0, (Vh - Vb * K / Q + K * K) / a0, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0];
+    K = Math.tan(Math.PI * 38.13547087602444 / sr); Q = 0.5003270373238773; a0 = 1 + K / Q + K * K;
+    var s2 = [1, -2, 1, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0];
+    var bl = Math.round(0.4 * sr), hop = Math.round(0.1 * sr), z = [], ch, i, j;
+    if (len < bl) return -70;
+    var nb = Math.floor((len - bl) / hop) + 1; for (j = 0; j < nb; j++) z.push(0);
+    for (ch = 0; ch < nc; ch++) {
+      var y = biq(s2[0], s2[1], s2[2], s2[3], s2[4], biq(s1[0], s1[1], s1[2], s1[3], s1[4], buf.getChannelData(ch))), cs = new Float64Array(len + 1);
+      for (i = 0; i < len; i++) cs[i + 1] = cs[i] + y[i] * y[i];
+      for (j = 0; j < nb; j++) z[j] += (cs[j * hop + bl] - cs[j * hop]) / bl;
+    }
+    var L = function (e) { return -0.691 + 10 * Math.log10(e || 1e-12); }, mean = function (a) { var s = 0; a.forEach(function (x) { s += x; }); return s / a.length; };
+    var g1 = z.filter(function (e) { return L(e) > -70; }); if (!g1.length) return -70;
+    var rel = L(mean(g1)) - 10, g2 = g1.filter(function (e) { return L(e) > rel; });
+    return L(mean(g2.length ? g2 : g1));
+  }
+  function edPrepVoice(buf) { // studio-standard dry vocal: DC/rumble removed, quiet gaps tamed, integrated loudness set to -20 LUFS
+    var sr = buf.sampleRate, nc = buf.numberOfChannels, ch, i, d;
+    var rc = 1 / (2 * Math.PI * 30), dt = 1 / sr, al = rc / (rc + dt); // 30 Hz high-pass (DC + handling rumble)
+    for (ch = 0; ch < nc; ch++) { d = buf.getChannelData(ch); var px = 0, py = 0; for (i = 0; i < d.length; i++) { var x = d[i]; py = al * (py + x - px); px = x; d[i] = py; } }
+    // gentle downward expander: up to -10 dB on hiss between phrases, never on singing
+    var blk = Math.round(0.01 * sr), nb = Math.floor(buf.length / blk), en = new Float32Array(nb), m = buf.getChannelData(0);
+    for (i = 0; i < nb; i++) { var e = 0; for (var k = i * blk; k < (i + 1) * blk; k++) e += m[k] * m[k]; en[i] = 10 * Math.log10(e / blk + 1e-12); }
+    var srt = Array.prototype.slice.call(en).sort(function (a, b) { return a - b; }), floor = srt[Math.floor(nb * 0.1)] || -90, top = srt[Math.floor(nb * 0.95)] || 0;
+    if (nb > 50 && top - floor > 18) {
+      var th = floor + 6, gb = new Float32Array(nb), g = 1; // 20 ms look-ahead keeps consonant onsets
+      for (i = 0; i < nb; i++) { var ev = Math.max(en[i], en[Math.min(nb - 1, i + 1)], en[Math.min(nb - 1, i + 2)]), tg = ev >= th ? 1 : Math.max(0.316, Math.pow(10, (ev - th) / 20)); g = tg > g ? g + 0.6 * (tg - g) : g + 0.08 * (tg - g); gb[i] = g; }
+      for (ch = 0; ch < nc; ch++) { d = buf.getChannelData(ch); for (i = 0; i < nb; i++) { var g0 = i ? gb[i - 1] : gb[0], g1 = gb[i]; for (var q = 0; q < blk; q++) d[i * blk + q] *= g0 + (g1 - g0) * q / blk; } }
+    }
+    var lin = lufs(buf), gain = lin > -60 ? Math.pow(10, (-20 - lin) / 20) : 1, pk = 0;
+    gain = Math.max(0.25, Math.min(8, gain));
+    for (ch = 0; ch < nc; ch++) { d = buf.getChannelData(ch); for (i = 0; i < d.length; i++) { var v = d[i] * gain; if (v > 0.7 || v < -0.7) v = (v > 0 ? 1 : -1) * (0.7 + 0.25 * Math.tanh((Math.abs(v) - 0.7) / 0.25)); d[i] = v; } }
+    return { lin: lin, gain: gain, floor: floor };
+  }
+  function edLoudGain() { // aim the final mix at -14 LUFS: BS.1770 loudness of each stem, summed as uncorrelated power, capped
+    if (E.vl == null || E.ml == null) return 1;
+    var gv = +$("edVox").value / 100, gm = +$("edMus").value / 100, p = 0;
+    if (gv > 0) p += Math.pow(10, (E.vl + 20 * Math.log10(gv)) / 10);
+    if (gm > 0 && E.ml > -60) p += Math.pow(10, (E.ml + 20 * Math.log10(gm)) / 10);
+    if (!p) return 1; var Lm = 10 * Math.log10(p);
+    return Math.max(0.5, Math.min(4, Math.pow(10, (-14 - Lm) / 20)));
   }
   function edAutoMix() {
     if (!E.vr || !E.mr) return;
-    var vox = Math.round(Math.max(40, Math.min(200, 100 * (E.mr * 1.5) / E.vr)));
+    var vox = E.vl != null && E.ml > -60 ? Math.round(Math.max(40, Math.min(200, 100 * Math.pow(10, (E.ml + 2 - E.vl) / 20)))) // voice 2 LU above the music
+      : Math.round(Math.max(40, Math.min(200, 100 * (E.mr * 1.5) / E.vr)));
     $("edVox").value = vox; $("edMus").value = 100; bindOut($("edVox")); bindOut($("edMus"));
     $("edPolish").checked = true; $("edLoud").checked = true; edApply(); toast(L("Auto mix set: voice sits clearly above the music."));
   }
@@ -2194,7 +2262,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     try {
       if (!E.ctx) await edGraph();
       if (E.ctx.state === "suspended") await E.ctx.resume();
-      if (E.take !== t) { toast("Preparing your voice…"); E.vbuf = await decode(t.vox); E.mbuf = await decode(t.mus); E.take = t; E.vr = edRms(E.vbuf); E.mr = edRms(E.mbuf); edReset(); }
+      if (E.take !== t) { toast("Preparing your voice…"); E.vbuf = await decode(t.vox); E.mbuf = await decode(t.mus); E.take = t; E.prep = edPrepVoice(E.vbuf); E.vl = lufs(E.vbuf); E.ml = lufs(E.mbuf); E.vr = edRms(E.vbuf); E.mr = edRms(E.mbuf); edReset(); toast(L("Voice cleaned and set to studio level.")); }
     } catch (e) { E.take = null; E.vbuf = null; return toast("Couldn't open the voice editor for this take."); }
     var vid = $("resultVid"); E.open = true; vid.muted = true; vid.pause();
     $("edCard").hidden = false; $("edCard").scrollIntoView({ behavior: "smooth", block: "start" });
