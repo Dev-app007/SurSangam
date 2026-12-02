@@ -336,7 +336,7 @@
             <video class="x-vid" id="resultVid" controls playsinline></video>
             <div class="x-row">
               <button class="x-btn is-on" id="saveBtn" data-i18n="save">⬇ Save</button>
-              <button class="x-btn" id="editBtn" type="button" hidden data-i18n="edBtn">🎚️ Edit voice</button>
+              <button class="x-btn" id="editBtn" type="button" hidden data-i18n="edBtn">🎬 Studio: edit audio &amp; video</button>
               <button class="x-btn x-wa" id="waBtn" type="button" data-i18n="waShare">WhatsApp</button>
               <button class="x-btn is-on" id="postBtn" type="button" data-i18n="cmPost">🌐 Post to SurSangam</button>
               <button class="x-btn" id="shareBtn" data-i18n="share">↗ Share</button>
@@ -347,6 +347,18 @@
             <h2 data-i18n="edTitle">Voice editor</h2>
             <p class="x-muted" data-i18n="edHint">Plays your take with the changes. Every control is live.</p>
             <div class="x-row"><button class="x-btn is-on x-grow" type="button" id="edPlay" data-i18n="play">▶ Play</button><button class="x-btn" type="button" id="edReset" data-i18n="edReset">↺ Reset</button><button class="x-btn" type="button" id="edClose" data-i18n="edClose">✕ Close</button></div>
+            <h3 data-i18n="svVideo">🎬 Video</h3>
+            <div class="x-slider"><span data-i18n="svStart">Start (s)</span><input type="range" id="svStart" min="0" max="10" step="0.1" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="svEnd">End (s)</span><input type="range" id="svEnd" min="0" max="10" step="0.1" value="10" /><output>10</output></div>
+            <div class="x-slider"><span data-i18n="svFadeIn">Fade in (s)</span><input type="range" id="svFadeIn" min="0" max="3" step="0.5" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="svFadeOut">Fade out (s)</span><input type="range" id="svFadeOut" min="0" max="3" step="0.5" value="0" /><output>0</output></div>
+            <p class="x-muted" data-i18n="svFormat">Format</p>
+            <div class="x-chips" id="svFmt"><button class="x-btn is-on" type="button" data-f="orig" data-i18n="fOrig">Original</button><button class="x-btn" type="button" data-f="916" data-i18n="f916">9:16 Reels / Status</button><button class="x-btn" type="button" data-f="11" data-i18n="f11">1:1 Square</button><button class="x-btn" type="button" data-f="169" data-i18n="f169">16:9 YouTube</button></div>
+            <p class="x-muted" data-i18n="svLook">Colour look</p>
+            <div class="x-chips" id="svLookC"><button class="x-btn is-on" type="button" data-l="" data-i18n="lNone">None</button><button class="x-btn" type="button" data-l="saturate(1.35) contrast(1.08)" data-i18n="lVivid">Vivid</button><button class="x-btn" type="button" data-l="sepia(0.3) saturate(1.35) hue-rotate(-8deg)" data-i18n="gWarm">Warm Gold</button><button class="x-btn" type="button" data-l="saturate(0.9) hue-rotate(12deg) brightness(1.03)" data-i18n="gCool">Cool</button><button class="x-btn" type="button" data-l="sepia(0.5) saturate(0.8) contrast(0.92)" data-i18n="gVintage">Vintage</button><button class="x-btn" type="button" data-l="contrast(1.2) saturate(0.85) brightness(0.95)" data-i18n="lCine">Cinema</button><button class="x-btn" type="button" data-l="grayscale(1) contrast(1.12)" data-i18n="gBw">B&amp;W</button></div>
+            <div class="x-slider"><span data-i18n="svBri">Brightness</span><input type="range" id="svBri" min="-50" max="50" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="svCon">Contrast</span><input type="range" id="svCon" min="-50" max="50" value="0" /><output>0</output></div>
+            <div class="x-slider"><span data-i18n="svSat">Colour</span><input type="range" id="svSat" min="-100" max="100" value="0" /><output>0</output></div>
             <h3 data-i18n="edPitch">Note / Pitch</h3>
             <div class="x-slider"><span data-i18n="edSemi">Semitones</span><input type="range" id="edSemi" min="-6" max="6" step="0.5" value="0" /><output>0</output></div>
             <div class="x-slider"><span data-i18n="edFine">Fine (cents)</span><input type="range" id="edCents" min="-50" max="50" value="0" /><output>0</output></div>
@@ -372,6 +384,7 @@
             <h3 data-i18n="edSpace">Echo &amp; reverb</h3>
             <div class="x-slider"><span data-i18n="echo">Echo</span><input type="range" id="edEcho" min="0" max="100" value="0" /><output>0</output></div>
             <div class="x-slider"><span data-i18n="reverb">Reverb</span><input type="range" id="edRev" min="0" max="100" value="0" /><output>0</output></div>
+            <div class="x-chips" id="edRoom"><button class="x-btn" type="button" data-r="room" data-i18n="rRoom">Room</button><button class="x-btn" type="button" data-r="plate" data-i18n="rPlate">Plate</button><button class="x-btn is-on" type="button" data-r="hall" data-i18n="rHall">Hall</button><button class="x-btn" type="button" data-r="temple" data-i18n="rTemple">Temple</button></div>
             <h3 data-i18n="edMix">Mix</h3>
             <button class="x-btn" type="button" id="edAuto" data-i18n="edAuto">✨ Auto mix (balance voice &amp; music)</button>
             <label class="x-switch"><input type="checkbox" id="edLoud" checked /> <span data-i18n="edLoud">Streaming loudness (−14 LUFS, like YouTube/Spotify)</span></label>
@@ -380,6 +393,7 @@
             <div class="x-slider"><span data-i18n="vsync">Voice timing (ms)</span><input type="range" id="edTime" min="-300" max="300" step="10" value="0" /><output>0</output></div>
             <div id="edProg" hidden><p class="x-muted" data-i18n="edApplying">Applying… keep this tab open</p><div class="x-meter"><div id="edBar"></div></div></div>
             <button class="x-big" type="button" id="edApply" data-i18n="edApply">✓ Apply &amp; save new take</button>
+            <p class="x-muted" data-i18n="svAfter">After applying, post it to SurSangam, save it to your phone or send it on WhatsApp. You can also skip editing and post the take as it is.</p>
           </div>
 
           <div class="x-card">
@@ -757,7 +771,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     akUp: { en: "Time's up! Sang it or missed?", kn: "ಸಮಯ ಮುಗಿಯಿತು! ಹಾಡಿದರೇ ಅಥವಾ ತಪ್ಪಿತೇ?" },
     akR1: { en: "Duet round: two members sing together", kn: "ಜೋಡಿ ಸುತ್ತು: ಇಬ್ಬರು ಸದಸ್ಯರು ಒಟ್ಟಿಗೆ ಹಾಡಿ" }, akR2: { en: "Kannada only", kn: "ಕನ್ನಡ ಹಾಡುಗಳು ಮಾತ್ರ" },
     akR3: { en: "Old classics (before 1990)", kn: "ಹಳೆಯ ಕ್ಲಾಸಿಕ್ ಹಾಡುಗಳು (1990ಕ್ಕಿಂತ ಮೊದಲು)" }, akR4: { en: "Sing only the tune, hum, no words", kn: "ರಾಗ ಮಾತ್ರ ಗುನುಗಿ, ಪದಗಳಿಲ್ಲ" },
-    edBtn: { en: "🎚️ Edit voice", kn: "🎚️ ಧ್ವನಿ ತಿದ್ದಿ" }, edTitle: { en: "Voice editor", kn: "ಧ್ವನಿ ಸಂಪಾದಕ" },
+    edBtn: { en: "🎬 Studio: edit audio & video", kn: "🎬 ಸ್ಟುಡಿಯೋ: ಆಡಿಯೋ ಮತ್ತು ವಿಡಿಯೋ ತಿದ್ದಿ" }, svVideo: { en: "🎬 Video", kn: "🎬 ವಿಡಿಯೋ" }, svStart: { en: "Start (s)", kn: "ಆರಂಭ (ಸೆ)" }, svEnd: { en: "End (s)", kn: "ಅಂತ್ಯ (ಸೆ)" }, svFadeIn: { en: "Fade in (s)", kn: "ಫೇಡ್ ಇನ್ (ಸೆ)" }, svFadeOut: { en: "Fade out (s)", kn: "ಫೇಡ್ ಔಟ್ (ಸೆ)" }, svFormat: { en: "Format", kn: "ಆಕಾರ" }, fOrig: { en: "Original", kn: "ಮೂಲ" }, f916: { en: "9:16 Reels / Status", kn: "9:16 ರೀಲ್ಸ್ / ಸ್ಟೇಟಸ್" }, f11: { en: "1:1 Square", kn: "1:1 ಚೌಕ" }, f169: { en: "16:9 YouTube", kn: "16:9 ಯೂಟ್ಯೂಬ್" }, svLook: { en: "Colour look", kn: "ಬಣ್ಣದ ಶೈಲಿ" }, lNone: { en: "None", kn: "ಯಾವುದೂ ಇಲ್ಲ" }, lVivid: { en: "Vivid", kn: "ಗಾಢ ಬಣ್ಣ" }, lCine: { en: "Cinema", kn: "ಸಿನಿಮಾ" }, svBri: { en: "Brightness", kn: "ಪ್ರಕಾಶ" }, svCon: { en: "Contrast", kn: "ಕಾಂಟ್ರಾಸ್ಟ್" }, svSat: { en: "Colour", kn: "ಬಣ್ಣ" }, rRoom: { en: "Room", kn: "ಕೋಣೆ" }, rPlate: { en: "Plate", kn: "ಪ್ಲೇಟ್" }, rHall: { en: "Hall", kn: "ಸಭಾಂಗಣ" }, rTemple: { en: "Temple", kn: "ದೇವಾಲಯ" }, svAfter: { en: "After applying, post it to SurSangam, save it to your phone or send it on WhatsApp. You can also skip editing and post the take as it is.", kn: "ಅನ್ವಯಿಸಿದ ನಂತರ SurSangam ಗೆ ಪೋಸ್ಟ್ ಮಾಡಿ, ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಿ ಅಥವಾ WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ. ತಿದ್ದದೆ ಹಾಗೆಯೇ ಪೋಸ್ಟ್ ಮಾಡಲೂಬಹುದು." }, svReady: { en: "Edited take ready. Post it, save it or send it on WhatsApp.", kn: "ತಿದ್ದಿದ ಟೇಕ್ ಸಿದ್ಧ. ಪೋಸ್ಟ್ ಮಾಡಿ, ಉಳಿಸಿ ಅಥವಾ WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ." }, svSaveTip: { en: "Choose \"Save Video\" to keep it in Photos.", kn: "ಫೋಟೋಸ್‌ನಲ್ಲಿ ಉಳಿಸಲು \"Save Video\" ಆರಿಸಿ." }, edTitle: { en: "Voice editor", kn: "ಧ್ವನಿ ಸಂಪಾದಕ" },
     edHint: { en: "Plays your take with the changes. Every control is live.", kn: "ಬದಲಾವಣೆಗಳೊಂದಿಗೆ ನಿಮ್ಮ ಟೇಕ್ ಪ್ಲೇ ಆಗುತ್ತದೆ. ಎಲ್ಲ ನಿಯಂತ್ರಣಗಳು ತಕ್ಷಣ ಕೆಲಸ ಮಾಡುತ್ತವೆ." },
     edReset: { en: "↺ Reset", kn: "↺ ಮರುಹೊಂದಿಸಿ" }, edClose: { en: "✕ Close", kn: "✕ ಮುಚ್ಚಿ" },
     edPitch: { en: "Note / Pitch", kn: "ಸ್ವರ / ಶ್ರುತಿ" }, edSemi: { en: "Semitones", kn: "ಅರ್ಧಸ್ವರಗಳು" }, edFine: { en: "Fine (cents)", kn: "ಸೂಕ್ಷ್ಮ (ಸೆಂಟ್)" },
@@ -912,12 +926,12 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   document.addEventListener("pointerdown", function () { if (S.ctx && S.ctx.state === "suspended") S.ctx.resume().catch(function () {}); });
 
   function makeImpulse(seconds) { return irBuf(S.ctx, seconds); }
-  function irBuf(c, seconds) { // room-like tail: highs decay faster than lows, decorrelated L/R
+  function irBuf(c, seconds, dark) { // room-like tail: highs decay faster than lows, decorrelated L/R
     var sr = c.sampleRate, len = Math.floor(sr * seconds), buf = c.createBuffer(2, len, sr), ref = len / 18.6;
     for (var ch = 0; ch < 2; ch++) {
       var d = buf.getChannelData(ch), y = 0, e = 0, i, t, a;
       for (i = 0; i < len; i++) {
-        t = i / len; a = 0.85 - 0.75 * Math.sqrt(t); // one-pole low-pass that closes over time
+        t = i / len; a = 0.85 - (dark == null ? 0.75 : dark) * Math.sqrt(t); // one-pole low-pass that closes over time
         y += a * ((Math.random() * 2 - 1) - y); d[i] = y * Math.pow(1 - t, 2.6); e += d[i] * d[i];
       }
       var k = Math.sqrt(ref / (e || 1)); for (i = 0; i < len; i++) d[i] *= k;
@@ -2048,6 +2062,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   // ---------- Save & share ----------
   function saveTake(t) {
     try {
+      if (isIOS && navigator.canShare) { var fl = new File([t.blob], t.name, { type: t.type }); if (navigator.canShare({ files: [fl] })) { toast(L("Choose \"Save Video\" to keep it in Photos.")); navigator.share({ files: [fl] }).catch(function () {}); return; } }
       var a = document.createElement("a"); a.href = t.url; a.download = t.name;
       document.body.appendChild(a); a.click(); a.remove();
     } catch (e) { toast("Download failed. Long-press the video to save it."); }
@@ -2144,6 +2159,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     n.make.connect(n.delay); n.delay.connect(n.fb); n.fb.connect(n.delay); n.delay.connect(n.echo); n.echo.connect(n.out);
     n.conv = c.createConvolver(); n.rev = c.createGain(); n.make.connect(n.conv); n.conv.connect(n.rev); n.rev.connect(n.out);
     n.conv.buffer = irBuf(c, 2.2);
+    n.fade = c.createGain();
     n.dbl = c.createGain(); n.dbl.gain.value = 0; n.make.connect(n.dbl);
     [[0.013, -0.7, 0.23], [0.021, 0.7, 0.31]].forEach(function (q) {
       var d = c.createDelay(0.1), lfo = c.createOscillator(), lg = c.createGain(), pan = c.createStereoPanner();
@@ -2154,7 +2170,7 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     if (n.h1) { n.make.connect(n.h1); n.make.connect(n.h2); n.h1g = c.createGain(); n.h2g = c.createGain(); n.h1g.gain.value = n.h2g.gain.value = 0; n.h1.connect(n.h1g); n.h2.connect(n.h2g); n.h1g.connect(n.harm); n.h2g.connect(n.harm); n.harm.connect(n.out); }
     n.mus = c.createGain(); n.mix = c.createGain(); n.out.connect(n.mix); n.mus.connect(n.mix);
     n.lim = c.createDynamicsCompressor(); n.lim.threshold.value = -1.5; n.lim.knee.value = 0; n.lim.ratio.value = 20; n.lim.attack.value = 0.002; n.lim.release.value = 0.1;
-    n.mix.connect(n.lim); n.lim.connect(c.destination); n.dest = c.createMediaStreamDestination(); n.lim.connect(n.dest);
+    n.mix.connect(n.lim); n.lim.connect(n.fade); n.fade.connect(c.destination); n.dest = c.createMediaStreamDestination(); n.fade.connect(n.dest);
     E.n = n;
     $("edNoPitch").hidden = E.pitchOk; $("edSemi").disabled = $("edCents").disabled = !E.pitchOk;
   }
@@ -2249,9 +2265,9 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   function edStop() { E.src.forEach(function (s) { try { s.stop(); s.disconnect(); } catch (e) {} }); E.src = []; E.playing = false; }
   function edStart(t) { // start both stems at video time t; voice timing offsets the voice start
     edStop(); if (!E.vbuf) return;
-    var c = E.ctx, now = c.currentTime + 0.02, off = +$("edTime").value / 1000;
-    var m = c.createBufferSource(); m.buffer = E.mbuf; m.connect(E.n.mus); if (t < E.mbuf.duration) m.start(now, t);
-    var vs = c.createBufferSource(); vs.buffer = E.vbuf; vs.connect(E.n.vin); var p = t - off;
+    var c = E.ctx, now = c.currentTime + 0.02, off = +$("edTime").value / 1000, bt = t + ((E.take && E.take.off) || 0);
+    var m = c.createBufferSource(); m.buffer = E.mbuf; m.connect(E.n.mus); if (bt < E.mbuf.duration) m.start(now, bt);
+    var vs = c.createBufferSource(); vs.buffer = E.vbuf; vs.connect(E.n.vin); var p = bt - off;
     if (p >= 0) { if (p < E.vbuf.duration) vs.start(now, p); } else vs.start(now - p, 0);
     E.src = [m, vs]; E.t0 = t; E.c0 = now; E.playing = true;
   }
@@ -2264,19 +2280,39 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
       if (E.ctx.state === "suspended") await E.ctx.resume();
       if (E.take !== t) { toast("Preparing your voice…"); E.vbuf = await decode(t.vox); E.mbuf = await decode(t.mus); E.take = t; E.prep = edPrepVoice(E.vbuf); E.vl = lufs(E.vbuf); E.ml = lufs(E.mbuf); E.vr = edRms(E.vbuf); E.mr = edRms(E.mbuf); edReset(); toast(L("Voice cleaned and set to studio level.")); }
     } catch (e) { E.take = null; E.vbuf = null; return toast("Couldn't open the voice editor for this take."); }
-    var vid = $("resultVid"); E.open = true; vid.muted = true; vid.pause();
+    var vid = $("resultVid"); E.open = true; vid.muted = true; vid.pause(); if (!(+$("svEnd").value > 0)) svReset(); svPreview();
     $("edCard").hidden = false; $("edCard").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function edClose() {
     if (E.rec) { E.abort = true; try { E.rec.stop(); } catch (e) {} }
     if (!E.open) return;
     E.open = false; edStop(); $("edCard").hidden = true; $("edProg").hidden = true;
-    var vid = $("resultVid"); try { vid.pause(); } catch (e) {} vid.muted = false;
+    var vid = $("resultVid"); try { vid.pause(); } catch (e) {} vid.muted = false; vid.style.filter = "";
     if (E.ctx) E.ctx.suspend().catch(function () {});
+  }
+  var ROOMS = { room: [0.7, 0.55], plate: [1.6, 0.35], hall: [2.4, 0.75], temple: [4.2, 0.8] };
+  function svRoom(k) { E.room = k; if (E.n) E.n.conv.buffer = irBuf(E.ctx, ROOMS[k][0], ROOMS[k][1]); document.querySelectorAll("#edRoom .x-btn").forEach(function (b) { b.classList.toggle("is-on", b.dataset.r === k); }); }
+  document.querySelectorAll("#edRoom .x-btn").forEach(function (b) { b.addEventListener("click", function () { svRoom(b.dataset.r); }); });
+  function svFilter() {
+    var b = +$("svBri").value, c = +$("svCon").value, sa = +$("svSat").value, f = (E.look || "");
+    if (b) f += " brightness(" + (1 + b / 100).toFixed(2) + ")"; if (c) f += " contrast(" + (1 + c / 100).toFixed(2) + ")"; if (sa) f += " saturate(" + (1 + sa / 100).toFixed(2) + ")";
+    return f.trim() || "none";
+  }
+  function svPreview() { var vid = $("resultVid"); vid.style.filter = E.open ? svFilter() : ""; }
+  function svRange() { var s0 = +$("svStart").value, e0 = +$("svEnd").value; return e0 - s0 >= 1 ? [s0, e0] : [s0, Math.min(+$("svEnd").max, s0 + 1)]; }
+  function svPick(box, attr, val) { document.querySelectorAll(box + " .x-btn").forEach(function (b) { b.classList.toggle("is-on", b.dataset[attr] === val); }); }
+  document.querySelectorAll("#svFmt .x-btn").forEach(function (b) { b.addEventListener("click", function () { E.fmt = b.dataset.f; svPick("#svFmt", "f", E.fmt); }); });
+  document.querySelectorAll("#svLookC .x-btn").forEach(function (b) { b.addEventListener("click", function () { E.look = b.dataset.l; svPick("#svLookC", "l", E.look); svPreview(); }); });
+  ["svStart", "svEnd", "svFadeIn", "svFadeOut", "svBri", "svCon", "svSat"].forEach(function (id) { $(id).addEventListener("input", function () { bindOut(this); svPreview(); if (id === "svStart" || id === "svEnd") { var v = $("resultVid"); v.currentTime = id === "svStart" ? +this.value : Math.max(0, +this.value - 1); } }); });
+  function svReset() {
+    var d = Math.floor(((E.take && E.take.dur) || $("resultVid").duration || 10) * 10) / 10; if (!isFinite(d) || d <= 0) d = 10;
+    $("svStart").max = $("svEnd").max = d; $("svStart").value = 0; $("svEnd").value = d;
+    ["svStart", "svEnd", "svFadeIn", "svFadeOut", "svBri", "svCon", "svSat"].forEach(function (id) { if (id !== "svStart" && id !== "svEnd") $(id).value = 0; bindOut($(id)); });
+    E.fmt = "orig"; E.look = ""; svPick("#svFmt", "f", "orig"); svPick("#svLookC", "l", ""); svRoom("hall"); svPreview();
   }
   function edReset() {
     [["edSemi", 0], ["edCents", 0], ["edBass", 0], ["edMid", 0], ["edTreble", 0], ["edEcho", 0], ["edRev", 0], ["edVox", 100], ["edMus", 100], ["edTime", 0], ["edTex", 0], ["edTuneAmt", 0], ["edDbl", 0], ["edEss", 0]].forEach(function (p) { $(p[0]).value = p[1]; bindOut($(p[0])); });
-    $("edHiss").checked = $("edPolish").checked = false; $("edLoud").checked = true; $("edScale").value = "chr"; edHarm("0"); edPreset("natural");
+    $("edHiss").checked = $("edPolish").checked = false; $("edLoud").checked = true; $("edScale").value = "chr"; edHarm("0"); edPreset("natural"); svReset();
   }
   function edPreset(k) {
     var p = ED_PRE[k]; E.pre = { hp: p[3], lp: p[4] };
@@ -2302,8 +2338,9 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
     ["pause", "waiting", "ended"].forEach(function (ev) { vid.addEventListener(ev, function () { if (E.open) { edStop(); if (ev !== "waiting") tx($("edPlay"), "▶ Play"); } if (ev === "ended" && E.rec) E.rec.stop(); }); });
     setInterval(function () {
       if (!E.open || !E.playing || vid.paused) return;
+      if (!E.rec && vid.currentTime >= +$("svEnd").value - 0.05 && +$("svEnd").value < +$("svEnd").max) { vid.pause(); vid.currentTime = +$("svStart").value; return; }
       if (Math.abs(edTime() - vid.currentTime) > 0.08) edStart(vid.currentTime);
-      if (E.rec) $("edBar").style.width = Math.min(100, vid.currentTime / (E.take.dur || vid.duration || 1) * 100) + "%";
+      if (E.rec) { var rg = E.rng || [0, E.take.dur || vid.duration || 1]; $("edBar").style.width = Math.min(100, (vid.currentTime - rg[0]) / (rg[1] - rg[0]) * 100) + "%"; }
     }, 200);
   })();
   $("editBtn").addEventListener("click", edOpen);
@@ -2315,9 +2352,12 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
   $("edApply").addEventListener("click", async function () {
     if (!E.open || E.rec) return;
     var vid = $("resultVid"), src = E.take, cvs = document.createElement("canvas"), cx = cvs.getContext("2d"), chunks = [];
-    cvs.width = $("resultVid").videoWidth || 720; cvs.height = $("resultVid").videoHeight || 1280;
+    var vw = vid.videoWidth || 720, vh = vid.videoHeight || 1280, hd = Math.max(vw, vh) > 1300, F = { "916": hd ? [1080, 1920] : [720, 1280], "11": hd ? [1080, 1080] : [720, 720], "169": hd ? [1920, 1080] : [1280, 720] }[E.fmt || "orig"] || [vw, vh];
+    cvs.width = F[0]; cvs.height = F[1];
+    var rng = E.rng = svRange(), fin = +$("svFadeIn").value, fout = +$("svFadeOut").value, flt = svFilter(), ft = E.ctx.currentTime;
     try {
-      vid.pause(); edStop(); vid.currentTime = 0;
+      vid.pause(); edStop(); vid.currentTime = rng[0];
+      E.n.fade.gain.cancelScheduledValues(ft); E.n.fade.gain.setValueAtTime(fin ? 0 : 1, ft);
       await new Promise(function (r) { var to = setTimeout(r, 1500); vid.addEventListener("seeked", function () { clearTimeout(to); r(); }, { once: true }); });
       var stream = new MediaStream();
       cvs.captureStream(30).getVideoTracks().forEach(function (t) { stream.addTrack(t); });
@@ -2331,19 +2371,26 @@ aiDown: { en: "Downloading the AI… {n} MB", kn: "AI ಡೌನ್‌ಲೋಡ�
         var type = (rec.mimeType || "video/webm").split(";")[0], ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm", blob = new Blob(chunks, { type: type });
         if (!blob.size) return toast("Applying the edit failed.");
         var nt = { id: Date.now(), blob: blob, url: URL.createObjectURL(blob), ext: ext, type: type, duet: src.duet,
-          name: src.name.replace(/\.\w+$/, "") + "_edited." + ext, title: src.title, secs: src.secs, dur: src.dur, at: new Date(), score: src.score, vox: src.vox, mus: src.mus };
+          name: src.name.replace(/\.\w+$/, "") + "_edited." + ext, title: src.title, secs: Math.round(rng[1] - rng[0]), dur: rng[1] - rng[0], off: (src.off || 0) + rng[0], at: new Date(), score: src.score, vox: src.vox, mus: src.mus };
+        E.n.fade.gain.cancelScheduledValues(E.ctx.currentTime); E.n.fade.gain.setValueAtTime(1, E.ctx.currentTime);
         edClose(); S.takes.unshift(nt); S.lastTake = nt; vid.src = nt.url; edBtnSync(); renderRecs();
-        toast("Edited take saved. Tap Save to download.");
+        $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" }); toast(L("Edited take ready. Post it, save it or send it on WhatsApp."));
       };
+      var faded = false;
       (function draw() {
         if (!E.rec) return;
-        var w = vid.videoWidth || 720, h = vid.videoHeight || 1280, s = Math.max(720 / w, 1280 / h);
-        cx.fillStyle = "#000"; cx.fillRect(0, 0, 720, 1280);
-        try { cx.drawImage(vid, (720 - w * s) / 2, (1280 - h * s) / 2, w * s, h * s); } catch (e) {}
+        var W = cvs.width, H = cvs.height, w = vid.videoWidth || W, h = vid.videoHeight || H, s = Math.max(W / w, H / h), t = vid.currentTime;
+        cx.filter = "none"; cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
+        cx.filter = flt; try { cx.drawImage(vid, (W - w * s) / 2, (H - h * s) / 2, w * s, h * s); } catch (e) {} cx.filter = "none";
+        var a = 1; if (fin && t - rng[0] < fin) a = Math.max(0, (t - rng[0]) / fin); if (fout && rng[1] - t < fout) a = Math.min(a, Math.max(0, (rng[1] - t) / fout));
+        if (a < 1) { cx.fillStyle = "rgba(0,0,0," + (1 - a).toFixed(3) + ")"; cx.fillRect(0, 0, W, H); }
+        if (fout && !faded && rng[1] - t <= fout) { faded = true; var g = E.n.fade.gain, n0 = E.ctx.currentTime; g.cancelScheduledValues(n0); g.setValueAtTime(g.value, n0); g.linearRampToValueAtTime(0, n0 + Math.max(0.05, rng[1] - t)); }
+        if (t >= rng[1] - 0.02) { vid.pause(); try { E.rec.stop(); } catch (e) {} return; }
         requestAnimationFrame(draw);
       })();
       $("edBar").style.width = "0%"; $("edProg").hidden = false; $("edApply").disabled = true;
       rec.start(1000); await vid.play();
+      if (fin) { var n1 = E.ctx.currentTime; E.n.fade.gain.setValueAtTime(0, n1); E.n.fade.gain.linearRampToValueAtTime(1, n1 + fin); }
     } catch (e) { if (E.rec) { E.abort = true; try { E.rec.stop(); } catch (x) {} } E.rec = null; $("edProg").hidden = true; $("edApply").disabled = false; toast("Applying the edit failed."); }
   });
 
